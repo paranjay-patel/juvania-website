@@ -1,90 +1,80 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { User, BookOpen, ShieldCheck, ArrowRight } from '@lucide/astro';
+import { ArrowRight } from '@lucide/astro';
 ---
 
 <Layout
 	title="Privacy Policy — Juvania"
 	description="How Juvania collects, protects, and uses your account, address, order, and Monthly Khata ledger information."
 >
-	<section class="bg-white pt-10 pb-10 sm:pt-14 sm:pb-12 border-b border-slate-100">
-		<div class="max-w-3xl mx-auto px-4 sm:px-6 text-center">
-			<span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-soft text-primary border border-primary/15 text-xs font-semibold mb-4">
-				Legal &bull; Effective June 2026
-			</span>
-			<h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-slate-900 tracking-tight mb-3">
-				Your privacy, <span class="text-primary">protected.</span>
+	<section class="bg-white pt-10 pb-10 sm:pt-14 sm:pb-12 border-b border-line">
+		<div class="max-w-3xl mx-auto px-4 sm:px-6">
+			<p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-primary mb-3">
+				Legal &middot; Effective June 2026
+			</p>
+			<h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-ink tracking-tight mb-3">
+				Privacy Policy
 			</h1>
-			<p class="text-sm sm:text-base text-slate-600">
-				Plain-language details on what data we collect and why — zero ad-tech resale.
+			<p class="text-sm sm:text-base text-ink-muted">
+				What data we collect, why we need it, and what we never do with it.
 			</p>
 		</div>
 	</section>
 
-	<section class="py-12 sm:py-16 bg-surface">
+	<section class="py-12 sm:py-16 bg-linen">
 		<div class="max-w-3xl mx-auto px-4 sm:px-6">
-			<div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-10 space-y-10 text-sm sm:text-base text-slate-600 leading-relaxed">
-				<div>
-					<h2 class="font-display font-bold text-xl sm:text-2xl text-slate-900 mb-3">1. The short version</h2>
+			<div class="divide-y divide-line border-y border-line text-sm sm:text-base text-ink-muted leading-relaxed">
+				<div class="py-8">
+					<h2 class="font-display font-bold text-xl text-ink mb-3">1. The short version</h2>
 					<p>
-						At Juvania, we only collect the information required to connect Surat households with nearby ironing shops, record verified doorstep counts, and maintain your shared Monthly Khata passbook. We never sell your personal data to advertisers.
+						Juvania collects only the information needed to connect Surat households with nearby ironing shops, record doorstep garment counts, and keep your shared Monthly Khata passbook accurate. We never sell personal data to advertisers.
 					</p>
 				</div>
 
-				<div>
-					<h2 class="font-display font-bold text-xl sm:text-2xl text-slate-900 mb-4">2. Information we collect</h2>
-					<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-						<div class="rounded-2xl bg-surface border border-slate-200 p-5">
-							<div class="w-10 h-10 rounded-xl bg-white border border-slate-200 text-primary flex items-center justify-center mb-3">
-								<User class="w-5 h-5" />
-							</div>
-							<h3 class="font-display font-bold text-sm text-slate-900 mb-1">Account &amp; Address Data</h3>
-							<p class="text-xs sm:text-sm text-slate-600">
-								Email/phone OTP login details, full name, saved pickup addresses, and coordinates used solely to find shops within a 1–3 km radius.
-							</p>
+				<div class="py-8">
+					<h2 class="font-display font-bold text-xl text-ink mb-4">2. Information we collect</h2>
+					<dl class="divide-y divide-line border-y border-line bg-white px-5 rounded-xl">
+						<div class="py-4">
+							<dt class="font-display font-bold text-sm text-ink mb-1">Account &amp; address data</dt>
+							<dd class="text-sm text-ink-muted">
+								Email/phone OTP sign-in details, full name, saved pickup addresses, and coordinates used solely to show shops within a 1–3 km radius.
+							</dd>
 						</div>
-
-						<div class="rounded-2xl bg-surface border border-slate-200 p-5">
-							<div class="w-10 h-10 rounded-xl bg-white border border-slate-200 text-primary flex items-center justify-center mb-3">
-								<BookOpen class="w-5 h-5" />
-							</div>
-							<h3 class="font-display font-bold text-sm text-slate-900 mb-1">Orders &amp; Khata Ledger</h3>
-							<p class="text-xs sm:text-sm text-slate-600">
-								Garment counts, optional pickup photos, order status logs, and Monthly Khata credit/debit entries visible only to you and your chosen shop.
-							</p>
+						<div class="py-4">
+							<dt class="font-display font-bold text-sm text-ink mb-1">Orders &amp; Khata ledger</dt>
+							<dd class="text-sm text-ink-muted">
+								Garment counts, optional pickup photos, order status logs, and Monthly Khata entries visible only to you and your chosen shop.
+							</dd>
 						</div>
-					</div>
+					</dl>
 				</div>
 
-				<div>
-					<h2 class="font-display font-bold text-xl sm:text-2xl text-slate-900 mb-3">3. Direct payments &amp; phone privacy</h2>
+				<div class="py-8">
+					<h2 class="font-display font-bold text-xl text-ink mb-3">3. Direct payments &amp; phone privacy</h2>
 					<ul class="space-y-2.5 list-disc pl-5">
-						<li>Customer-to-vendor garment payments happen directly via UPI or cash — Juvania does not store bank passwords, UPI PINs, or card numbers.</li>
-						<li>Vendor software recharge payments (if applicable) are processed through standard PCI-compliant gateways.</li>
-						<li>Phone numbers remain hidden until a vendor accepts your pickup request.</li>
+						<li>Garment payments move directly via UPI or cash. Juvania never stores bank passwords, UPI PINs, or card numbers.</li>
+						<li>Shop partner prepaid recharges are processed through standard PCI-compliant payment gateways.</li>
+						<li>Phone numbers stay hidden until a vendor accepts your pickup request.</li>
 					</ul>
 				</div>
 
-				<div>
-					<h2 class="font-display font-bold text-xl sm:text-2xl text-slate-900 mb-3">4. Security</h2>
-					<div class="rounded-2xl bg-primary-soft border border-primary/15 p-5 flex items-start gap-3">
-						<ShieldCheck class="w-5 h-5 text-primary shrink-0 mt-0.5" />
-						<p class="text-xs sm:text-sm text-slate-700">
-							All network traffic between our mobile apps, website, and API servers is encrypted over TLS. Database access is strictly restricted and audited.
-						</p>
-					</div>
+				<div class="py-8">
+					<h2 class="font-display font-bold text-xl text-ink mb-3">4. Security</h2>
+					<p>
+						All network traffic between our mobile apps, website, and API servers is encrypted over TLS. Database access is strictly restricted and audited.
+					</p>
 				</div>
 
-				<div class="rounded-2xl bg-surface border border-slate-200 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+				<div class="py-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
 					<div>
-						<h2 class="font-display font-bold text-lg text-slate-900 mb-1">Questions about your data?</h2>
-						<p class="text-xs sm:text-sm text-slate-600">Reach our team directly for access or deletion requests.</p>
+						<h2 class="font-display font-bold text-lg text-ink mb-1">Questions about your data?</h2>
+						<p class="text-sm text-ink-muted">Write to us for access or deletion requests.</p>
 					</div>
 					<a
 						href="mailto:privacy@juvania.in"
 						class="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 rounded-xl bg-primary hover:bg-primary-hover text-white text-sm font-semibold shrink-0 transition-colors"
 					>
-						<span>Email Privacy Team</span>
+						<span>privacy@juvania.in</span>
 						<ArrowRight class="w-4 h-4" />
 					</a>
 				</div>

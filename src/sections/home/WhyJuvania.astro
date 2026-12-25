@@ -1,0 +1,78 @@
+---
+import { ArrowRight } from '@lucide/astro';
+
+const reasons = [
+	{
+		num: '01',
+		title: 'See exact rates before booking',
+		desc: 'Compare Shirt, Trouser, Kurta, and Saree prices from open shops within 1 to 3 km. Or tap Auto Match (40% distance, 40% rating, 20% reviews and price).',
+	},
+	{
+		num: '02',
+		title: 'Never pre-count your laundry basket',
+		desc: 'Book a 2-hour pickup window (09–11 AM, 11–01 PM, 03–05 PM, 05–07 PM). Your pressman counts clothes right at your doorstep with optional pickup photos.',
+	},
+	{
+		num: '03',
+		title: 'Shared Digital Monthly Khata',
+		desc: 'Regular orders add to your running passbook. Orders paid on the spot log as ₹0 Khata so your history stays complete without inflating your tab.',
+	},
+	{
+		num: '04',
+		title: 'Direct UPI or partial cash, 0% markup',
+		desc: 'Money goes straight from your bank to the shop via dynamic UPI QR (0% MDR) or cash. Hand partial cash and the rest carries forward cleanly ("Baaki agle mahine").',
+	},
+	{
+		num: '05',
+		title: 'Privacy-first tracking and 24-hour issue review',
+		desc: 'Phone numbers stay hidden until the shop accepts. Get status alerts at each stage and report any count mistake within 24 hours.',
+	},
+];
+---
+
+<section id="why" class="py-16 sm:py-24 bg-linen border-b border-line">
+	<div class="max-w-7xl mx-auto px-4 sm:px-6">
+		<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+			<!-- Left Sticky Editorial Heading -->
+			<div class="lg:col-span-5 lg:sticky lg:top-28">
+				<p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-primary mb-3">
+					Why households switch
+				</p>
+				<h2 class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-ink leading-tight tracking-tight mb-5">
+					&ldquo;14 tareekh ko kitne kapde diye the?&rdquo;
+				</h2>
+				<p class="text-sm sm:text-base text-ink-muted leading-relaxed mb-6 max-w-md">
+					Most families in Surat already trust a press shop down the street. The trouble starts at pickup and month-end: scribbled diaries, missed calls, and hunting for ₹30 change at the door. Juvania keeps your local shop and fixes the record-keeping.
+				</p>
+				<a
+					href="/vendor"
+					class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-hover transition-colors min-h-[40px]"
+				>
+					<span>Own an ironing shop? Partner at 0% commission</span>
+					<ArrowRight class="w-4 h-4" />
+				</a>
+			</div>
+
+			<!-- Right Hairline-Divided Editorial List -->
+			<div class="lg:col-span-7 border-t border-line lg:border-t-0">
+				<ol class="divide-y divide-line border-b border-line">
+					{reasons.map((item) => (
+						<li class="py-6 sm:py-7 grid grid-cols-[2.75rem_1fr] gap-3 sm:gap-5 items-start">
+							<span class="font-display font-bold text-sm text-primary tabular-nums pt-0.5">
+								{item.num}
+							</span>
+							<div>
+								<h3 class="font-display font-bold text-lg text-ink mb-1.5 leading-snug">
+									{item.title}
+								</h3>
+								<p class="text-sm sm:text-[15px] text-ink-muted leading-relaxed">
+									{item.desc}
+								</p>
+							</div>
+						</li>
+					))}
+				</ol>
+			</div>
+		</div>
+	</div>
+</section>

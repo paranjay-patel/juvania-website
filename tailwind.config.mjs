@@ -13,17 +13,21 @@ export default {
 			colors: {
 				primary: '#006591',
 				'primary-hover': '#004D70',
-				'primary-soft': '#F0F8FC',
-				'primary-tint': '#E5F0F5',
-				surface: '#F8FAFC',
+				'primary-soft': '#EDF5F8',
+				'primary-tint': '#DCECF2',
+				linen: '#F7F6F2',
+				surface: '#F7F6F2',
+				line: '#E6E4DD',
+				ink: '#161616',
+				'ink-muted': '#57534E',
 			},
 			boxShadow: {
-				card: '0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 28px -12px rgba(0, 101, 145, 0.14)',
-				soft: '0 12px 32px -12px rgba(15, 23, 42, 0.08)',
+				card: '0 1px 2px rgba(22, 22, 22, 0.04), 0 12px 32px -18px rgba(22, 22, 22, 0.16)',
+				soft: '0 10px 28px -16px rgba(22, 22, 22, 0.14)',
 			},
 			keyframes: {
 				'fade-up': {
-					'0%': { opacity: '0', transform: 'translateY(14px)' },
+					'0%': { opacity: '0', transform: 'translateY(12px)' },
 					'100%': { opacity: '1', transform: 'translateY(0)' },
 				},
 			},

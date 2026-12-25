@@ -1,95 +1,79 @@
 ---
-import { Mail, Clock, MapPin, Send, Check, RefreshCw } from '@lucide/astro';
+import { Send, Check, RefreshCw } from '@lucide/astro';
 ---
 
-<section class="py-12 sm:py-16 bg-surface border-b border-slate-200">
+<section class="py-12 sm:py-16 bg-linen border-b border-line">
 	<div class="max-w-5xl mx-auto px-4 sm:px-6">
-		<div class="bg-white rounded-3xl border border-slate-200 shadow-card overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-			<!-- Left Contact Info Panel -->
-			<div class="lg:col-span-5 bg-slate-900 text-white p-7 sm:p-9 flex flex-col justify-between">
+		<div class="bg-white rounded-2xl border border-line shadow-card overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+			<!-- Left Brand Blue Info Column -->
+			<div class="lg:col-span-5 bg-primary text-white p-7 sm:p-9 flex flex-col justify-between">
 				<div>
-					<h2 class="font-display font-bold text-2xl sm:text-3xl text-white mb-3">Let&rsquo;s talk.</h2>
-					<p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-8">
-						Our local Surat operations team handles both customer support and shop partner onboarding directly.
+					<h2 class="font-display font-bold text-2xl text-white mb-3">Surat support desk</h2>
+					<p class="text-sm text-sky-100 leading-relaxed mb-8">
+						Our local team handles both household support and ironing shop onboarding directly.
 					</p>
 
-					<div class="space-y-5">
-						<a href="mailto:support@juvania.in" class="flex items-start gap-3.5 group">
-							<div class="w-11 h-11 rounded-xl bg-white/10 border border-white/15 text-sky-300 flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-white transition-colors">
-								<Mail class="w-5 h-5" />
-							</div>
-							<div>
-								<p class="text-xs font-medium text-slate-400">Email Support</p>
-								<p class="text-sm sm:text-base font-semibold text-white group-hover:text-sky-300 transition-colors">
+					<dl class="divide-y divide-white/20 border-y border-white/20 text-sm">
+						<div class="py-4">
+							<dt class="text-xs text-sky-200 mb-1">Email</dt>
+							<dd>
+								<a href="mailto:support@juvania.in" class="font-semibold text-white hover:text-sky-200 transition-colors">
 									support@juvania.in
-								</p>
-							</div>
-						</a>
-
-						<div class="flex items-start gap-3.5">
-							<div class="w-11 h-11 rounded-xl bg-white/10 border border-white/15 text-emerald-300 flex items-center justify-center shrink-0">
-								<Clock class="w-5 h-5" />
-							</div>
-							<div>
-								<p class="text-xs font-medium text-slate-400">Support Hours</p>
-								<p class="text-sm sm:text-base font-semibold text-white">9:00 AM – 8:00 PM IST</p>
-								<p class="text-xs text-slate-400">Open 7 days a week</p>
-							</div>
+								</a>
+							</dd>
 						</div>
-
-						<div class="flex items-start gap-3.5">
-							<div class="w-11 h-11 rounded-xl bg-white/10 border border-white/15 text-amber-300 flex items-center justify-center shrink-0">
-								<MapPin class="w-5 h-5" />
-							</div>
-							<div>
-								<p class="text-xs font-medium text-slate-400">Operating Base</p>
-								<p class="text-sm sm:text-base font-semibold text-white">Surat, Gujarat</p>
-								<p class="text-xs text-slate-400">Vesu, Adajan, Pal &amp; Piplod</p>
-							</div>
+						<div class="py-4">
+							<dt class="text-xs text-sky-200 mb-1">Hours</dt>
+							<dd class="font-semibold text-white">9:00 AM – 8:00 PM IST</dd>
+							<dd class="text-xs text-sky-200 mt-0.5">7 days a week</dd>
 						</div>
-					</div>
+						<div class="py-4">
+							<dt class="text-xs text-sky-200 mb-1">Base</dt>
+							<dd class="font-semibold text-white">Surat, Gujarat</dd>
+							<dd class="text-xs text-sky-200 mt-0.5">Vesu, Adajan, Pal &amp; Piplod</dd>
+						</div>
+					</dl>
 				</div>
 
-				<div class="mt-8 pt-6 border-t border-white/10 text-xs text-slate-400">
-					Want to onboard your ironing shop?{' '}
-					<a href="/vendor#register" class="text-sky-300 font-semibold hover:text-white underline underline-offset-2">
-						Use the partner form &rarr;
+				<p class="mt-8 text-xs text-sky-100">
+					Onboarding your shop?{' '}
+					<a href="/vendor#register" class="text-white font-semibold underline underline-offset-4 hover:text-sky-200">
+						Use the partner form
 					</a>
-				</div>
+				</p>
 			</div>
 
-			<!-- Right Interactive Form -->
-			<div class="lg:col-span-7 p-6 sm:p-9 relative">
-				<!-- Success State -->
+			<!-- Right Form -->
+			<div class="lg:col-span-7 p-6 sm:p-9">
 				<div id="contact-success" class="hidden py-10 text-center" role="status">
-					<div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto mb-4">
-						<Check class="w-8 h-8" />
+					<div class="w-14 h-14 rounded-full bg-emerald-700 text-white flex items-center justify-center mx-auto mb-4">
+						<Check class="w-7 h-7" />
 					</div>
-					<h3 class="font-display font-bold text-2xl text-slate-900 mb-2">Message Received!</h3>
-					<p class="text-sm sm:text-base text-slate-600 max-w-sm mx-auto mb-6">
-						Thanks for reaching out about <strong id="contact-saved-topic" class="font-semibold text-slate-900"></strong>. Our Surat team will reply within 2 hours during support hours.
+					<h3 class="font-display font-bold text-2xl text-ink mb-2">Message received</h3>
+					<p class="text-sm sm:text-base text-ink-muted max-w-sm mx-auto mb-6">
+						Thanks for writing in about <strong id="contact-saved-topic" class="font-semibold text-ink"></strong>. Our team replies within 2 hours during support hours.
 					</p>
 					<button
 						type="button"
 						id="contact-reset"
-						class="min-h-[48px] px-6 rounded-xl bg-surface hover:bg-slate-100 border border-slate-200 text-slate-800 text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors"
+						class="min-h-[48px] px-6 rounded-xl bg-linen hover:bg-stone-200/70 border border-line text-ink text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors"
 					>
 						<RefreshCw class="w-4 h-4" />
-						<span>Send Another Message</span>
+						<span>Send another message</span>
 					</button>
 				</div>
 
 				<form id="contact-form" class="space-y-4" novalidate>
-					<h3 class="font-display font-bold text-xl text-slate-900 mb-2">Send a Message</h3>
+					<h3 class="font-display font-bold text-xl text-ink mb-2">Send a message</h3>
 
 					<div>
-						<label for="contact-topic" class="block text-sm font-semibold text-slate-700 mb-1.5">
+						<label for="contact-topic" class="block text-sm font-semibold text-ink mb-1.5">
 							Topic
 						</label>
 						<select
 							id="contact-topic"
 							name="topic"
-							class="w-full min-h-[48px] px-3.5 rounded-xl border border-slate-300 bg-surface focus:bg-white text-slate-900 text-base focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
+							class="w-full min-h-[48px] px-3.5 rounded-xl border border-line bg-linen focus:bg-white text-ink text-base focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
 						>
 							<option value="Order Help">Order Help</option>
 							<option value="Monthly Khata Question">Monthly Khata Question</option>
@@ -100,8 +84,8 @@ import { Mail, Clock, MapPin, Send, Check, RefreshCw } from '@lucide/astro';
 
 					<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 						<div>
-							<label for="contact-name" class="block text-sm font-semibold text-slate-700 mb-1.5">
-								Full Name <span class="text-rose-600">*</span>
+							<label for="contact-name" class="block text-sm font-semibold text-ink mb-1.5">
+								Full name <span class="text-rose-600">*</span>
 							</label>
 							<input
 								type="text"
@@ -109,19 +93,19 @@ import { Mail, Clock, MapPin, Send, Check, RefreshCw } from '@lucide/astro';
 								name="name"
 								required
 								placeholder="Your full name"
-								class="w-full min-h-[48px] px-4 rounded-xl border border-slate-300 bg-surface focus:bg-white text-slate-900 text-base placeholder:text-slate-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
+								class="w-full min-h-[48px] px-4 rounded-xl border border-line bg-linen focus:bg-white text-ink text-base placeholder:text-stone-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
 							/>
-							<p id="err-contact-name" class="hidden text-xs font-medium text-rose-600 mt-1" role="alert">
-								Please enter at least 2 characters.
+							<p id="err-contact-name" class="hidden text-xs font-medium text-rose-700 mt-1" role="alert">
+								Enter at least 2 characters.
 							</p>
 						</div>
 
 						<div>
-							<label for="contact-phone" class="block text-sm font-semibold text-slate-700 mb-1.5">
-								Mobile Number <span class="text-rose-600">*</span>
+							<label for="contact-phone" class="block text-sm font-semibold text-ink mb-1.5">
+								Mobile number <span class="text-rose-600">*</span>
 							</label>
-							<div class="flex min-h-[48px] rounded-xl border border-slate-300 bg-surface focus-within:bg-white overflow-hidden focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/15 transition-all">
-								<span class="px-3 bg-slate-100 border-r border-slate-200 text-slate-700 font-semibold text-sm flex items-center shrink-0">
+							<div class="flex min-h-[48px] rounded-xl border border-line bg-linen focus-within:bg-white overflow-hidden focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/15 transition-all">
+								<span class="px-3 bg-stone-200/60 border-r border-line text-ink font-semibold text-sm flex items-center shrink-0">
 									+91
 								</span>
 								<input
@@ -132,17 +116,17 @@ import { Mail, Clock, MapPin, Send, Check, RefreshCw } from '@lucide/astro';
 									inputmode="numeric"
 									maxlength="10"
 									placeholder="9876543210"
-									class="flex-1 min-w-0 px-3.5 py-2.5 bg-transparent text-slate-900 text-base placeholder:text-slate-400 focus:outline-none"
+									class="flex-1 min-w-0 px-3.5 py-2.5 bg-transparent text-ink text-base placeholder:text-stone-400 focus:outline-none"
 								/>
 							</div>
-							<p id="err-contact-phone" class="hidden text-xs font-medium text-rose-600 mt-1" role="alert">
+							<p id="err-contact-phone" class="hidden text-xs font-medium text-rose-700 mt-1" role="alert">
 								Enter a valid 10-digit Indian mobile number.
 							</p>
 						</div>
 					</div>
 
 					<div>
-						<label for="contact-message" class="block text-sm font-semibold text-slate-700 mb-1.5">
+						<label for="contact-message" class="block text-sm font-semibold text-ink mb-1.5">
 							Message <span class="text-rose-600">*</span>
 						</label>
 						<textarea
@@ -150,11 +134,11 @@ import { Mail, Clock, MapPin, Send, Check, RefreshCw } from '@lucide/astro';
 							name="message"
 							rows="4"
 							required
-							placeholder="How can we help you today?"
-							class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-surface focus:bg-white text-slate-900 text-base placeholder:text-slate-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all resize-none"
+							placeholder="How can we help today?"
+							class="w-full px-4 py-3 rounded-xl border border-line bg-linen focus:bg-white text-ink text-base placeholder:text-stone-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all resize-none"
 						></textarea>
-						<p id="err-contact-message" class="hidden text-xs font-medium text-rose-600 mt-1" role="alert">
-							Please write at least 10 characters.
+						<p id="err-contact-message" class="hidden text-xs font-medium text-rose-700 mt-1" role="alert">
+							Write at least 10 characters.
 						</p>
 					</div>
 
@@ -163,11 +147,11 @@ import { Mail, Clock, MapPin, Send, Check, RefreshCw } from '@lucide/astro';
 						id="contact-submit"
 						class="w-full min-h-[52px] px-6 rounded-xl bg-primary hover:bg-primary-hover text-white font-semibold text-base flex items-center justify-center gap-2 transition-colors"
 					>
-						<span>Send Message</span>
+						<span>Send message</span>
 						<Send class="w-4 h-4" />
 					</button>
-					<p class="text-[11px] text-slate-500 text-center">
-						Note: For direct backend delivery, connect this form endpoint in production or email <a href="mailto:support@juvania.in" class="text-primary font-medium hover:underline">support@juvania.in</a>.
+					<p class="text-[11px] text-stone-500 text-center">
+						For direct delivery, connect this form endpoint in production or email <a href="mailto:support@juvania.in" class="text-primary font-medium hover:underline">support@juvania.in</a>.
 					</p>
 				</form>
 			</div>
@@ -227,7 +211,7 @@ import { Mail, Clock, MapPin, Send, Check, RefreshCw } from '@lucide/astro';
 			form.reset();
 			if (submitBtn) {
 				submitBtn.disabled = false;
-				submitBtn.innerHTML = '<span>Send Message</span><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>';
+				submitBtn.innerHTML = '<span>Send message</span><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>';
 			}
 		}, 600);
 	});

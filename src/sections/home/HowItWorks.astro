@@ -1,358 +1,77 @@
 ---
-import {
-	Store,
-	Calendar,
-	ClipboardList,
-	Check,
-	ArrowRight,
-	Star,
-	Camera,
-	MapPin,
-	Sparkles,
-	BookOpen,
-	QrCode,
-	Banknote,
-} from '@lucide/astro';
-
 const steps = [
 	{
-		label: 'Pick Shop',
-		title: 'Choose a local shop or tap Auto Match',
-		desc: 'Browse open ironing shops within 1–3 km with upfront rate cards, or let Auto Match pick the best option using 40% distance, 40% rating, and 20% reviews & price.',
+		num: '01',
+		title: 'Pick a shop or tap Auto Match',
+		desc: 'Open shops near you, sorted by distance, ratings, and upfront garment rates.',
 	},
 	{
-		label: 'Book Slot',
-		title: 'Pick a 2-hour window — no pre-counting',
-		desc: 'Choose a convenient slot like 03:00 PM – 05:00 PM. Skip guessing how many clothes are in the basket — your vendor handles the count at your door.',
+		num: '02',
+		title: 'Choose a 2-hour pickup window',
+		desc: 'Select a slot that suits your day. Skip counting clothes in advance.',
 	},
 	{
-		label: 'Doorstep Count',
-		title: 'Approve the exact count at your door',
-		desc: 'When the vendor arrives, garments are counted together in the app with optional pickup photos. You confirm the exact bill before clothes leave your home.',
+		num: '03',
+		title: 'Verify the count at your door',
+		desc: 'Your vendor enters exact garment counts (and optional photos) in the app. You approve the bill before handover.',
 	},
 	{
-		label: 'Crisp Return',
-		title: 'Delivered fresh & settled your way',
-		desc: 'Track real-time push alerts until crisp hangers reach your door. Choose Add to Monthly Khata, Direct UPI (0% fee), or Cash at Doorstep.',
+		num: '04',
+		title: 'Get crisp clothes and settle your way',
+		desc: 'Track pickup to delivery, then add to Monthly Khata, scan direct UPI (0% fee), or pay cash.',
 	},
 ];
 ---
 
-<section id="how-it-works" class="py-14 sm:py-20 lg:py-24 bg-surface border-b border-slate-200">
+<section id="how-it-works" class="py-16 sm:py-24 bg-linen border-b border-line">
 	<div class="max-w-7xl mx-auto px-4 sm:px-6">
-		<div class="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
-			<span class="inline-flex items-center px-3 py-1 rounded-full bg-white border border-slate-200 text-primary text-xs font-semibold mb-3">
-				How It Works
-			</span>
-			<h2 class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-slate-900 tracking-tight">
-				From wrinkled pile to crisp hangers in 4 simple steps.
-			</h2>
-		</div>
-
-		<!-- Mobile Horizontal Step Pill Bar -->
-		<div class="flex lg:hidden gap-2 overflow-x-auto no-scrollbar pb-3 mb-4" role="tablist" aria-label="How Juvania works steps">
-			{steps.map((step, i) => (
-				<button
-					type="button"
-					role="tab"
-					aria-selected={i === 0 ? 'true' : 'false'}
-					data-hiw-step={i}
-					class={`hiw-pill shrink-0 min-h-[44px] px-4 rounded-full text-xs font-semibold border transition-colors ${
-						i === 0
-							? 'bg-primary text-white border-primary'
-							: 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
-					}`}
-				>
-					{i + 1}. {step.label}
-				</button>
-			))}
-		</div>
-
-		<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-			<!-- Desktop Vertical Clickable Step List -->
-			<div class="hidden lg:block lg:col-span-6 space-y-3">
-				{steps.map((step, i) => (
-					<button
-						type="button"
-						data-hiw-step={i}
-						class={`hiw-desktop-step w-full text-left p-5 rounded-2xl border transition-all flex items-start gap-4 ${
-							i === 0
-								? 'bg-white border-primary/30 shadow-card'
-								: 'bg-transparent border-transparent hover:bg-white/70 hover:border-slate-200'
-						}`}
-					>
-						<span
-							class={`hiw-step-num w-9 h-9 rounded-xl font-display font-bold text-sm flex items-center justify-center shrink-0 transition-colors ${
-								i === 0 ? 'bg-primary text-white' : 'bg-white border border-slate-200 text-slate-600'
-							}`}
-						>
-							{i + 1}
-						</span>
-						<span>
-							<span class={`hiw-step-title block font-display font-bold text-base mb-1 transition-colors ${i === 0 ? 'text-slate-900' : 'text-slate-600'}`}>
-								{step.title}
-							</span>
-							<span class="block text-sm text-slate-600 leading-relaxed">
-								{step.desc}
-							</span>
-						</span>
-					</button>
-				))}
+		<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+			<!-- Left Documentary Photograph -->
+			<div class="lg:col-span-5">
+				<figure>
+					<div class="overflow-hidden rounded-2xl bg-white border border-line">
+						<img
+							src="/images/local-press-craft.jpg"
+							alt="Local garment presser steam-pressing a crisp pale-blue cotton shirt collar on a padded ironing table"
+							width="1200"
+							height="900"
+							loading="lazy"
+							class="w-full h-auto aspect-[4/3] object-cover block"
+						/>
+					</div>
+					<figcaption class="mt-3 text-xs sm:text-sm text-ink-muted leading-relaxed">
+						Your clothes stay within 1–3 km. Picked up, steam-pressed, and returned directly by your neighborhood shop.
+					</figcaption>
+				</figure>
 			</div>
 
-			<!-- App Preview Card -->
-			<div class="lg:col-span-6">
-				<div class="max-w-md mx-auto bg-white rounded-3xl border border-slate-200 shadow-card p-5 sm:p-6 flex flex-col justify-between min-h-[410px]">
-					<!-- Top Mobile Caption -->
-					<div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
-						<span class="text-xs font-semibold text-primary" id="hiw-card-kicker">Step 1 of 4 &bull; Pick Shop</span>
-						<div class="flex items-center gap-1" aria-hidden="true">
-							<span class="hiw-dot w-5 h-1.5 rounded-full bg-primary transition-all"></span>
-							<span class="hiw-dot w-1.5 h-1.5 rounded-full bg-slate-200 transition-all"></span>
-							<span class="hiw-dot w-1.5 h-1.5 rounded-full bg-slate-200 transition-all"></span>
-							<span class="hiw-dot w-1.5 h-1.5 rounded-full bg-slate-200 transition-all"></span>
-						</div>
-					</div>
+			<!-- Right Static Editorial 4-Step List -->
+			<div class="lg:col-span-7">
+				<p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-primary mb-3">
+					How it works
+				</p>
+				<h2 class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-ink tracking-tight leading-tight mb-8">
+					Four steps from doorstep to hanger.
+				</h2>
 
-					<!-- Screens -->
-					<div class="flex-1">
-						<!-- Screen 0: Choose Shop or Auto Match -->
-						<div class="hiw-screen space-y-3" data-hiw-panel="0">
+				<ol class="divide-y divide-line border-y border-line">
+					{steps.map((step) => (
+						<li class="py-5 sm:py-6 grid grid-cols-[2.75rem_1fr] gap-3 sm:gap-5 items-start">
+							<span class="font-display font-bold text-sm text-primary tabular-nums pt-0.5">
+								{step.num}
+							</span>
 							<div>
-								<h3 class="font-display font-bold text-lg text-slate-900">Choose Nearby Shop</h3>
-								<p class="text-xs text-slate-600 mt-0.5 lg:hidden">{steps[0].desc}</p>
+								<h3 class="font-display font-bold text-base sm:text-lg text-ink mb-1">
+									{step.title}
+								</h3>
+								<p class="text-sm text-ink-muted leading-relaxed">
+									{step.desc}
+								</p>
 							</div>
-							<div class="p-3 rounded-xl bg-primary-soft border border-primary/20 flex items-center gap-2.5">
-								<Sparkles class="w-4 h-4 text-primary shrink-0" />
-								<div class="text-xs">
-									<p class="font-bold text-primary">Auto Match Recommended</p>
-									<p class="text-slate-600">40% Distance &bull; 40% Rating &bull; 20% Price</p>
-								</div>
-							</div>
-							<div class="p-3.5 rounded-2xl border-2 border-primary bg-white flex items-center justify-between gap-3">
-								<div class="flex items-center gap-3 min-w-0">
-									<div class="w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center shrink-0">
-										<Store class="w-5 h-5" />
-									</div>
-									<div class="min-w-0">
-										<p class="font-bold text-sm text-slate-900 truncate">Shree Sai Steam Press</p>
-										<p class="text-xs text-slate-500">0.6 km &bull; Vesu &bull; Open Now</p>
-									</div>
-								</div>
-								<div class="text-right shrink-0">
-									<p class="inline-flex items-center gap-0.5 text-xs font-bold text-amber-600 tabular-nums">
-										<Star class="w-3.5 h-3.5 fill-amber-500 text-amber-500" /> 4.9
-									</p>
-									<p class="text-xs font-semibold text-slate-700 tabular-nums">From ₹10</p>
-								</div>
-							</div>
-							<div class="p-3.5 rounded-2xl border border-slate-200 bg-surface flex items-center justify-between gap-3">
-								<div class="flex items-center gap-3 min-w-0">
-									<div class="w-10 h-10 rounded-xl bg-white border border-slate-200 text-slate-600 flex items-center justify-center shrink-0">
-										<Store class="w-5 h-5" />
-									</div>
-									<div class="min-w-0">
-										<p class="font-bold text-sm text-slate-900 truncate">Mahadev Ironing</p>
-										<p class="text-xs text-slate-500">1.1 km &bull; Adajan &bull; Open Now</p>
-									</div>
-								</div>
-								<div class="text-right shrink-0">
-									<p class="inline-flex items-center gap-0.5 text-xs font-bold text-amber-600 tabular-nums">
-										<Star class="w-3.5 h-3.5 fill-amber-500 text-amber-500" /> 4.8
-									</p>
-									<p class="text-xs font-semibold text-slate-700 tabular-nums">From ₹8</p>
-								</div>
-							</div>
-						</div>
-
-						<!-- Screen 1: Book 2-Hour Slot -->
-						<div class="hiw-screen hidden space-y-3" data-hiw-panel="1">
-							<div>
-								<h3 class="font-display font-bold text-lg text-slate-900">Select 2-Hour Pickup Slot</h3>
-								<p class="text-xs text-slate-600 mt-0.5 lg:hidden">{steps[1].desc}</p>
-							</div>
-							<div class="space-y-2.5">
-								<div class="p-3.5 rounded-xl bg-primary text-white flex items-center justify-between">
-									<div class="flex items-center gap-2.5">
-										<Calendar class="w-4 h-4 shrink-0" />
-										<span class="font-semibold text-sm">Today &bull; 03:00 – 05:00 PM</span>
-									</div>
-									<Check class="w-4 h-4 shrink-0" />
-								</div>
-								<div class="p-3.5 rounded-xl bg-surface border border-slate-200 text-slate-700 text-sm font-medium">
-									Today &bull; 05:00 – 07:00 PM
-								</div>
-								<div class="p-3.5 rounded-xl bg-surface border border-slate-200 text-slate-700 text-sm font-medium">
-									Tomorrow &bull; 09:00 – 11:00 AM
-								</div>
-							</div>
-							<div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 font-medium flex items-start gap-2">
-								<MapPin class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-								<span>No need to count clothes beforehand — vendor counts at your doorstep.</span>
-							</div>
-						</div>
-
-						<!-- Screen 2: Doorstep Count & Approval -->
-						<div class="hiw-screen hidden space-y-3" data-hiw-panel="2">
-							<div>
-								<h3 class="font-display font-bold text-lg text-slate-900">Doorstep Count &amp; Approval</h3>
-								<p class="text-xs text-slate-600 mt-0.5 lg:hidden">{steps[2].desc}</p>
-							</div>
-							<div class="rounded-2xl bg-surface border border-slate-200 p-4 space-y-2.5 text-sm">
-								<div class="flex justify-between">
-									<span class="text-slate-600">5&times; Shirt (₹10)</span>
-									<span class="font-semibold text-slate-900 tabular-nums">₹50</span>
-								</div>
-								<div class="flex justify-between">
-									<span class="text-slate-600">2&times; Trouser (₹10)</span>
-									<span class="font-semibold text-slate-900 tabular-nums">₹20</span>
-								</div>
-								<div class="flex justify-between">
-									<span class="text-slate-600">1&times; Saree (₹30)</span>
-									<span class="font-semibold text-slate-900 tabular-nums">₹30</span>
-								</div>
-								<div class="border-t border-dashed border-slate-300 pt-2.5 flex justify-between items-center">
-									<span class="font-bold text-slate-900">Confirmed Bill</span>
-									<span class="font-display font-bold text-lg text-primary tabular-nums">₹100</span>
-								</div>
-							</div>
-							<div class="flex items-center gap-2 p-3 rounded-xl bg-white border border-slate-200 text-xs text-slate-700 font-medium">
-								<Camera class="w-4 h-4 text-primary shrink-0" />
-								<span>Optional pickup photo attached for dispute protection</span>
-							</div>
-						</div>
-
-						<!-- Screen 3: Crisp Delivery & Settlement -->
-						<div class="hiw-screen hidden space-y-3" data-hiw-panel="3">
-							<div>
-								<h3 class="font-display font-bold text-lg text-slate-900">Crisp Return &amp; Settle Your Way</h3>
-								<p class="text-xs text-slate-600 mt-0.5 lg:hidden">{steps[3].desc}</p>
-							</div>
-							<div class="grid grid-cols-4 gap-1.5 py-2 text-center">
-								<div class="space-y-1">
-									<div class="w-7 h-7 mx-auto rounded-full bg-emerald-600 text-white flex items-center justify-center"><Check class="w-3.5 h-3.5" /></div>
-									<span class="block text-[10px] font-semibold text-slate-700">Accepted</span>
-								</div>
-								<div class="space-y-1">
-									<div class="w-7 h-7 mx-auto rounded-full bg-emerald-600 text-white flex items-center justify-center"><Check class="w-3.5 h-3.5" /></div>
-									<span class="block text-[10px] font-semibold text-slate-700">Picked Up</span>
-								</div>
-								<div class="space-y-1">
-									<div class="w-7 h-7 mx-auto rounded-full bg-emerald-600 text-white flex items-center justify-center"><Check class="w-3.5 h-3.5" /></div>
-									<span class="block text-[10px] font-semibold text-slate-700">Dispatched</span>
-								</div>
-								<div class="space-y-1">
-									<div class="w-7 h-7 mx-auto rounded-full bg-primary text-white flex items-center justify-center"><Check class="w-3.5 h-3.5" /></div>
-									<span class="block text-[10px] font-bold text-primary">Delivered</span>
-								</div>
-							</div>
-							<div class="space-y-2">
-								<div class="flex items-center gap-2.5 p-3 rounded-xl bg-primary-soft border border-primary/20 text-xs font-semibold text-primary">
-									<BookOpen class="w-4 h-4 shrink-0" />
-									<span>Add to Monthly Khata (+₹100 in Passbook)</span>
-								</div>
-								<div class="flex items-center gap-2.5 p-3 rounded-xl bg-surface border border-slate-200 text-xs font-semibold text-slate-700">
-									<QrCode class="w-4 h-4 text-slate-500 shrink-0" />
-									<span>Direct UPI QR (0% MDR straight to shop)</span>
-								</div>
-								<div class="flex items-center gap-2.5 p-3 rounded-xl bg-surface border border-slate-200 text-xs font-semibold text-slate-700">
-									<Banknote class="w-4 h-4 text-emerald-600 shrink-0" />
-									<span>Cash at Doorstep (logged as ₹0 Khata)</span>
-								</div>
-							</div>
-						</div>
-					</div>
-
-					<!-- Next Step Button -->
-					<div class="pt-4 mt-4 border-t border-slate-100">
-						<button
-							type="button"
-							id="hiw-next-btn"
-							class="w-full min-h-[48px] px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
-						>
-							<span id="hiw-next-label">Next: Book 2-Hour Slot</span>
-							<ArrowRight class="w-4 h-4" />
-						</button>
-					</div>
-				</div>
+						</li>
+					))}
+				</ol>
 			</div>
 		</div>
 	</div>
 </section>
-
-<script>
-	const STEP_LABELS = ['Pick Shop', 'Book Slot', 'Doorstep Count', 'Crisp Return'];
-	const NEXT_LABELS = [
-		'Next: Book 2-Hour Slot',
-		'Next: Doorstep Count',
-		'Next: Crisp Delivery',
-		'Replay from Step 1',
-	];
-
-	let activeIdx = 0;
-
-	const pills = document.querySelectorAll<HTMLButtonElement>('.hiw-pill');
-	const desktopBtns = document.querySelectorAll<HTMLButtonElement>('.hiw-desktop-step');
-	const panels = document.querySelectorAll<HTMLElement>('.hiw-screen');
-	const dots = document.querySelectorAll<HTMLElement>('.hiw-dot');
-	const kicker = document.getElementById('hiw-card-kicker');
-	const nextBtn = document.getElementById('hiw-next-btn');
-	const nextLabel = document.getElementById('hiw-next-label');
-
-	function setStep(idx: number) {
-		activeIdx = idx;
-
-		pills.forEach((p, i) => {
-			const on = i === idx;
-			p.setAttribute('aria-selected', String(on));
-			p.className = `hiw-pill shrink-0 min-h-[44px] px-4 rounded-full text-xs font-semibold border transition-colors ${
-				on ? 'bg-primary text-white border-primary' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
-			}`;
-		});
-
-		desktopBtns.forEach((b, i) => {
-			const on = i === idx;
-			b.className = `hiw-desktop-step w-full text-left p-5 rounded-2xl border transition-all flex items-start gap-4 ${
-				on
-					? 'bg-white border-primary/30 shadow-card'
-					: 'bg-transparent border-transparent hover:bg-white/70 hover:border-slate-200'
-			}`;
-			const num = b.querySelector('.hiw-step-num');
-			const title = b.querySelector('.hiw-step-title');
-			if (num) {
-				num.className = `hiw-step-num w-9 h-9 rounded-xl font-display font-bold text-sm flex items-center justify-center shrink-0 transition-colors ${
-					on ? 'bg-primary text-white' : 'bg-white border border-slate-200 text-slate-600'
-				}`;
-			}
-			if (title) {
-				title.className = `hiw-step-title block font-display font-bold text-base mb-1 transition-colors ${
-					on ? 'text-slate-900' : 'text-slate-600'
-				}`;
-			}
-		});
-
-		panels.forEach((panel, i) => {
-			panel.classList.toggle('hidden', i !== idx);
-		});
-
-		dots.forEach((dot, i) => {
-			dot.className = `hiw-dot h-1.5 rounded-full transition-all ${
-				i === idx ? 'w-5 bg-primary' : 'w-1.5 bg-slate-200'
-			}`;
-		});
-
-		if (kicker) kicker.textContent = `Step ${idx + 1} of 4 • ${STEP_LABELS[idx]}`;
-		if (nextLabel) nextLabel.textContent = NEXT_LABELS[idx];
-	}
-
-	document.querySelectorAll<HTMLButtonElement>('[data-hiw-step]').forEach((el) => {
-		el.addEventListener('click', () => {
-			const step = parseInt(el.getAttribute('data-hiw-step') || '0', 10);
-			setStep(step);
-		});
-	});
-
-	nextBtn?.addEventListener('click', () => {
-		setStep((activeIdx + 1) % 4);
-	});
-</script>

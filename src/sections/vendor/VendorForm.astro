@@ -6,73 +6,69 @@ const openingOptions = ['07:00 AM', '08:00 AM', '09:00 AM', '10:00 AM', '11:00 A
 const closingOptions = ['06:00 PM', '07:00 PM', '08:00 PM', '09:00 PM', '10:00 PM', '11:00 PM'];
 ---
 
-<section class="py-14 sm:py-20 bg-white border-b border-slate-100" id="register">
+<section class="py-16 sm:py-24 bg-white border-b border-line" id="register">
 	<div class="max-w-3xl mx-auto px-4 sm:px-6">
-		<div class="text-center mb-10">
-			<span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-soft text-primary border border-primary/15 text-xs font-semibold mb-3">
-				Partner Application
-			</span>
-			<h2 class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-slate-900 tracking-tight mb-3">
+		<div class="mb-10">
+			<p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-primary mb-3">
+				Partner application
+			</p>
+			<h2 class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-ink tracking-tight mb-3">
 				Register your ironing shop
 			</h2>
-			<p class="text-sm sm:text-base text-slate-600">
-				Takes about 3 minutes. Start with a 30-day free trial — no credit card or auto-debit required.
+			<p class="text-sm sm:text-base text-ink-muted">
+				Takes about 3 minutes. Includes a 30-day free trial with no card or auto-debit.
 			</p>
 		</div>
 
 		<!-- Success State -->
 		<div
 			id="vendor-success-state"
-			class="hidden rounded-3xl bg-white border border-emerald-200 shadow-card p-8 sm:p-10 text-center"
+			class="hidden rounded-2xl bg-linen border border-emerald-200 p-8 sm:p-10 text-center"
 			role="status"
 		>
-			<div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto mb-5">
-				<Check class="w-8 h-8" />
+			<div class="w-14 h-14 rounded-full bg-emerald-700 text-white flex items-center justify-center mx-auto mb-5">
+				<Check class="w-7 h-7" />
 			</div>
-			<h3 class="font-display font-bold text-2xl text-slate-900 mb-2">Application Submitted!</h3>
-			<p class="text-sm sm:text-base text-slate-600 max-w-md mx-auto mb-5">
-				Our Surat operations team is reviewing <strong id="vendor-success-shop" class="font-semibold text-slate-900"></strong> and will notify you at <strong id="vendor-success-email" class="font-semibold text-slate-900"></strong>.
+			<h3 class="font-display font-bold text-2xl text-ink mb-2">Application submitted</h3>
+			<p class="text-sm sm:text-base text-ink-muted max-w-md mx-auto mb-5">
+				Our Surat operations team is reviewing <strong id="vendor-success-shop" class="font-semibold text-ink"></strong> and will email <strong id="vendor-success-email" class="font-semibold text-ink"></strong> within 24 hours.
 			</p>
-			<div class="inline-flex items-center px-4 py-2 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold mb-6">
-				Status: PENDING APPROVAL &bull; Within 24 Hours
-			</div>
-			<div>
-				<button
-					type="button"
-					id="vendor-reset-btn"
-					class="min-h-[48px] px-6 rounded-xl bg-surface hover:bg-slate-100 border border-slate-200 text-slate-800 text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors"
-				>
-					<RefreshCw class="w-4 h-4" />
-					<span>Register Another Shop</span>
-				</button>
-			</div>
+			<p class="text-xs font-semibold uppercase tracking-[0.12em] text-amber-800 mb-6">
+				Status: Pending approval
+			</p>
+			<button
+				type="button"
+				id="vendor-reset-btn"
+				class="min-h-[48px] px-6 rounded-xl bg-white hover:bg-stone-50 border border-line text-ink text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors"
+			>
+				<RefreshCw class="w-4 h-4" />
+				<span>Register another shop</span>
+			</button>
 		</div>
 
 		<!-- Error Banner -->
 		<div
 			id="vendor-error-state"
-			class="hidden rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 px-4 py-3.5 text-sm font-medium mb-6"
+			class="hidden rounded-xl bg-rose-50 border border-rose-200 text-rose-800 px-4 py-3.5 text-sm font-medium mb-6"
 			role="alert"
 		>
 			<span id="vendor-error-msg">Something went wrong. Please check your details and try again.</span>
 		</div>
 
 		<!-- Registration Form -->
-		<form id="partner-form" data-api-base={apiBase} class="space-y-5" novalidate>
-			<!-- Step 1: Shop & Owner Details -->
-			<div class="rounded-3xl bg-surface border border-slate-200 p-5 sm:p-7">
-				<div class="flex items-center gap-3 pb-4 mb-5 border-b border-slate-200">
-					<span class="w-8 h-8 rounded-lg bg-primary text-white font-display font-bold text-sm flex items-center justify-center shrink-0">1</span>
-					<div>
-						<h3 class="font-display font-bold text-base text-slate-900">Shop &amp; Owner Details</h3>
-						<p class="text-xs text-slate-500">Used to create your verified partner profile and OTP login</p>
-					</div>
+		<form id="partner-form" data-api-base={apiBase} class="space-y-8" novalidate>
+			<!-- Step 1 -->
+			<div class="border-t border-line pt-6">
+				<div class="mb-5">
+					<p class="text-xs font-bold text-primary tabular-nums mb-1">01</p>
+					<h3 class="font-display font-bold text-lg text-ink">Shop &amp; owner details</h3>
+					<p class="text-xs text-ink-muted">Used for your partner profile and OTP sign-in.</p>
 				</div>
 
 				<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 					<div>
-						<label for="shopName" class="block text-sm font-semibold text-slate-700 mb-1.5">
-							Shop Name <span class="text-rose-600">*</span>
+						<label for="shopName" class="block text-sm font-semibold text-ink mb-1.5">
+							Shop name <span class="text-rose-600">*</span>
 						</label>
 						<input
 							type="text"
@@ -80,13 +76,13 @@ const closingOptions = ['06:00 PM', '07:00 PM', '08:00 PM', '09:00 PM', '10:00 P
 							name="shopName"
 							required
 							placeholder="e.g. Shree Sai Steam Press"
-							class="w-full min-h-[48px] px-4 rounded-xl border border-slate-300 bg-white text-slate-900 text-base placeholder:text-slate-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
+							class="w-full min-h-[48px] px-4 rounded-xl border border-line bg-linen focus:bg-white text-ink text-base placeholder:text-stone-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
 						/>
 					</div>
 
 					<div>
-						<label for="ownerName" class="block text-sm font-semibold text-slate-700 mb-1.5">
-							Owner Full Name <span class="text-rose-600">*</span>
+						<label for="ownerName" class="block text-sm font-semibold text-ink mb-1.5">
+							Owner full name <span class="text-rose-600">*</span>
 						</label>
 						<input
 							type="text"
@@ -94,13 +90,13 @@ const closingOptions = ['06:00 PM', '07:00 PM', '08:00 PM', '09:00 PM', '10:00 P
 							name="ownerName"
 							required
 							placeholder="e.g. Rameshbhai Patel"
-							class="w-full min-h-[48px] px-4 rounded-xl border border-slate-300 bg-white text-slate-900 text-base placeholder:text-slate-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
+							class="w-full min-h-[48px] px-4 rounded-xl border border-line bg-linen focus:bg-white text-ink text-base placeholder:text-stone-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
 						/>
 					</div>
 
 					<div>
-						<label for="email" class="block text-sm font-semibold text-slate-700 mb-1.5">
-							Email Address <span class="text-rose-600">*</span>
+						<label for="email" class="block text-sm font-semibold text-ink mb-1.5">
+							Email address <span class="text-rose-600">*</span>
 						</label>
 						<input
 							type="email"
@@ -109,17 +105,17 @@ const closingOptions = ['06:00 PM', '07:00 PM', '08:00 PM', '09:00 PM', '10:00 P
 							required
 							autocomplete="email"
 							placeholder="shopowner@example.com"
-							class="w-full min-h-[48px] px-4 rounded-xl border border-slate-300 bg-white text-slate-900 text-base placeholder:text-slate-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
+							class="w-full min-h-[48px] px-4 rounded-xl border border-line bg-linen focus:bg-white text-ink text-base placeholder:text-stone-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
 						/>
-						<p class="text-[11px] text-slate-500 mt-1">Required for approval status &amp; Partner App login OTP</p>
+						<p class="text-[11px] text-stone-500 mt-1">Needed for approval updates and Partner App OTP login.</p>
 					</div>
 
 					<div>
-						<label for="phone" class="block text-sm font-semibold text-slate-700 mb-1.5">
-							Mobile Number <span class="text-rose-600">*</span>
+						<label for="phone" class="block text-sm font-semibold text-ink mb-1.5">
+							Mobile number <span class="text-rose-600">*</span>
 						</label>
-						<div class="flex min-h-[48px] rounded-xl border border-slate-300 bg-white overflow-hidden focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/15 transition-all">
-							<span class="px-3.5 bg-slate-100 border-r border-slate-200 text-slate-700 font-semibold text-sm flex items-center shrink-0">
+						<div class="flex min-h-[48px] rounded-xl border border-line bg-linen focus-within:bg-white overflow-hidden focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/15 transition-all">
+							<span class="px-3.5 bg-stone-200/60 border-r border-line text-ink font-semibold text-sm flex items-center shrink-0">
 								+91
 							</span>
 							<input
@@ -131,26 +127,24 @@ const closingOptions = ['06:00 PM', '07:00 PM', '08:00 PM', '09:00 PM', '10:00 P
 								pattern="[0-9]{10}"
 								maxlength="10"
 								placeholder="9876543210"
-								class="flex-1 min-w-0 px-3.5 py-2.5 bg-transparent text-slate-900 text-base placeholder:text-slate-400 focus:outline-none"
+								class="flex-1 min-w-0 px-3.5 py-2.5 bg-transparent text-ink text-base placeholder:text-stone-400 focus:outline-none"
 							/>
 						</div>
 					</div>
 				</div>
 			</div>
 
-			<!-- Step 2: Shop Location & Service Radius -->
-			<div class="rounded-3xl bg-surface border border-slate-200 p-5 sm:p-7">
-				<div class="flex items-center gap-3 pb-4 mb-5 border-b border-slate-200">
-					<span class="w-8 h-8 rounded-lg bg-primary text-white font-display font-bold text-sm flex items-center justify-center shrink-0">2</span>
-					<div>
-						<h3 class="font-display font-bold text-base text-slate-900">Location &amp; Service Radius</h3>
-						<p class="text-xs text-slate-500">Shows your shop to households inside your chosen radius</p>
-					</div>
+			<!-- Step 2 -->
+			<div class="border-t border-line pt-6">
+				<div class="mb-5">
+					<p class="text-xs font-bold text-primary tabular-nums mb-1">02</p>
+					<h3 class="font-display font-bold text-lg text-ink">Location &amp; service radius</h3>
+					<p class="text-xs text-ink-muted">Shows your shop to households inside your chosen pickup radius.</p>
 				</div>
 
 				<div class="mb-4">
-					<label for="shopAddress" class="block text-sm font-semibold text-slate-700 mb-1.5">
-						Full Shop Address <span class="text-rose-600">*</span>
+					<label for="shopAddress" class="block text-sm font-semibold text-ink mb-1.5">
+						Full shop address <span class="text-rose-600">*</span>
 					</label>
 					<textarea
 						id="shopAddress"
@@ -158,31 +152,30 @@ const closingOptions = ['06:00 PM', '07:00 PM', '08:00 PM', '09:00 PM', '10:00 P
 						rows="2"
 						required
 						placeholder="Shop 12, Near Someshwara Square, Vesu, Surat"
-						class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 text-base placeholder:text-slate-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
+						class="w-full px-4 py-3 rounded-xl border border-line bg-linen focus:bg-white text-ink text-base placeholder:text-stone-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
 					></textarea>
 				</div>
 
-				<div class="rounded-2xl bg-white border border-dashed border-primary/40 p-4 mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+				<div class="rounded-xl bg-linen border border-line p-4 mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
 					<div>
-						<p class="font-semibold text-sm text-slate-900">Pinpoint your shop coordinates</p>
-						<p class="text-xs text-slate-600">Tap to fill latitude &amp; longitude from GPS automatically.</p>
+						<p class="font-semibold text-sm text-ink">Pinpoint shop coordinates</p>
+						<p class="text-xs text-ink-muted">Fill latitude and longitude automatically from your device.</p>
 					</div>
 					<button
 						type="button"
 						id="detect-btn"
-						class="min-h-[48px] px-4 rounded-xl bg-primary-soft hover:bg-primary-tint border border-primary/20 text-primary font-semibold text-sm inline-flex items-center justify-center gap-2 shrink-0 transition-colors"
+						class="min-h-[46px] px-4 rounded-xl bg-white hover:bg-primary-soft border border-line hover:border-primary/40 text-primary font-semibold text-sm inline-flex items-center justify-center gap-2 shrink-0 transition-colors"
 					>
 						<LocateFixed class="w-4 h-4" />
-						<span>Detect My Location</span>
+						<span>Detect my location</span>
 					</button>
 				</div>
 
-				<!-- Inline Geolocation Status Pill -->
 				<p id="geo-status" class="hidden mb-4 px-3.5 py-2.5 rounded-xl text-xs font-medium border" role="status"></p>
 
 				<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
 					<div>
-						<label for="latitude" class="block text-sm font-semibold text-slate-700 mb-1.5">
+						<label for="latitude" class="block text-sm font-semibold text-ink mb-1.5">
 							Latitude <span class="text-rose-600">*</span>
 						</label>
 						<input
@@ -192,12 +185,12 @@ const closingOptions = ['06:00 PM', '07:00 PM', '08:00 PM', '09:00 PM', '10:00 P
 							step="any"
 							required
 							placeholder="21.1702"
-							class="w-full min-h-[48px] px-4 rounded-xl border border-slate-300 bg-white text-slate-900 text-base placeholder:text-slate-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all tabular-nums"
+							class="w-full min-h-[48px] px-4 rounded-xl border border-line bg-linen focus:bg-white text-ink text-base placeholder:text-stone-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all tabular-nums"
 						/>
 					</div>
 
 					<div>
-						<label for="longitude" class="block text-sm font-semibold text-slate-700 mb-1.5">
+						<label for="longitude" class="block text-sm font-semibold text-ink mb-1.5">
 							Longitude <span class="text-rose-600">*</span>
 						</label>
 						<input
@@ -207,19 +200,19 @@ const closingOptions = ['06:00 PM', '07:00 PM', '08:00 PM', '09:00 PM', '10:00 P
 							step="any"
 							required
 							placeholder="72.8311"
-							class="w-full min-h-[48px] px-4 rounded-xl border border-slate-300 bg-white text-slate-900 text-base placeholder:text-slate-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all tabular-nums"
+							class="w-full min-h-[48px] px-4 rounded-xl border border-line bg-linen focus:bg-white text-ink text-base placeholder:text-stone-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all tabular-nums"
 						/>
 					</div>
 
 					<div>
-						<label for="serviceRadiusKm" class="block text-sm font-semibold text-slate-700 mb-1.5">
-							Service Radius <span class="text-rose-600">*</span>
+						<label for="serviceRadiusKm" class="block text-sm font-semibold text-ink mb-1.5">
+							Service radius <span class="text-rose-600">*</span>
 						</label>
 						<select
 							id="serviceRadiusKm"
 							name="serviceRadiusKm"
 							required
-							class="w-full min-h-[48px] px-3.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-base focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
+							class="w-full min-h-[48px] px-3.5 rounded-xl border border-line bg-linen focus:bg-white text-ink text-base focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
 						>
 							<option value="1">1 km</option>
 							<option value="2" selected>2 km (Recommended)</option>
@@ -229,24 +222,22 @@ const closingOptions = ['06:00 PM', '07:00 PM', '08:00 PM', '09:00 PM', '10:00 P
 				</div>
 			</div>
 
-			<!-- Step 3: Operating Hours -->
-			<div class="rounded-3xl bg-surface border border-slate-200 p-5 sm:p-7">
-				<div class="flex items-center gap-3 pb-4 mb-5 border-b border-slate-200">
-					<span class="w-8 h-8 rounded-lg bg-primary text-white font-display font-bold text-sm flex items-center justify-center shrink-0">3</span>
-					<div>
-						<h3 class="font-display font-bold text-base text-slate-900">Operating Hours</h3>
-						<p class="text-xs text-slate-500">You can pause or update timings anytime in the Partner App</p>
-					</div>
+			<!-- Step 3 -->
+			<div class="border-t border-line pt-6">
+				<div class="mb-5">
+					<p class="text-xs font-bold text-primary tabular-nums mb-1">03</p>
+					<h3 class="font-display font-bold text-lg text-ink">Opening hours</h3>
+					<p class="text-xs text-ink-muted">You can pause or adjust timings anytime inside the Partner App.</p>
 				</div>
 
 				<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 					<div>
-						<label for="openingTime" class="block text-sm font-semibold text-slate-700 mb-1.5">Opening Time</label>
+						<label for="openingTime" class="block text-sm font-semibold text-ink mb-1.5">Opening time</label>
 						<select
 							id="openingTime"
 							name="openingTime"
 							required
-							class="w-full min-h-[48px] px-3.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-base focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
+							class="w-full min-h-[48px] px-3.5 rounded-xl border border-line bg-linen focus:bg-white text-ink text-base focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
 						>
 							{openingOptions.map((t) => (
 								<option value={t} selected={t === '09:00 AM'}>{t}</option>
@@ -255,12 +246,12 @@ const closingOptions = ['06:00 PM', '07:00 PM', '08:00 PM', '09:00 PM', '10:00 P
 					</div>
 
 					<div>
-						<label for="closingTime" class="block text-sm font-semibold text-slate-700 mb-1.5">Closing Time</label>
+						<label for="closingTime" class="block text-sm font-semibold text-ink mb-1.5">Closing time</label>
 						<select
 							id="closingTime"
 							name="closingTime"
 							required
-							class="w-full min-h-[48px] px-3.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-base focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
+							class="w-full min-h-[48px] px-3.5 rounded-xl border border-line bg-linen focus:bg-white text-ink text-base focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
 						>
 							{closingOptions.map((t) => (
 								<option value={t} selected={t === '09:00 PM'}>{t}</option>
@@ -273,9 +264,9 @@ const closingOptions = ['06:00 PM', '07:00 PM', '08:00 PM', '09:00 PM', '10:00 P
 			<button
 				type="submit"
 				id="vendor-submit-btn"
-				class="w-full min-h-[54px] px-6 rounded-xl bg-primary hover:bg-primary-hover text-white font-semibold text-base shadow-sm flex items-center justify-center gap-2 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+				class="w-full min-h-[54px] px-6 rounded-xl bg-primary hover:bg-primary-hover text-white font-semibold text-base flex items-center justify-center gap-2 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
 			>
-				<span>Submit Partner Application</span>
+				<span>Submit partner application</span>
 				<ArrowRight class="w-4 h-4" />
 			</button>
 		</form>
@@ -301,9 +292,9 @@ const closingOptions = ['06:00 PM', '07:00 PM', '08:00 PM', '09:00 PM', '10:00 P
 		geoStatus.textContent = text;
 		const palette =
 			tone === 'success'
-				? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+				? 'bg-emerald-50 border-emerald-200 text-emerald-900'
 				: tone === 'warning'
-					? 'bg-amber-50 border-amber-200 text-amber-900'
+					? 'bg-amber-50 border-amber-200 text-amber-950'
 					: 'bg-primary-soft border-primary/20 text-primary';
 		geoStatus.className = `mb-4 px-3.5 py-2.5 rounded-xl text-xs font-medium border ${palette}`;
 	}
@@ -320,7 +311,7 @@ const closingOptions = ['06:00 PM', '07:00 PM', '08:00 PM', '09:00 PM', '10:00 P
 		if (!navigator.geolocation) {
 			latInput.value = '21.170244';
 			lngInput.value = '72.831061';
-			showGeoStatus('Geolocation is unavailable in this browser. Loaded Surat center (21.170244, 72.831061) — adjust manually if needed.', 'warning');
+			showGeoStatus('Geolocation is unavailable in this browser. Loaded Surat center (21.170244, 72.831061); adjust if needed.', 'warning');
 			return;
 		}
 
@@ -337,7 +328,7 @@ const closingOptions = ['06:00 PM', '07:00 PM', '08:00 PM', '09:00 PM', '10:00 P
 			() => {
 				latInput.value = '21.170244';
 				lngInput.value = '72.831061';
-				showGeoStatus('Location permission denied or unavailable. Loaded Surat center (21.170244, 72.831061) — you can edit these coordinates anytime.', 'warning');
+				showGeoStatus('Location permission denied or unavailable. Loaded Surat center (21.170244, 72.831061); you can edit manually.', 'warning');
 				detectBtn.disabled = false;
 			},
 			{ enableHighAccuracy: true, timeout: 10000 },
@@ -373,7 +364,7 @@ const closingOptions = ['06:00 PM', '07:00 PM', '08:00 PM', '09:00 PM', '10:00 P
 			return;
 		}
 		if (Number.isNaN(latitude) || Number.isNaN(longitude)) {
-			showError('Please enter valid latitude and longitude coordinates, or tap Detect My Location.');
+			showError('Please enter valid latitude and longitude coordinates, or tap Detect my location.');
 			return;
 		}
 
@@ -394,7 +385,7 @@ const closingOptions = ['06:00 PM', '07:00 PM', '08:00 PM', '09:00 PM', '10:00 P
 
 		if (submitBtn) {
 			submitBtn.disabled = true;
-			submitBtn.textContent = 'Submitting Application...';
+			submitBtn.textContent = 'Submitting application...';
 		}
 
 		try {
@@ -435,7 +426,7 @@ const closingOptions = ['06:00 PM', '07:00 PM', '08:00 PM', '09:00 PM', '10:00 P
 		} finally {
 			if (submitBtn) {
 				submitBtn.disabled = false;
-				submitBtn.innerHTML = '<span>Submit Partner Application</span><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
+				submitBtn.innerHTML = '<span>Submit partner application</span><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
 			}
 		}
 	});

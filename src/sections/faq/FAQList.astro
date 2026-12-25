@@ -1,134 +1,120 @@
 ---
-import { ChevronDown, User, BookOpen, Store, ShieldCheck, Search } from '@lucide/astro';
+import { ChevronDown, Search } from '@lucide/astro';
 
 const faqGroups = [
 	{
 		category: 'Customers',
-		icon: User,
 		items: [
 			{
 				q: 'How do I book an ironing pickup?',
-				a: 'Open the Juvania app, confirm your address, and either pick a nearby verified ironing shop or tap Auto Match (scored 40% distance, 40% rating, 20% reviews & price). Select a 2-hour pickup slot and submit — no pre-counting needed.',
+				a: 'Open the Juvania app, confirm your address, and pick a nearby verified shop or tap Auto Match (scored 40% distance, 40% rating, 20% reviews and price). Select a 2-hour pickup window and submit.',
 			},
 			{
 				q: 'Do I have to count my clothes before booking?',
-				a: 'No! When the vendor arrives at your doorstep, they count each garment in front of you inside the app (with optional 1–3 pickup photos). You review the exact count and unit prices and confirm digitally before handover.',
+				a: 'No. When the vendor arrives at your doorstep, they count each garment in front of you inside the app (with optional 1–3 pickup photos). You confirm the exact count and bill before handover.',
 			},
 			{
 				q: 'What garments are supported?',
-				a: 'We focus on dedicated ironing and steam pressing for Men’s Wear (Shirt, T-Shirt, Jeans, Trouser, Coat, Kurta, Pyjama) and Women’s Wear (Saree, Kurti, Salwar, Plazo, Dress, Dupatta, Blouse, Skirt).',
+				a: 'Ironing and steam pressing for Men’s Wear (Shirt, T-Shirt, Jeans, Trouser, Coat, Kurta, Pyjama) and Women’s Wear (Saree, Kurti, Salwar, Plazo, Dress, Dupatta, Blouse, Skirt).',
 			},
 			{
 				q: 'Can I track my order and cancel if needed?',
-				a: 'Yes. You get real-time push alerts for Accepted, Picked Up, Out for Delivery, and Delivered. You can cancel orders while they are PENDING or ACCEPTED. Once picked up, cancellation is disabled since garments are already with the shop.',
+				a: 'Yes. You receive status alerts for Accepted, Picked Up, Out for Delivery, and Delivered. You can cancel while an order is PENDING or ACCEPTED. Once picked up, cancellation is disabled.',
 			},
 		],
 	},
 	{
 		category: 'Monthly Khata',
-		icon: BookOpen,
 		items: [
 			{
 				q: 'What is Monthly Khata (Digital Hisaab Passbook)?',
-				a: 'Monthly Khata replaces handwritten laundry diaries and paper chits. Every delivered order appears in a shared date-wise Digital Chithi visible to both you and the vendor — showing exact garment count, order bill, and your running balance.',
+				a: 'Monthly Khata replaces handwritten diaries and paper chits. Every delivered order logs in a shared date-wise Digital Chithi visible to both you and your shop, showing exact clothes, bill amount, and running balance.',
 			},
 			{
 				q: 'What happens if I pay for one order immediately on the spot?',
-				a: 'It still logs in your passbook for complete history! Regular deliveries marked "Add to Khata" add +₹Bill to your running monthly balance, while instant-paid orders show "Paid on Spot (₹0 Khata impact)".',
+				a: 'It still appears in your passbook for complete history. Orders marked "Add to Khata" increase your monthly balance, while instant-paid orders show "Paid on Spot (₹0 Khata impact)".',
 			},
 			{
 				q: 'Can I pay partial cash or pay for just one specific order?',
-				a: 'Yes. You can tap "Pay Only This Order" inside your passbook anytime, or hand partial cash (e.g., ₹500 on an ₹840 tab). The vendor logs the cash credit, can optionally apply a Kasar round-off waiver, and the remaining balance carries forward cleanly to next month.',
+				a: 'Yes. Tap "Pay Only This Order" inside your passbook anytime, or hand partial cash (such as ₹500 on an ₹840 tab). The vendor logs the cash credit, can optionally apply a Kasar round-off waiver, and the remainder carries forward cleanly to next month.',
 			},
 			{
 				q: 'What if I notice a count mistake in my passbook?',
-				a: 'Use the "Report Count Issue" option inside your order passbook entry within 24 hours of delivery. Both parties’ digital doorstep receipt and pickup photos make resolution quick and fair.',
+				a: 'Use "Report Count Issue" inside that order entry within 24 hours of delivery. Both sides can check the digital doorstep receipt and pickup photos for a fast fix.',
 			},
 		],
 	},
 	{
 		category: 'Shop Partners',
-		icon: Store,
 		items: [
 			{
 				q: 'How much does it cost for an ironing shop to join?',
-				a: 'Juvania charges 0% commission per garment. New partners start with a 30-day free trial, followed by a flat ₹299/month prepaid software recharge — strictly manual with zero auto-debit or bank e-mandates.',
+				a: '0% commission per garment. New partners get a 30-day free trial, followed by a flat ₹299/month prepaid software recharge. Strictly manual, with no bank auto-debit or e-mandates.',
 			},
 			{
 				q: 'What is the optional Top Rank Boost?',
-				a: 'In neighborhoods with 5 or more active ironing shops, partners can optionally add a ₹199/month prepaid boost to stay pinned near the top of customer search results.',
+				a: 'In neighborhoods with 5 or more active shops, partners can optionally add a ₹199/month prepaid boost to stay pinned near the top of customer search results.',
 			},
 			{
 				q: 'Do I set my own garment rates and service radius?',
-				a: 'Yes. You control every per-item rate on your rate card, your opening/closing hours, and your hyperlocal pickup radius between 1 km and 3 km (2 km recommended).',
+				a: 'Yes. You control every per-item rate, your opening and closing times, and your pickup radius between 1 km and 3 km (2 km recommended).',
 			},
 			{
 				q: 'How fast is partner approval?',
-				a: 'Our local Surat operations team verifies your shop details and UPI ID within 24 hours of submitting the registration form on the Partner page.',
+				a: 'Our Surat operations team typically verifies your shop details and UPI ID within 24 hours of submitting the form on the Partner page.',
 			},
 		],
 	},
 	{
 		category: 'Payments & Trust',
-		icon: ShieldCheck,
 		items: [
 			{
 				q: 'Does Juvania take a cut from my garment bill?',
-				a: 'No. Customer-to-vendor payments flow 100% directly to the shop via dynamic UPI QR (0% MDR using GPay, PhonePe, Paytm, or BHIM) or cash at the doorstep. There is zero platform markup.',
+				a: 'No. Customer payments flow 100% directly to the shop via dynamic UPI QR (0% MDR through GPay, PhonePe, Paytm, or BHIM) or cash at the doorstep. There is zero markup.',
 			},
 			{
 				q: 'How do you make sure UPI payments go to the right shop?',
-				a: 'Every partner UPI ID is verified during onboarding (via ₹1 penny-drop or manual admin verification) before the shop can go live.',
+				a: 'Every partner UPI ID is verified during onboarding via ₹1 penny-drop or manual admin verification before the shop goes live.',
 			},
 			{
 				q: 'When are phone numbers shared?',
-				a: 'Phone numbers remain hidden until a vendor accepts your order, protecting both customer and partner privacy.',
+				a: 'Phone numbers remain hidden until a vendor accepts your pickup request, protecting both customer and partner privacy.',
 			},
 		],
 	},
 ];
 ---
 
-<section class="py-12 sm:py-16 bg-surface">
+<section class="py-12 sm:py-16 bg-linen">
 	<div class="max-w-3xl mx-auto px-4 sm:px-6">
-		<!-- Empty Search State -->
-		<div id="faq-no-results" class="hidden text-center py-14 bg-white rounded-3xl border border-slate-200 px-6">
-			<div class="w-14 h-14 rounded-2xl bg-surface border border-slate-200 text-slate-400 flex items-center justify-center mx-auto mb-4">
-				<Search class="w-6 h-6" />
-			</div>
-			<h2 class="font-display font-bold text-lg text-slate-900 mb-1">No matching questions</h2>
-			<p class="text-sm text-slate-600 mb-5">Try another keyword or clear your search filter.</p>
+		<div id="faq-no-results" class="hidden text-center py-14 bg-white rounded-2xl border border-line px-6">
+			<Search class="w-6 h-6 text-stone-400 mx-auto mb-3" />
+			<h2 class="font-display font-bold text-lg text-ink mb-1">No matching questions</h2>
+			<p class="text-sm text-ink-muted mb-5">Try another keyword or clear your filter.</p>
 			<button
 				type="button"
 				id="faq-reset-all"
 				class="min-h-[44px] px-5 rounded-xl bg-primary text-white text-sm font-semibold hover:bg-primary-hover transition-colors"
 			>
-				Show All FAQs
+				Show all FAQs
 			</button>
 		</div>
 
-		<!-- Groups -->
-		<div id="faq-groups" class="space-y-10">
+		<div id="faq-groups" class="space-y-12">
 			{faqGroups.map((group) => (
 				<div class="faq-group" data-group-category={group.category}>
-					<div class="flex items-center gap-3 mb-4">
-						<div class="w-10 h-10 rounded-xl bg-white border border-slate-200 text-primary flex items-center justify-center shadow-sm">
-							<group.icon class="w-5 h-5" />
-						</div>
-						<h2 class="font-display font-bold text-xl text-slate-900">{group.category}</h2>
-					</div>
-
-					<div class="space-y-2.5">
+					<h2 class="font-display font-bold text-xl text-ink mb-3">{group.category}</h2>
+					<div class="divide-y divide-line border-y border-line">
 						{group.items.map((item) => (
 							<details
-								class="faq-item group bg-white rounded-2xl border border-slate-200 overflow-hidden"
+								class="faq-item group"
 								data-item-category={group.category}
 							>
-								<summary class="flex items-center justify-between gap-4 min-h-[56px] px-5 py-4 cursor-pointer font-display font-semibold text-sm sm:text-base text-slate-900 hover:bg-slate-50 transition-colors">
+								<summary class="flex items-center justify-between gap-4 min-h-[60px] py-4 cursor-pointer font-display font-semibold text-sm sm:text-base text-ink hover:text-primary transition-colors">
 									<span class="faq-q">{item.q}</span>
-									<ChevronDown class="w-5 h-5 text-slate-400 group-open:rotate-180 group-open:text-primary transition-transform shrink-0" />
+									<ChevronDown class="w-5 h-5 text-stone-400 group-open:rotate-180 group-open:text-primary transition-transform shrink-0" />
 								</summary>
-								<div class="faq-a px-5 pb-5 pt-1 text-sm text-slate-600 leading-relaxed border-t border-slate-100">
+								<div class="faq-a pb-5 pr-8 text-sm text-ink-muted leading-relaxed">
 									{item.a}
 								</div>
 							</details>
@@ -138,17 +124,16 @@ const faqGroups = [
 			))}
 		</div>
 
-		<!-- Bottom Support CTA -->
-		<div class="mt-14 rounded-3xl bg-slate-900 text-white p-7 sm:p-10 text-center">
-			<h2 class="font-display font-bold text-2xl text-white mb-2">Still have a question?</h2>
-			<p class="text-sm sm:text-base text-slate-300 max-w-md mx-auto mb-6">
-				Our Surat team responds daily between 9:00 AM and 8:00 PM IST.
-			</p>
+		<div class="mt-16 pt-10 border-t border-line flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+			<div>
+				<h2 class="font-display font-bold text-xl text-ink mb-1">Still have a question?</h2>
+				<p class="text-sm text-ink-muted">Our Surat team answers daily from 9:00 AM to 8:00 PM IST.</p>
+			</div>
 			<a
 				href="/contact"
-				class="inline-flex items-center justify-center min-h-[48px] px-6 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-semibold text-sm transition-colors"
+				class="inline-flex items-center justify-center min-h-[48px] px-6 rounded-xl bg-primary hover:bg-primary-hover text-white font-semibold text-sm shrink-0 transition-colors"
 			>
-				Contact Support
+				Contact support
 			</a>
 		</div>
 	</div>
@@ -208,7 +193,7 @@ const faqGroups = [
 				const active = p === pill;
 				p.setAttribute('aria-selected', String(active));
 				p.className = `faq-filter-pill shrink-0 min-h-[42px] px-4 rounded-full text-xs sm:text-sm font-semibold border transition-colors ${
-					active ? 'bg-primary text-white border-primary' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+					active ? 'bg-primary text-white border-primary' : 'bg-white text-ink-muted border-line hover:bg-linen'
 				}`;
 			});
 			applyFilters();
@@ -232,7 +217,7 @@ const faqGroups = [
 			const active = p.getAttribute('data-faq-filter') === 'All';
 			p.setAttribute('aria-selected', String(active));
 			p.className = `faq-filter-pill shrink-0 min-h-[42px] px-4 rounded-full text-xs sm:text-sm font-semibold border transition-colors ${
-				active ? 'bg-primary text-white border-primary' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+				active ? 'bg-primary text-white border-primary' : 'bg-white text-ink-muted border-line hover:bg-linen'
 			}`;
 		});
 		applyFilters();

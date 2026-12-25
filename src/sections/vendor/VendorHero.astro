@@ -1,106 +1,63 @@
 ---
-import { ArrowRight, Store, Check } from '@lucide/astro';
+import { ArrowRight } from '@lucide/astro';
 ---
 
-<section class="relative bg-white pt-8 pb-12 sm:pt-12 sm:pb-16 lg:pt-16 lg:pb-20 border-b border-slate-100 overflow-hidden">
-	<div
-		class="absolute inset-0 bg-[linear-gradient(to_right,#e2e8f0_1px,transparent_1px),linear-gradient(to_bottom,#e2e8f0_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] opacity-40 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_0%,#000_25%,transparent_100%)] pointer-events-none"
-		aria-hidden="true"
-	></div>
-
-	<div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+<section class="bg-white pt-8 pb-14 sm:pt-12 sm:pb-20 lg:pt-16 lg:pb-24 border-b border-line">
+	<div class="max-w-7xl mx-auto px-4 sm:px-6">
 		<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-			<div class="lg:col-span-7">
-				<span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold mb-5">
-					<Store class="w-3.5 h-3.5" />
-					<span>Juvania Partner Program &bull; Surat</span>
-				</span>
-
-				<h1 class="font-display font-bold text-[2rem] leading-[1.14] sm:text-4xl lg:text-[3.1rem] lg:leading-[1.12] tracking-tight text-slate-900 mb-4">
-					Grow your ironing shop. Keep <span class="text-primary">100% of every order.</span>
-				</h1>
-
-				<p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl mb-6">
-					Receive nearby orders within your 1–3 km radius, get paid directly via 0%-MDR UPI or cash, and replace paper diaries with Digital Vasooli Khata. Flat ₹299/month prepaid after a 30-day free trial — zero auto-debit.
+			<div class="lg:col-span-6">
+				<p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-primary mb-4">
+					Juvania Partner Program &middot; Surat
 				</p>
 
-				<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-6">
+				<h1 class="font-display font-bold text-[2.05rem] leading-[1.12] sm:text-4xl lg:text-[3rem] lg:leading-[1.1] tracking-tight text-ink mb-5">
+					Grow your ironing shop. Keep every rupee you earn.
+				</h1>
+
+				<p class="text-base sm:text-lg text-ink-muted leading-relaxed max-w-xl mb-7">
+					Receive pickup requests inside your 1–3 km radius, get paid directly via 0%-MDR UPI or cash, and replace paper diaries with Digital Vasooli Khata. Flat ₹299/month prepaid after a 30-day free trial. No auto-debit.
+				</p>
+
+				<div class="flex flex-col sm:flex-row sm:items-center gap-3 mb-7">
 					<a
 						href="#register"
-						class="min-h-[50px] px-6 rounded-xl bg-primary hover:bg-primary-hover text-white font-semibold text-base flex items-center justify-center gap-2 shadow-sm transition-colors"
+						class="min-h-[50px] px-6 rounded-xl bg-primary hover:bg-primary-hover text-white font-semibold text-base inline-flex items-center justify-center gap-2 transition-colors"
 					>
-						<span>Register Your Shop Free</span>
+						<span>Register your shop</span>
 						<ArrowRight class="w-4 h-4" />
 					</a>
 					<a
 						href="#savings"
-						class="min-h-[50px] px-6 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 font-semibold text-base flex items-center justify-center transition-colors"
+						class="min-h-[50px] px-5 rounded-xl text-ink hover:text-primary font-semibold text-sm sm:text-base inline-flex items-center justify-center transition-colors"
 					>
-						See Your Savings
+						Calculate savings &darr;
 					</a>
 				</div>
 
-				<div class="flex flex-wrap gap-x-5 gap-y-2 text-xs sm:text-sm font-medium text-slate-700">
-					<span class="inline-flex items-center gap-1.5">
-						<Check class="w-4 h-4 text-emerald-600" /> 0% commission per garment
-					</span>
-					<span class="inline-flex items-center gap-1.5">
-						<Check class="w-4 h-4 text-emerald-600" /> No bank auto-debit / e-mandate
-					</span>
-					<span class="inline-flex items-center gap-1.5">
-						<Check class="w-4 h-4 text-emerald-600" /> Approved within 24 hours
-					</span>
+				<div class="pt-5 border-t border-line flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm font-medium text-ink-muted">
+					<span><strong class="font-semibold text-ink">0%</strong> commission</span>
+					<span class="text-stone-300" aria-hidden="true">&middot;</span>
+					<span><strong class="font-semibold text-ink">30-day</strong> free trial</span>
+					<span class="text-stone-300" aria-hidden="true">&middot;</span>
+					<span>Approved within <strong class="font-semibold text-ink">24 hrs</strong></span>
 				</div>
 			</div>
 
-			<div class="lg:col-span-5">
-				<div class="max-w-md mx-auto lg:ml-auto bg-white rounded-3xl border border-slate-200 shadow-card overflow-hidden">
-					<div class="relative bg-[#F0F9FF] border-b border-slate-100">
+			<div class="lg:col-span-6">
+				<figure>
+					<div class="overflow-hidden rounded-2xl bg-linen border border-line">
 						<img
-							src="/illustrations/storefront.svg"
-							alt="Illustrated local ironing shop storefront"
-							width="360"
-							height="136"
-							class="w-full h-auto block"
+							src="/images/vendor-shop-shelves.jpg"
+							alt="Sunlit local ironing shop shelves neatly stacked with freshly steam-pressed cotton shirts and kurtas"
+							width="1200"
+							height="900"
+							class="w-full h-auto aspect-[4/3] object-cover block"
 						/>
-						<span class="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-600 text-white text-xs font-semibold shadow-sm">
-							30-Day Free Trial Active
-						</span>
 					</div>
-
-					<div class="p-5 space-y-3">
-						<div class="flex items-center justify-between">
-							<div>
-								<h2 class="font-display font-bold text-base text-slate-900">Partner Dashboard</h2>
-								<p class="text-xs text-slate-500">Surat neighborhood cockpit</p>
-							</div>
-							<span class="px-2.5 py-1 rounded-lg bg-primary-soft text-primary text-xs font-bold">
-								0% Cut
-							</span>
-						</div>
-
-						<div class="grid grid-cols-2 gap-2.5">
-							<div class="rounded-xl bg-surface border border-slate-200 p-3">
-								<p class="text-[11px] font-medium text-slate-500">Today</p>
-								<p class="font-display font-bold text-lg text-slate-900 tabular-nums">14 Orders</p>
-							</div>
-							<div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3">
-								<p class="text-[11px] font-medium text-emerald-800">Commission Paid</p>
-								<p class="font-display font-bold text-lg text-emerald-700 tabular-nums">₹0</p>
-							</div>
-						</div>
-
-						<div class="rounded-xl bg-surface border border-slate-200 p-3.5 flex items-center justify-between gap-2">
-							<div>
-								<p class="text-xs font-medium text-slate-500">Monthly Vasooli Tracked</p>
-								<p class="font-display font-bold text-xl text-slate-900 tabular-nums">₹14,200</p>
-							</div>
-							<span class="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-xs font-semibold text-slate-700">
-								1st–10th Window
-							</span>
-						</div>
-					</div>
-				</div>
+					<figcaption class="mt-3 text-xs sm:text-sm text-ink-muted">
+						0% commission &middot; 30-day free trial &middot; Direct UPI &amp; Cash straight to your bank account
+					</figcaption>
+				</figure>
 			</div>
 		</div>
 	</div>

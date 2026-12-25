@@ -4,40 +4,38 @@ import { Search, X } from '@lucide/astro';
 const categories = ['All', 'Customers', 'Monthly Khata', 'Shop Partners', 'Payments & Trust'];
 ---
 
-<section class="relative bg-white pt-10 pb-8 sm:pt-14 sm:pb-10 border-b border-slate-100">
-	<div class="max-w-3xl mx-auto px-4 sm:px-6 text-center">
-		<span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-soft text-primary border border-primary/15 text-xs font-semibold mb-4">
-			Help Center
-		</span>
-		<h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-slate-900 tracking-tight mb-3">
-			How can we <span class="text-primary">help?</span>
+<section class="bg-white pt-10 pb-8 sm:pt-14 sm:pb-10 border-b border-line">
+	<div class="max-w-3xl mx-auto px-4 sm:px-6">
+		<p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-primary mb-3">
+			Help center
+		</p>
+		<h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-ink tracking-tight mb-3">
+			Frequently asked questions
 		</h1>
-		<p class="text-sm sm:text-base text-slate-600 mb-7">
-			Answers about doorstep counting, Monthly Khata, direct UPI payments, and partnering with Juvania in Surat.
+		<p class="text-sm sm:text-base text-ink-muted mb-7">
+			Direct answers on doorstep counting, Monthly Khata, direct UPI payments, and shop onboarding in Surat.
 		</p>
 
-		<!-- Mobile-First Search Bar -->
-		<div class="relative max-w-xl mx-auto mb-6">
-			<Search class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+		<div class="relative mb-6">
+			<Search class="w-5 h-5 text-stone-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
 			<label for="faq-search" class="sr-only">Search frequently asked questions</label>
 			<input
 				type="search"
 				id="faq-search"
 				placeholder="Search Khata, UPI, pickup slot, commission..."
-				class="w-full min-h-[52px] pl-12 pr-12 rounded-2xl border border-slate-300 bg-surface focus:bg-white text-slate-900 text-base placeholder:text-slate-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
+				class="w-full min-h-[52px] pl-12 pr-12 rounded-xl border border-line bg-linen focus:bg-white text-ink text-base placeholder:text-stone-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
 			/>
 			<button
 				type="button"
 				id="faq-search-clear"
 				aria-label="Clear search"
-				class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-xl text-slate-500 hover:bg-slate-200 flex items-center justify-center transition-colors"
+				class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-lg text-ink-muted hover:bg-stone-200/70 flex items-center justify-center transition-colors"
 			>
 				<X class="w-4 h-4" />
 			</button>
 		</div>
 
-		<!-- Horizontal Scrollable Category Filter Pills -->
-		<div class="flex items-center sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="FAQ categories">
+		<div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="FAQ categories">
 			{categories.map((cat, i) => (
 				<button
 					type="button"
@@ -47,7 +45,7 @@ const categories = ['All', 'Customers', 'Monthly Khata', 'Shop Partners', 'Payme
 					class={`faq-filter-pill shrink-0 min-h-[42px] px-4 rounded-full text-xs sm:text-sm font-semibold border transition-colors ${
 						i === 0
 							? 'bg-primary text-white border-primary'
-							: 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+							: 'bg-white text-ink-muted border-line hover:bg-linen'
 					}`}
 				>
 					{cat}

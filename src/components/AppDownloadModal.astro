@@ -1,5 +1,5 @@
 ---
-import { X, Smartphone, Store, ArrowRight, Check } from '@lucide/astro';
+import { X, ArrowRight, Check } from '@lucide/astro';
 import AppleIcon from './icons/AppleIcon.astro';
 import GooglePlayIcon from './icons/GooglePlayIcon.astro';
 ---
@@ -15,89 +15,76 @@ import GooglePlayIcon from './icons/GooglePlayIcon.astro';
 	<!-- Backdrop -->
 	<div
 		id="download-modal-backdrop"
-		class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm transition-opacity duration-200 opacity-0"
+		class="fixed inset-0 bg-slate-900/35 backdrop-blur-[2px] transition-opacity duration-200 opacity-0"
 	></div>
 
 	<!-- Sheet / Dialog -->
 	<div
 		id="download-modal-panel"
-		class="relative z-10 w-full sm:max-w-md bg-white rounded-t-3xl sm:rounded-3xl border border-slate-200 shadow-2xl p-6 pb-8 sm:p-7 max-h-[90vh] overflow-y-auto translate-y-6 sm:translate-y-4 opacity-0 transition-all duration-200"
+		class="relative z-10 w-full sm:max-w-md bg-white rounded-t-3xl sm:rounded-2xl border border-line shadow-2xl p-6 pb-8 sm:p-7 max-h-[90vh] overflow-y-auto translate-y-6 sm:translate-y-4 opacity-0 transition-all duration-200"
 	>
 		<!-- Mobile Handle -->
-		<div class="w-10 h-1 rounded-full bg-slate-200 mx-auto mb-4 sm:hidden" aria-hidden="true"></div>
+		<div class="w-10 h-1 rounded-full bg-line mx-auto mb-4 sm:hidden" aria-hidden="true"></div>
 
 		<!-- Header -->
-		<div class="flex items-start justify-between gap-4 mb-5">
+		<div class="flex items-start justify-between gap-4 mb-6">
 			<div>
-				<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-soft text-primary text-xs font-semibold mb-2">
-					<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+				<p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-primary mb-1.5">
 					Surat Early Access
-				</span>
-				<h2 id="download-modal-title" class="font-display font-bold text-xl sm:text-2xl text-slate-900 leading-tight">
-					Get the Juvania App
+				</p>
+				<h2 id="download-modal-title" class="font-display font-bold text-xl sm:text-2xl text-ink leading-tight">
+					Get the Juvania app
 				</h2>
-				<p class="text-sm text-slate-600 mt-1">
-					Serving Vesu, Adajan, Pal &amp; Piplod in Surat.
+				<p class="text-sm text-ink-muted mt-1">
+					Serving Vesu, Adajan, Pal and Piplod.
 				</p>
 			</div>
 			<button
 				type="button"
 				id="download-modal-close"
 				aria-label="Close download dialog"
-				class="w-11 h-11 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center shrink-0 transition-colors"
+				class="w-11 h-11 rounded-full bg-linen hover:bg-line/70 text-ink-muted hover:text-ink flex items-center justify-center shrink-0 transition-colors"
 			>
 				<X class="w-5 h-5" />
 			</button>
 		</div>
 
-		<!-- Customer App Card -->
-		<div class="rounded-2xl bg-surface border border-slate-200 p-4 mb-3">
-			<div class="flex items-center gap-3 mb-3">
-				<div class="w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center shrink-0">
-					<Smartphone class="w-5 h-5" />
-				</div>
-				<div>
-					<h3 class="font-display font-bold text-sm text-slate-900">Juvania Customer App</h3>
-					<p class="text-xs text-slate-600">Book nearby ironing shops &amp; track your Monthly Khata</p>
-				</div>
-			</div>
+		<!-- Customer App -->
+		<div class="border-y border-line py-4 mb-4">
+			<p class="font-display font-bold text-sm text-ink mb-0.5">Juvania Customer App</p>
+			<p class="text-xs text-ink-muted mb-3">Book local press shops and view your Monthly Khata passbook.</p>
 			<div class="grid grid-cols-2 gap-2.5">
-				<div class="flex items-center justify-center gap-2 min-h-[44px] px-3 rounded-xl bg-slate-900 text-white text-xs font-semibold opacity-95">
+				<div class="flex items-center justify-center gap-2 min-h-[44px] px-3 rounded-xl bg-primary text-white text-xs font-semibold">
 					<AppleIcon class="w-4 h-4 shrink-0" />
-					<span>iOS • Launching</span>
+					<span>iOS soon</span>
 				</div>
-				<div class="flex items-center justify-center gap-2 min-h-[44px] px-3 rounded-xl bg-white border border-slate-200 text-slate-800 text-xs font-semibold">
+				<div class="flex items-center justify-center gap-2 min-h-[44px] px-3 rounded-xl bg-linen border border-line text-ink text-xs font-semibold">
 					<GooglePlayIcon class="w-4 h-4 shrink-0" />
-					<span>Android • Launching</span>
+					<span>Android soon</span>
 				</div>
 			</div>
 		</div>
 
-		<!-- Partner App Card -->
+		<!-- Partner App Link -->
 		<a
 			href="/vendor#register"
 			data-close-download-modal
-			class="flex items-center justify-between gap-3 rounded-2xl bg-white border border-slate-200 hover:border-primary/40 hover:bg-primary-soft/40 p-4 mb-5 transition-colors group"
+			class="flex items-center justify-between gap-3 py-3 px-4 mb-5 rounded-xl bg-linen border border-line hover:border-primary/40 transition-colors group"
 		>
-			<div class="flex items-center gap-3 min-w-0">
-				<div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-100 flex items-center justify-center shrink-0">
-					<Store class="w-5 h-5" />
-				</div>
-				<div class="min-w-0">
-					<h3 class="font-display font-bold text-sm text-slate-900">Juvania Partner App</h3>
-					<p class="text-xs text-slate-600 truncate">Own an ironing shop? Register at 0% commission</p>
-				</div>
+			<div class="min-w-0">
+				<p class="font-display font-bold text-sm text-ink">Run an ironing shop?</p>
+				<p class="text-xs text-ink-muted truncate">Register for the Partner App at 0% commission</p>
 			</div>
-			<ArrowRight class="w-4 h-4 text-slate-400 group-hover:text-primary group-hover:translate-x-0.5 transition-all shrink-0" />
+			<ArrowRight class="w-4 h-4 text-ink-muted group-hover:text-primary group-hover:translate-x-0.5 transition-all shrink-0" />
 		</a>
 
 		<!-- Get Launch Link Form -->
-		<div class="border-t border-slate-200 pt-5">
-			<h3 class="font-display font-semibold text-sm text-slate-900 mb-1">
-				Get the direct install link on launch day
+		<div>
+			<h3 class="font-display font-semibold text-sm text-ink mb-1">
+				Get the install link on launch day
 			</h3>
-			<p class="text-xs text-slate-600 mb-3">
-				Enter your 10-digit Indian mobile number or email — zero spam.
+			<p class="text-xs text-ink-muted mb-3">
+				Leave a 10-digit Indian mobile number or email. One message when your area opens.
 			</p>
 
 			<form id="early-access-form" class="space-y-2.5" novalidate>
@@ -110,32 +97,32 @@ import GooglePlayIcon from './icons/GooglePlayIcon.astro';
 						inputmode="email"
 						autocomplete="email"
 						placeholder="9876543210 or you@example.com"
-						class="w-full min-h-[48px] px-4 rounded-xl border border-slate-300 bg-white text-slate-900 text-base placeholder:text-slate-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
+						class="w-full min-h-[48px] px-4 rounded-xl border border-line bg-white text-ink text-base placeholder:text-stone-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
 					/>
-					<p id="early-access-error" class="hidden text-xs font-medium text-rose-600 mt-1.5" role="alert"></p>
+					<p id="early-access-error" class="hidden text-xs font-medium text-rose-700 mt-1.5" role="alert"></p>
 				</div>
 				<button
 					type="submit"
 					class="w-full min-h-[48px] px-5 rounded-xl bg-primary hover:bg-primary-hover text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2"
 				>
-					<span>Notify Me &amp; Send Link</span>
+					<span>Send me the link</span>
 					<ArrowRight class="w-4 h-4" />
 				</button>
 			</form>
 
 			<div
 				id="early-access-success"
-				class="hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-left"
+				class="hidden rounded-xl bg-emerald-50 border border-emerald-200 p-4 text-left"
 				role="status"
 			>
 				<div class="flex items-start gap-3">
-					<div class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+					<div class="w-7 h-7 rounded-full bg-emerald-700 text-white flex items-center justify-center shrink-0 mt-0.5">
 						<Check class="w-4 h-4" />
 					</div>
 					<div>
-						<p class="font-semibold text-sm text-emerald-900">You are on the Surat launch list!</p>
+						<p class="font-semibold text-sm text-emerald-900">Saved for Surat launch.</p>
 						<p class="text-xs text-emerald-800 mt-0.5">
-							We will share the direct download link to <strong id="early-access-saved" class="font-semibold"></strong> as soon as your neighborhood goes live.
+							We will send the direct link to <strong id="early-access-saved" class="font-semibold"></strong> as soon as your neighborhood opens.
 						</p>
 					</div>
 				</div>
@@ -222,7 +209,7 @@ import GooglePlayIcon from './icons/GooglePlayIcon.astro';
 		const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw);
 
 		if (!isPhone && !isEmail) {
-			errEl.textContent = 'Please enter a valid 10-digit Indian mobile number or email address.';
+			errEl.textContent = 'Enter a valid 10-digit Indian mobile number or email address.';
 			errEl.classList.remove('hidden');
 			input.focus();
 			return;

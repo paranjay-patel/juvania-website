@@ -1,55 +1,45 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { ArrowRight, Store, Search, MessageSquare } from '@lucide/astro';
+import { ArrowRight } from '@lucide/astro';
 ---
 
 <Layout title="Page Not Found — Juvania">
-	<section class="py-16 sm:py-24 lg:py-28 bg-surface">
-		<div class="max-w-xl mx-auto px-4 sm:px-6 text-center">
-			<span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-soft text-primary border border-primary/15 text-xs font-bold mb-4">
+	<section class="py-20 sm:py-28 bg-linen">
+		<div class="max-w-xl mx-auto px-4 sm:px-6">
+			<p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-primary mb-3 tabular-nums">
 				Error 404
-			</span>
-			<h1 class="font-display font-bold text-6xl sm:text-7xl text-slate-900 tracking-tight mb-3 tabular-nums">
-				404
+			</p>
+			<h1 class="font-display font-bold text-3xl sm:text-4xl text-ink tracking-tight mb-3">
+				Looks like this page got folded away.
 			</h1>
-			<h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 mb-3">
-				Looks like this page <span class="text-primary">got folded away.</span>
-			</h2>
-			<p class="text-sm sm:text-base text-slate-600 mb-8">
-				The link you followed may have moved or no longer exists. Jump back to one of these helpful pages instead.
+			<p class="text-sm sm:text-base text-ink-muted mb-8">
+				The link you followed may have moved or no longer exists.
 			</p>
 
-			<div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 mb-10">
+			<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-10">
 				<a
 					href="/"
-					class="min-h-[50px] px-6 rounded-xl bg-primary hover:bg-primary-hover text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
+					class="min-h-[50px] px-6 rounded-xl bg-primary hover:bg-primary-hover text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors"
 				>
-					<span>Back to Homepage</span>
+					<span>Back to homepage</span>
 					<ArrowRight class="w-4 h-4" />
 				</a>
 				<a
 					href="/contact"
-					class="min-h-[50px] px-6 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 font-semibold text-sm flex items-center justify-center transition-colors"
+					class="min-h-[50px] px-6 rounded-xl bg-white hover:bg-stone-50 border border-line text-ink font-semibold text-sm inline-flex items-center justify-center transition-colors"
 				>
-					Contact Support
+					Contact support
 				</a>
 			</div>
 
-			<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
-				<a href="/vendor" class="rounded-2xl bg-white border border-slate-200 hover:border-primary/40 p-4 transition-colors">
-					<Store class="w-4 h-4 text-primary mb-2" />
-					<p class="font-display font-bold text-sm text-slate-900">Partner Page</p>
-					<p class="text-xs text-slate-500">0% commission shops</p>
+			<div class="divide-y divide-line border-y border-line text-sm">
+				<a href="/vendor" class="flex items-center justify-between min-h-[48px] text-ink hover:text-primary font-medium transition-colors">
+					<span>Partner page (0% commission)</span>
+					<ArrowRight class="w-4 h-4 text-stone-400" />
 				</a>
-				<a href="/faq" class="rounded-2xl bg-white border border-slate-200 hover:border-primary/40 p-4 transition-colors">
-					<Search class="w-4 h-4 text-primary mb-2" />
-					<p class="font-display font-bold text-sm text-slate-900">Help &amp; FAQ</p>
-					<p class="text-xs text-slate-500">Khata &amp; UPI answers</p>
-				</a>
-				<a href="/contact" class="rounded-2xl bg-white border border-slate-200 hover:border-primary/40 p-4 transition-colors">
-					<MessageSquare class="w-4 h-4 text-primary mb-2" />
-					<p class="font-display font-bold text-sm text-slate-900">Support</p>
-					<p class="text-xs text-slate-500">Surat daily team</p>
+				<a href="/faq" class="flex items-center justify-between min-h-[48px] text-ink hover:text-primary font-medium transition-colors">
+					<span>Help &amp; Monthly Khata FAQ</span>
+					<ArrowRight class="w-4 h-4 text-stone-400" />
 				</a>
 			</div>
 		</div>

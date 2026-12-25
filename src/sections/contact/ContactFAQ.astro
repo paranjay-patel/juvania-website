@@ -8,35 +8,29 @@ const faqs = [
 	},
 	{
 		q: 'How quickly do you respond?',
-		a: 'We aim to reply within 2 hours during support hours. For active pickups, use the direct Call button inside your Juvania app once your shop accepts the order.',
+		a: 'We aim to reply within 2 hours during support hours. For active pickups, use the direct Call button inside your app once your shop accepts the order.',
 	},
 	{
 		q: 'Where is Juvania currently operating?',
-		a: 'We are currently piloting in Surat, Gujarat — focusing on Vesu, Adajan, Pal, and Piplod before expanding across all of Surat and Gujarat.',
+		a: 'We are currently piloting in Surat, Gujarat across Vesu, Adajan, Pal, and Piplod before expanding to more neighborhoods.',
 	},
 ];
 ---
 
-<section class="py-12 sm:py-16 bg-white">
+<section class="py-14 sm:py-20 bg-white">
 	<div class="max-w-3xl mx-auto px-4 sm:px-6">
-		<div class="text-center mb-8">
-			<h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 tracking-tight">
-				Quick support answers
-			</h2>
-		</div>
+		<h2 class="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight mb-8">
+			Quick answers
+		</h2>
 
-		<div class="space-y-3">
+		<div class="divide-y divide-line border-y border-line">
 			{faqs.map((item, idx) => (
-				<details
-					name="contact-faq"
-					open={idx === 0}
-					class="group bg-surface rounded-2xl border border-slate-200 overflow-hidden"
-				>
-					<summary class="flex items-center justify-between gap-4 min-h-[56px] px-5 py-4 cursor-pointer font-display font-semibold text-sm sm:text-base text-slate-900 hover:bg-slate-100/60 transition-colors">
+				<details name="contact-faq" open={idx === 0} class="group">
+					<summary class="flex items-center justify-between gap-4 min-h-[60px] py-4 cursor-pointer font-display font-semibold text-sm sm:text-base text-ink hover:text-primary transition-colors">
 						<span>{item.q}</span>
-						<ChevronDown class="w-5 h-5 text-slate-400 group-open:rotate-180 group-open:text-primary transition-transform shrink-0" />
+						<ChevronDown class="w-5 h-5 text-stone-400 group-open:rotate-180 group-open:text-primary transition-transform shrink-0" />
 					</summary>
-					<div class="px-5 pb-5 pt-1 text-sm text-slate-600 leading-relaxed border-t border-slate-200/70 bg-white">
+					<div class="pb-5 pr-8 text-sm text-ink-muted leading-relaxed">
 						{item.a}
 					</div>
 				</details>

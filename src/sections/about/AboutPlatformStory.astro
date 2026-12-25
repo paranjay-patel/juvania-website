@@ -1,48 +1,41 @@
 ---
-import { Receipt, BookOpen, ShieldCheck } from '@lucide/astro';
 ---
 
-<section class="py-14 sm:py-20 bg-white border-b border-slate-100">
-	<div class="max-w-7xl mx-auto px-4 sm:px-6">
-		<div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-			<span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-soft text-primary border border-primary/15 text-xs font-semibold mb-3">
-				Why Juvania Exists
-			</span>
-			<h2 class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-slate-900 tracking-tight">
-				Built around how Surat actually handles laundry.
-			</h2>
+<section class="py-16 sm:py-24 bg-white border-b border-line">
+	<div class="max-w-3xl mx-auto px-4 sm:px-6">
+		<p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-primary mb-3">
+			A note from Surat
+		</p>
+		<h2 class="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight leading-tight mb-8">
+			Why we skipped the warehouse model.
+		</h2>
+
+		<div class="space-y-6 text-sm sm:text-base text-ink-muted leading-relaxed">
+			<p>
+				When we spoke with families across Surat, almost everyone already had a pressman they liked. They didn&rsquo;t want clothes hauled 10 km away to a central factory in mixed bags. They wanted the same careful collar press they already trusted, minus the paper diaries and missed calls.
+			</p>
+			<p>
+				The friction always showed up at the end of the month. A torn chit, a forgotten date, or two different counts written down in a hurry. That one moment (&ldquo;14 tareekh ko maine 10 kapde nahi, 6 diye the&rdquo;) creates tension for both households and shop owners.
+			</p>
+			<p>
+				We also heard why shop owners refuse typical delivery apps. Losing 15% to 20% on a ₹10 shirt leaves almost nothing behind, and recurring bank auto-debits erode trust immediately. So Juvania charges 0% commission per garment, sends payments straight to the shop via UPI or cash, and charges a flat ₹299/month manual prepaid recharge after a 30-day free trial.
+			</p>
 		</div>
 
-		<div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-			<div class="rounded-3xl bg-surface border border-slate-200 p-6 sm:p-7">
-				<div class="w-11 h-11 rounded-2xl bg-rose-50 border border-rose-200 text-rose-600 flex items-center justify-center mb-4">
-					<Receipt class="w-5 h-5" />
-				</div>
-				<h3 class="font-display font-bold text-lg text-slate-900 mb-2">1. The Paper-Chit Problem</h3>
-				<p class="text-sm text-slate-600 leading-relaxed">
-					Families in Vesu, Adajan, Pal, and Piplod keep running tabs with the same pressman for years — yet scribbled diaries trigger month-end count disputes and awkward cash follow-ups.
-				</p>
+		<figure class="mt-10">
+			<div class="overflow-hidden rounded-2xl border border-line bg-linen">
+				<img
+					src="/images/doorstep-handover.jpg"
+					alt="Freshly pressed cotton shirts and an ivory kurta ready by a sunlit apartment doorway"
+					width="1200"
+					height="900"
+					loading="lazy"
+					class="w-full h-auto aspect-[4/3] object-cover block"
+				/>
 			</div>
-
-			<div class="rounded-3xl bg-surface border border-slate-200 p-6 sm:p-7">
-				<div class="w-11 h-11 rounded-2xl bg-amber-50 border border-amber-200 text-amber-700 flex items-center justify-center mb-4">
-					<BookOpen class="w-5 h-5" />
-				</div>
-				<h3 class="font-display font-bold text-lg text-slate-900 mb-2">2. Why Commission Apps Fail</h3>
-				<p class="text-sm text-slate-600 leading-relaxed">
-					Charging 15–20% per shirt or demanding bank auto-debts breaks neighborhood trust. Local ironing only works when the shop keeps 100% of every garment bill.
-				</p>
-			</div>
-
-			<div class="rounded-3xl bg-primary-soft border border-primary/20 p-6 sm:p-7">
-				<div class="w-11 h-11 rounded-2xl bg-white border border-primary/15 text-primary flex items-center justify-center mb-4">
-					<ShieldCheck class="w-5 h-5" />
-				</div>
-				<h3 class="font-display font-bold text-lg text-slate-900 mb-2">3. The Juvania Model</h3>
-				<p class="text-sm text-slate-700 leading-relaxed">
-					Doorstep counting with photo proof, direct 0%-MDR UPI or Cash, a shared Digital Monthly Khata passbook, and a flat ₹299/mo prepaid software recharge for shops.
-				</p>
-			</div>
-		</div>
+			<figcaption class="mt-3 text-xs text-stone-500">
+				Independent press shops handle pickup, pressing, and return within a 1–3 km neighborhood radius.
+			</figcaption>
+		</figure>
 	</div>
 </section>

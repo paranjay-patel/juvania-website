@@ -1,53 +1,49 @@
 ---
 const steps = [
 	{
-		num: '1',
-		title: 'Apply in 3 Mins',
-		desc: 'Submit your shop details, email, phone, and exact location pin using the form below.',
+		num: '01',
+		title: 'Apply in 3 minutes',
+		desc: 'Send your shop name, email, phone number, and map coordinates below.',
 	},
 	{
-		num: '2',
-		title: '24-Hour Verification',
-		desc: 'Our Surat team verifies your shop and UPI ID so customer payments land accurately.',
+		num: '02',
+		title: '24-hour local check',
+		desc: 'Our Surat team verifies your shop details and UPI ID so payments land accurately.',
 	},
 	{
-		num: '3',
-		title: 'Set Rate Card & Radius',
-		desc: 'Choose your own per-item ironing prices, working hours, and 1–3 km pickup radius.',
+		num: '03',
+		title: 'Set your rates & radius',
+		desc: 'Enter your per-item ironing prices, timings, and 1–3 km pickup radius.',
 	},
 	{
-		num: '4',
-		title: 'Accept & Keep 100%',
-		desc: 'Receive doorstep requests, count clothes on arrival, and collect direct UPI, cash, or Monthly Khata.',
+		num: '04',
+		title: 'Accept & keep 100%',
+		desc: 'Take nearby orders, count at the doorstep, and collect UPI, cash, or Monthly Khata.',
 	},
 ];
 ---
 
-<section class="py-14 sm:py-20 bg-surface border-b border-slate-200">
+<section class="py-16 sm:py-24 bg-linen border-b border-line">
 	<div class="max-w-7xl mx-auto px-4 sm:px-6">
-		<div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-			<span class="inline-flex items-center px-3 py-1 rounded-full bg-white border border-slate-200 text-primary text-xs font-semibold mb-3">
-				Onboarding Flow
-			</span>
-			<h2 class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-slate-900 tracking-tight">
-				Go live in 4 straightforward steps.
+		<div class="max-w-2xl mb-10 sm:mb-12">
+			<p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-primary mb-3">
+				Onboarding
+			</p>
+			<h2 class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-ink tracking-tight">
+				Go live in four steps.
 			</h2>
 		</div>
 
-		<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-			{steps.map((step, idx) => (
-				<div class="bg-white rounded-2xl border border-slate-200 p-6 relative">
-					<div
-						class={`w-11 h-11 rounded-xl font-display font-bold text-base flex items-center justify-center mb-4 ${
-							idx === 3 ? 'bg-primary text-white shadow-sm' : 'bg-primary-soft text-primary border border-primary/15'
-						}`}
-					>
+		<ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+			{steps.map((step) => (
+				<li class="border-t-2 border-ink/15 pt-5">
+					<span class="block font-display font-bold text-xs text-primary tracking-[0.1em] tabular-nums mb-2">
 						{step.num}
-					</div>
-					<h3 class="font-display font-bold text-base text-slate-900 mb-1.5">{step.title}</h3>
-					<p class="text-sm text-slate-600 leading-relaxed">{step.desc}</p>
-				</div>
+					</span>
+					<h3 class="font-display font-bold text-base sm:text-lg text-ink mb-1.5">{step.title}</h3>
+					<p class="text-sm text-ink-muted leading-relaxed">{step.desc}</p>
+				</li>
 			))}
-		</div>
+		</ol>
 	</div>
 </section>

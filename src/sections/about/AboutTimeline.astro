@@ -4,72 +4,60 @@ import { ArrowRight } from '@lucide/astro';
 const milestones = [
 	{
 		phase: 'Phase 1',
-		status: 'Completed',
-		title: 'Neighborhood Research in Surat',
-		desc: 'Shadowed households and local ironing shops to map real-world doorstep counting, direct UPI, and Monthly Khata habits.',
+		status: 'Done',
+		title: 'Field research across Surat',
+		desc: 'Spoke with households and local press shops to map doorstep counting, direct UPI, and Monthly Khata habits.',
 		current: false,
 	},
 	{
 		phase: 'Phase 2',
-		status: 'Completed',
-		title: 'Platform & Khata Passbook Engine',
-		desc: 'Built the Customer App, Partner App, Admin Panel, NestJS API, and decoupled Digital Chithi Monthly Khata ledger.',
+		status: 'Done',
+		title: 'Apps & Digital Khata ledger',
+		desc: 'Built the Customer App, Partner App, Admin Panel, NestJS API, and shared Digital Chithi passbook engine.',
 		current: false,
 	},
 	{
 		phase: 'Phase 3',
 		status: 'Current',
-		title: 'Surat Pilot Launch',
-		desc: 'Onboarding households and verified local ironing shops across Vesu, Adajan, Pal, and Piplod with a 30-day free partner trial.',
+		title: 'Surat pilot launch',
+		desc: 'Onboarding families and verified local shops across Vesu, Adajan, Pal, and Piplod with a 30-day free partner trial.',
 		current: true,
 	},
 ];
 ---
 
-<section class="py-14 sm:py-20 bg-white">
-	<div class="max-w-4xl mx-auto px-4 sm:px-6">
-		<div class="text-center mb-10 sm:mb-12">
-			<span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-soft text-primary border border-primary/15 text-xs font-semibold mb-3">
-				Roadmap
-			</span>
-			<h2 class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-slate-900 tracking-tight">
-				Where we are today
-			</h2>
-		</div>
+<section class="py-16 sm:py-24 bg-white">
+	<div class="max-w-3xl mx-auto px-4 sm:px-6">
+		<p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-primary mb-3">
+			Roadmap
+		</p>
+		<h2 class="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight mb-8">
+			Where we are today
+		</h2>
 
-		<div class="space-y-4">
+		<ol class="divide-y divide-line border-y border-line mb-10">
 			{milestones.map((m) => (
-				<div
-					class={`rounded-2xl border p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-4 ${
-						m.current ? 'bg-primary-soft border-primary/30' : 'bg-surface border-slate-200'
-					}`}
-				>
-					<div class="flex items-center gap-2 shrink-0 sm:w-40">
-						<span
-							class={`px-2.5 py-1 rounded-full text-xs font-bold ${
-								m.current ? 'bg-primary text-white' : 'bg-white border border-slate-200 text-slate-700'
-							}`}
-						>
+				<li class="py-6 flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-8">
+					<div class="sm:w-36 shrink-0 flex items-center gap-2.5">
+						<span class={`text-xs font-bold uppercase tracking-[0.1em] ${m.current ? 'text-primary' : 'text-stone-500'}`}>
 							{m.status}
 						</span>
-						<span class="text-xs font-semibold text-slate-500">{m.phase}</span>
+						<span class="text-xs text-stone-400">{m.phase}</span>
 					</div>
 					<div>
-						<h3 class="font-display font-bold text-base text-slate-900 mb-1">{m.title}</h3>
-						<p class="text-sm text-slate-600 leading-relaxed">{m.desc}</p>
+						<h3 class="font-display font-bold text-base sm:text-lg text-ink mb-1">{m.title}</h3>
+						<p class="text-sm text-ink-muted leading-relaxed">{m.desc}</p>
 					</div>
-				</div>
+				</li>
 			))}
-		</div>
+		</ol>
 
-		<div class="mt-10 text-center">
-			<a
-				href="/vendor#register"
-				class="inline-flex items-center justify-center gap-2 min-h-[50px] px-6 rounded-xl bg-primary hover:bg-primary-hover text-white font-semibold text-sm sm:text-base transition-colors"
-			>
-				<span>Join the Surat Pilot as a Partner</span>
-				<ArrowRight class="w-4 h-4" />
-			</a>
-		</div>
+		<a
+			href="/vendor#register"
+			class="inline-flex items-center justify-center gap-2 min-h-[50px] px-6 rounded-xl bg-primary hover:bg-primary-hover text-white font-semibold text-sm sm:text-base transition-colors"
+		>
+			<span>Join the Surat pilot as a shop partner</span>
+			<ArrowRight class="w-4 h-4" />
+		</a>
 	</div>
 </section>
