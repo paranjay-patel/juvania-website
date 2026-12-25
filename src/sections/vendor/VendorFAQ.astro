@@ -1,66 +1,57 @@
 ---
-import { HelpCircle } from '@lucide/astro';
+import { ChevronDown } from '@lucide/astro';
+
+const faqs = [
+	{
+		q: 'How much commission does Juvania charge?',
+		a: '0%. Juvania takes zero commission on the clothes you iron. New partners receive a 30-day free launch period, followed by a flat ₹299/month prepaid software recharge — strictly manual with no auto-debit or bank e-mandate.',
+	},
+	{
+		q: 'How do I receive customer payments?',
+		a: 'Directly from the customer! Payments go straight to your verified UPI ID (0% MDR) or as physical cash at the doorstep. For regular society customers, you can also maintain a Monthly Khata passbook and settle during your chosen collection window (e.g., 1st–10th).',
+	},
+	{
+		q: 'Who handles pickup and delivery?',
+		a: 'You do — within your chosen 1–3 km service radius. Because Juvania keeps orders strictly hyperlocal, your clothes never get mixed up with third-party courier fleets and you build direct loyalty with nearby households.',
+	},
+	{
+		q: 'How does doorstep counting protect my shop?',
+		a: 'When you arrive for pickup, you count the clothes in front of the customer and log exact quantities (plus optional pickup photos) inside the Partner App. The customer approves the digital receipt before leaving, eliminating post-delivery count disputes.',
+	},
+	{
+		q: 'How long does partner approval take?',
+		a: 'Our local Surat operations team typically verifies your shop details and UPI ID within 24 hours. Once approved, you receive access to the Juvania Partner App using your registered email OTP.',
+	},
+];
 ---
-	<!-- FAQ Section -->
-	<section class="py-20 bg-white">
-		<div class="max-w-4xl mx-auto px-4 sm:px-6">
-			<div class="text-center mb-16">
-				<span class="inline-block px-4 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-primary font-bold text-sm mb-4">FAQ</span>
-				<h2 class="font-display text-3xl md:text-5xl font-extrabold text-slate-900 tracking-tight">Frequently Asked Questions</h2>
-			</div>
 
-			<div class="space-y-4">
-				<!-- FAQ 1 -->
-				<details name="vendor-faq" class="group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden" open>
-					<summary class="flex justify-between items-center font-bold cursor-pointer list-none p-6 text-slate-900 text-lg hover:bg-slate-100/50 transition-colors">
-						<span>How do I receive payments?</span>
-						<span class="transition group-open:rotate-180 text-primary">
-							<HelpCircle class="w-5 h-5" />
-						</span>
-					</summary>
-					<div class="p-6 pt-0 border-t border-slate-200/50 text-slate-600 text-sm md:text-base leading-relaxed bg-white">
-						All digital customer payments are collected securely on the Juvania platform. Payouts are compiled and sent directly to your registered bank account every Wednesday.
-					</div>
-				</details>
-
-				<!-- FAQ 2 -->
-				<details name="vendor-faq" class="group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden">
-					<summary class="flex justify-between items-center font-bold cursor-pointer list-none p-6 text-slate-900 text-lg hover:bg-slate-100/50 transition-colors">
-						<span>Are there any signup or registration fees?</span>
-						<span class="transition group-open:rotate-180 text-primary">
-							<HelpCircle class="w-5 h-5" />
-						</span>
-					</summary>
-					<div class="p-6 pt-0 border-t border-slate-200/50 text-slate-600 text-sm md:text-base leading-relaxed bg-white">
-						No, registering your shop on Juvania is absolutely free. We only charge a small performance-based commission per successful order generated through our application.
-					</div>
-				</details>
-
-				<!-- FAQ 3 -->
-				<details name="vendor-faq" class="group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden">
-					<summary class="flex justify-between items-center font-bold cursor-pointer list-none p-6 text-slate-900 text-lg hover:bg-slate-100/50 transition-colors">
-						<span>How does the delivery process work?</span>
-						<span class="transition group-open:rotate-180 text-primary">
-							<HelpCircle class="w-5 h-5" />
-						</span>
-					</summary>
-					<div class="p-6 pt-0 border-t border-slate-200/50 text-slate-600 text-sm md:text-base leading-relaxed bg-white">
-						When a customer requests an order, you will be notified on your partner app. You are responsible for picking up the clothes, counting them at the doorstep, returning to your shop to perform the service, and delivering them back within the selected schedule.
-					</div>
-				</details>
-
-				<!-- FAQ 4 -->
-				<details name="vendor-faq" class="group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden">
-					<summary class="flex justify-between items-center font-bold cursor-pointer list-none p-6 text-slate-900 text-lg hover:bg-slate-100/50 transition-colors">
-						<span>What happens if a customer disputes the cloth count?</span>
-						<span class="transition group-open:rotate-180 text-primary">
-							<HelpCircle class="w-5 h-5" />
-						</span>
-					</summary>
-					<div class="p-6 pt-0 border-t border-slate-200/50 text-slate-600 text-sm md:text-base leading-relaxed bg-white">
-						Juvania resolves disputes by requiring you to count clothes physically at the customer's doorstep and inputting the exact count directly inside the app, which the customer confirms digitally at that moment. This eliminates post-delivery disputes.
-					</div>
-				</details>
-			</div>
+<section class="py-14 sm:py-20 bg-surface">
+	<div class="max-w-3xl mx-auto px-4 sm:px-6">
+		<div class="text-center mb-10">
+			<span class="inline-flex items-center px-3 py-1 rounded-full bg-white border border-slate-200 text-primary text-xs font-semibold mb-3">
+				Partner FAQ
+			</span>
+			<h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 tracking-tight">
+				Questions from shop owners
+			</h2>
 		</div>
-	</section>
+
+		<div class="space-y-3">
+			{faqs.map((item, idx) => (
+				<details
+					name="vendor-faq"
+					open={idx === 0}
+					class="group bg-white rounded-2xl border border-slate-200 overflow-hidden"
+				>
+					<summary class="flex items-center justify-between gap-4 min-h-[56px] px-5 py-4 cursor-pointer font-display font-semibold text-sm sm:text-base text-slate-900 hover:bg-slate-50 transition-colors">
+						<span>{item.q}</span>
+						<ChevronDown class="w-5 h-5 text-slate-400 group-open:rotate-180 group-open:text-primary transition-transform shrink-0" />
+					</summary>
+					<div class="px-5 pb-5 pt-1 text-sm text-slate-600 leading-relaxed border-t border-slate-100">
+						{item.a}
+					</div>
+				</details>
+			))}
+		</div>
+	</div>
+</section>

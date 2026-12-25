@@ -1,214 +1,450 @@
 ---
+import { LocateFixed, Check, ArrowRight, RefreshCw } from '@lucide/astro';
+
+const apiBase = import.meta.env.PUBLIC_API_BASE_URL || 'http://localhost:4000/api/v1';
+const openingOptions = ['07:00 AM', '08:00 AM', '09:00 AM', '10:00 AM', '11:00 AM'];
+const closingOptions = ['06:00 PM', '07:00 PM', '08:00 PM', '09:00 PM', '10:00 PM', '11:00 PM'];
 ---
-	<!-- Registration Form Section -->
-	<section class="py-20 bg-slate-50 border-t border-b border-slate-200" id="register">
-		<div class="max-w-3xl mx-auto px-4 sm:px-6">
-			<div class="text-center mb-12">
-				<span class="inline-block px-4 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 font-bold text-sm mb-4">Application Form</span>
-				<h2 class="font-display text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">Apply as a Juvania Partner</h2>
-				<p class="text-slate-600">Register your shop below to start receiving orders. It only takes 3 minutes.</p>
-			</div>
 
-			<!-- Success State -->
-			<div id="success-state" class="hidden bg-white border border-slate-200 rounded-3xl p-10 text-center shadow-2xl">
-				<div class="text-6xl mb-6">🎉</div>
-				<h3 class="font-display text-2xl font-bold text-slate-900 mb-4">Application Submitted!</h3>
-				<p class="text-slate-600 mb-6">Our Surat operations team is reviewing your application for <strong id="success-shop-name" class="text-slate-900"></strong>.</p>
-				<div class="inline-block bg-amber-50 text-amber-700 font-bold text-sm px-6 py-2.5 rounded-full border border-amber-200/50 mb-6">
-					Status: PENDING APPROVAL (Within 24 Hours)
-				</div>
-				<p class="text-xs text-slate-400 max-w-sm mx-auto">We will contact you via SMS as soon as your account is activated. Thank you!</p>
-			</div>
-
-			<!-- Error State -->
-			<div id="error-state" class="hidden bg-red-50 border border-red-200 text-red-800 px-5 py-4 rounded-2xl flex items-center gap-3 mb-8 font-medium">
-				<span class="text-xl">⚠️</span>
-				<span id="error-msg">Something went wrong. Please try again.</span>
-			</div>
-
-			<!-- Form -->
-			<form id="partner-form" class="flex flex-col gap-6">
-				<!-- Step 1: Basic Details -->
-				<div class="bg-white border border-slate-200 rounded-3xl p-8 shadow-sm">
-					<div class="flex items-center gap-4 mb-6 pb-4 border-b border-slate-100">
-						<div class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold text-sm">1</div>
-						<h3 class="font-display font-bold text-slate-900 text-lg">Basic Details</h3>
-					</div>
-					<div class="grid md:grid-cols-2 gap-6">
-						<div class="flex flex-col gap-2">
-							<label for="shopName" class="text-sm font-semibold text-slate-600">Shop Name</label>
-							<input type="text" id="shopName" name="shopName" required placeholder="e.g. Sai Laundry" class="px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 focus:outline-none focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10 transition-all placeholder:text-slate-400" />
-						</div>
-						<div class="flex flex-col gap-2">
-							<label for="ownerName" class="text-sm font-semibold text-slate-600">Owner's Full Name</label>
-							<input type="text" id="ownerName" name="ownerName" required placeholder="John Doe" class="px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 focus:outline-none focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10 transition-all placeholder:text-slate-400" />
-						</div>
-						<div class="flex flex-col gap-2 md:col-span-2">
-							<label for="phone" class="text-sm font-semibold text-slate-600">Mobile Number</label>
-							<div class="flex border border-slate-200 rounded-xl overflow-hidden bg-slate-50 focus-within:border-primary focus-within:bg-white focus-within:ring-4 focus-within:ring-primary/10 transition-all">
-								<span class="px-4 py-3 bg-slate-100 border-r border-slate-200 text-slate-600 font-semibold">+91</span>
-								<input type="tel" id="phone" name="phone" required pattern="[0-9]{10}" placeholder="9876543210" class="flex-1 px-4 py-3 border-none bg-transparent focus:outline-none text-slate-900 placeholder:text-slate-400" />
-							</div>
-						</div>
-					</div>
-				</div>
-
-				<!-- Step 2: Location & Service -->
-				<div class="bg-white border border-slate-200 rounded-3xl p-8 shadow-sm">
-					<div class="flex items-center gap-4 mb-6 pb-4 border-b border-slate-100">
-						<div class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold text-sm">2</div>
-						<h3 class="font-display font-bold text-slate-900 text-lg">Location & Service Area</h3>
-					</div>
-					
-					<div class="flex flex-col gap-2 mb-6">
-						<label for="shopAddress" class="text-sm font-semibold text-slate-600">Full Shop Address</label>
-						<textarea id="shopAddress" name="shopAddress" rows="2" required placeholder="Shop 12, Ring Road, Surat" class="px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 focus:outline-none focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10 transition-all placeholder:text-slate-400"></textarea>
-					</div>
-
-					<div class="flex flex-col sm:flex-row justify-between items-center bg-slate-50 p-6 rounded-2xl border border-dashed border-primary gap-4">
-						<div class="text-center sm:text-left">
-							<h4 class="font-bold text-slate-900 text-sm">Pinpoint your shop</h4>
-							<p class="text-xs text-slate-600 mt-1">We use this to show your shop to nearby customers on the map.</p>
-						</div>
-						<button type="button" id="detect-btn" class="w-full sm:w-auto inline-flex items-center justify-center px-4 py-2.5 rounded-xl font-semibold text-sm bg-white text-slate-900 border border-slate-200 shadow-sm hover:bg-slate-100 transition-all shrink-0">📍 Detect My Location</button>
-					</div>
-					
-					<div class="grid md:grid-cols-3 gap-6 mt-6">
-						<div class="flex flex-col gap-2">
-							<label for="latitude" class="text-sm font-semibold text-slate-600">Latitude</label>
-							<input type="number" id="latitude" name="latitude" step="any" required placeholder="21.1702" class="px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 focus:outline-none focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10 transition-all placeholder:text-slate-400" />
-						</div>
-						<div class="flex flex-col gap-2">
-							<label for="longitude" class="text-sm font-semibold text-slate-600">Longitude</label>
-							<input type="number" id="longitude" name="longitude" step="any" required placeholder="72.8311" class="px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 focus:outline-none focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10 transition-all placeholder:text-slate-400" />
-						</div>
-						<div class="flex flex-col gap-2">
-							<label for="serviceRadiusKm" class="text-sm font-semibold text-slate-600">Service Radius</label>
-							<select id="serviceRadiusKm" name="serviceRadiusKm" required class="px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 focus:outline-none focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10 transition-all">
-								<option value="1">1 km</option>
-								<option value="2" selected>2 km (Recommended)</option>
-								<option value="3">3 km</option>
-								<option value="5">5 km</option>
-							</select>
-						</div>
-					</div>
-				</div>
-
-				<!-- Step 3: Operating Hours -->
-				<div class="bg-white border border-slate-200 rounded-3xl p-8 shadow-sm">
-					<div class="flex items-center gap-4 mb-6 pb-4 border-b border-slate-100">
-						<div class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold text-sm">3</div>
-						<h3 class="font-display font-bold text-slate-900 text-lg">Operating Hours</h3>
-					</div>
-					<div class="grid md:grid-cols-2 gap-6">
-						<div class="flex flex-col gap-2">
-							<label for="openingTime" class="text-sm font-semibold text-slate-600">Opening Time</label>
-							<input type="text" id="openingTime" name="openingTime" required placeholder="09:00 AM" class="px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 focus:outline-none focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10 transition-all placeholder:text-slate-400" />
-						</div>
-						<div class="flex flex-col gap-2">
-							<label for="closingTime" class="text-sm font-semibold text-slate-600">Closing Time</label>
-							<input type="text" id="closingTime" name="closingTime" required placeholder="08:00 PM" class="px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 focus:outline-none focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10 transition-all placeholder:text-slate-400" />
-						</div>
-					</div>
-				</div>
-
-				<button type="submit" id="submit-btn" class="w-full py-4 rounded-2xl font-semibold text-lg bg-slate-900 text-white shadow-sm hover:bg-slate-800 hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2">
-					Submit Application
-				</button>
-			</form>
+<section class="py-14 sm:py-20 bg-white border-b border-slate-100" id="register">
+	<div class="max-w-3xl mx-auto px-4 sm:px-6">
+		<div class="text-center mb-10">
+			<span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-soft text-primary border border-primary/15 text-xs font-semibold mb-3">
+				Partner Application
+			</span>
+			<h2 class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-slate-900 tracking-tight mb-3">
+				Register your ironing shop
+			</h2>
+			<p class="text-sm sm:text-base text-slate-600">
+				Takes about 3 minutes. Start with a 30-day free trial — no credit card or auto-debit required.
+			</p>
 		</div>
-	</section>
 
-	<script>
-		// Geolocation Logic
-		const detectBtn = document.getElementById('detect-btn');
-		const latInput = document.getElementById('latitude') as HTMLInputElement;
-		const lngInput = document.getElementById('longitude') as HTMLInputElement;
+		<!-- Success State -->
+		<div
+			id="vendor-success-state"
+			class="hidden rounded-3xl bg-white border border-emerald-200 shadow-card p-8 sm:p-10 text-center"
+			role="status"
+		>
+			<div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto mb-5">
+				<Check class="w-8 h-8" />
+			</div>
+			<h3 class="font-display font-bold text-2xl text-slate-900 mb-2">Application Submitted!</h3>
+			<p class="text-sm sm:text-base text-slate-600 max-w-md mx-auto mb-5">
+				Our Surat operations team is reviewing <strong id="vendor-success-shop" class="font-semibold text-slate-900"></strong> and will notify you at <strong id="vendor-success-email" class="font-semibold text-slate-900"></strong>.
+			</p>
+			<div class="inline-flex items-center px-4 py-2 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold mb-6">
+				Status: PENDING APPROVAL &bull; Within 24 Hours
+			</div>
+			<div>
+				<button
+					type="button"
+					id="vendor-reset-btn"
+					class="min-h-[48px] px-6 rounded-xl bg-surface hover:bg-slate-100 border border-slate-200 text-slate-800 text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors"
+				>
+					<RefreshCw class="w-4 h-4" />
+					<span>Register Another Shop</span>
+				</button>
+			</div>
+		</div>
 
-		detectBtn?.addEventListener('click', () => {
-			if (!navigator.geolocation) {
-				alert('Geolocation not supported by your browser.');
-				return;
-			}
-			
-			detectBtn.innerHTML = '<span class="inline-block w-4 h-4 border-2 border-slate-900 border-t-transparent rounded-full animate-spin mr-2"></span> Detecting...';
-			
-			navigator.geolocation.getCurrentPosition(
-				(pos) => {
-					latInput.value = pos.coords.latitude.toFixed(6);
-					lngInput.value = pos.coords.longitude.toFixed(6);
-					detectBtn.innerHTML = '✅ Location Saved';
-					detectBtn.classList.remove('bg-white', 'text-slate-900', 'border-slate-200', 'hover:bg-slate-100');
-					detectBtn.classList.add('bg-emerald-500', 'text-white', 'border-emerald-500', 'hover:bg-emerald-600');
-				},
-				(err) => {
-					console.error(err);
-					alert('Could not detect location. Defaulting to Surat center.');
-					latInput.value = "21.170244";
-					lngInput.value = "72.831061";
-					detectBtn.innerHTML = '📍 Loaded Default';
-				},
-				{ enableHighAccuracy: true }
-			);
-		});
+		<!-- Error Banner -->
+		<div
+			id="vendor-error-state"
+			class="hidden rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 px-4 py-3.5 text-sm font-medium mb-6"
+			role="alert"
+		>
+			<span id="vendor-error-msg">Something went wrong. Please check your details and try again.</span>
+		</div>
 
-		// Form Submission Logic
-		const form = document.getElementById('partner-form') as HTMLFormElement;
-		const successState = document.getElementById('success-state');
-		const errorState = document.getElementById('error-state');
-		const errorMsg = document.getElementById('error-msg');
-		const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement;
-		const successShopName = document.getElementById('success-shop-name');
+		<!-- Registration Form -->
+		<form id="partner-form" data-api-base={apiBase} class="space-y-5" novalidate>
+			<!-- Step 1: Shop & Owner Details -->
+			<div class="rounded-3xl bg-surface border border-slate-200 p-5 sm:p-7">
+				<div class="flex items-center gap-3 pb-4 mb-5 border-b border-slate-200">
+					<span class="w-8 h-8 rounded-lg bg-primary text-white font-display font-bold text-sm flex items-center justify-center shrink-0">1</span>
+					<div>
+						<h3 class="font-display font-bold text-base text-slate-900">Shop &amp; Owner Details</h3>
+						<p class="text-xs text-slate-500">Used to create your verified partner profile and OTP login</p>
+					</div>
+				</div>
 
-		form?.addEventListener('submit', async (e) => {
-			e.preventDefault();
-			errorState?.classList.add('hidden');
+				<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+					<div>
+						<label for="shopName" class="block text-sm font-semibold text-slate-700 mb-1.5">
+							Shop Name <span class="text-rose-600">*</span>
+						</label>
+						<input
+							type="text"
+							id="shopName"
+							name="shopName"
+							required
+							placeholder="e.g. Shree Sai Steam Press"
+							class="w-full min-h-[48px] px-4 rounded-xl border border-slate-300 bg-white text-slate-900 text-base placeholder:text-slate-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
+						/>
+					</div>
+
+					<div>
+						<label for="ownerName" class="block text-sm font-semibold text-slate-700 mb-1.5">
+							Owner Full Name <span class="text-rose-600">*</span>
+						</label>
+						<input
+							type="text"
+							id="ownerName"
+							name="ownerName"
+							required
+							placeholder="e.g. Rameshbhai Patel"
+							class="w-full min-h-[48px] px-4 rounded-xl border border-slate-300 bg-white text-slate-900 text-base placeholder:text-slate-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
+						/>
+					</div>
+
+					<div>
+						<label for="email" class="block text-sm font-semibold text-slate-700 mb-1.5">
+							Email Address <span class="text-rose-600">*</span>
+						</label>
+						<input
+							type="email"
+							id="email"
+							name="email"
+							required
+							autocomplete="email"
+							placeholder="shopowner@example.com"
+							class="w-full min-h-[48px] px-4 rounded-xl border border-slate-300 bg-white text-slate-900 text-base placeholder:text-slate-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
+						/>
+						<p class="text-[11px] text-slate-500 mt-1">Required for approval status &amp; Partner App login OTP</p>
+					</div>
+
+					<div>
+						<label for="phone" class="block text-sm font-semibold text-slate-700 mb-1.5">
+							Mobile Number <span class="text-rose-600">*</span>
+						</label>
+						<div class="flex min-h-[48px] rounded-xl border border-slate-300 bg-white overflow-hidden focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/15 transition-all">
+							<span class="px-3.5 bg-slate-100 border-r border-slate-200 text-slate-700 font-semibold text-sm flex items-center shrink-0">
+								+91
+							</span>
+							<input
+								type="tel"
+								id="phone"
+								name="phone"
+								required
+								inputmode="numeric"
+								pattern="[0-9]{10}"
+								maxlength="10"
+								placeholder="9876543210"
+								class="flex-1 min-w-0 px-3.5 py-2.5 bg-transparent text-slate-900 text-base placeholder:text-slate-400 focus:outline-none"
+							/>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Step 2: Shop Location & Service Radius -->
+			<div class="rounded-3xl bg-surface border border-slate-200 p-5 sm:p-7">
+				<div class="flex items-center gap-3 pb-4 mb-5 border-b border-slate-200">
+					<span class="w-8 h-8 rounded-lg bg-primary text-white font-display font-bold text-sm flex items-center justify-center shrink-0">2</span>
+					<div>
+						<h3 class="font-display font-bold text-base text-slate-900">Location &amp; Service Radius</h3>
+						<p class="text-xs text-slate-500">Shows your shop to households inside your chosen radius</p>
+					</div>
+				</div>
+
+				<div class="mb-4">
+					<label for="shopAddress" class="block text-sm font-semibold text-slate-700 mb-1.5">
+						Full Shop Address <span class="text-rose-600">*</span>
+					</label>
+					<textarea
+						id="shopAddress"
+						name="shopAddress"
+						rows="2"
+						required
+						placeholder="Shop 12, Near Someshwara Square, Vesu, Surat"
+						class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 text-base placeholder:text-slate-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
+					></textarea>
+				</div>
+
+				<div class="rounded-2xl bg-white border border-dashed border-primary/40 p-4 mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+					<div>
+						<p class="font-semibold text-sm text-slate-900">Pinpoint your shop coordinates</p>
+						<p class="text-xs text-slate-600">Tap to fill latitude &amp; longitude from GPS automatically.</p>
+					</div>
+					<button
+						type="button"
+						id="detect-btn"
+						class="min-h-[48px] px-4 rounded-xl bg-primary-soft hover:bg-primary-tint border border-primary/20 text-primary font-semibold text-sm inline-flex items-center justify-center gap-2 shrink-0 transition-colors"
+					>
+						<LocateFixed class="w-4 h-4" />
+						<span>Detect My Location</span>
+					</button>
+				</div>
+
+				<!-- Inline Geolocation Status Pill -->
+				<p id="geo-status" class="hidden mb-4 px-3.5 py-2.5 rounded-xl text-xs font-medium border" role="status"></p>
+
+				<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+					<div>
+						<label for="latitude" class="block text-sm font-semibold text-slate-700 mb-1.5">
+							Latitude <span class="text-rose-600">*</span>
+						</label>
+						<input
+							type="number"
+							id="latitude"
+							name="latitude"
+							step="any"
+							required
+							placeholder="21.1702"
+							class="w-full min-h-[48px] px-4 rounded-xl border border-slate-300 bg-white text-slate-900 text-base placeholder:text-slate-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all tabular-nums"
+						/>
+					</div>
+
+					<div>
+						<label for="longitude" class="block text-sm font-semibold text-slate-700 mb-1.5">
+							Longitude <span class="text-rose-600">*</span>
+						</label>
+						<input
+							type="number"
+							id="longitude"
+							name="longitude"
+							step="any"
+							required
+							placeholder="72.8311"
+							class="w-full min-h-[48px] px-4 rounded-xl border border-slate-300 bg-white text-slate-900 text-base placeholder:text-slate-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all tabular-nums"
+						/>
+					</div>
+
+					<div>
+						<label for="serviceRadiusKm" class="block text-sm font-semibold text-slate-700 mb-1.5">
+							Service Radius <span class="text-rose-600">*</span>
+						</label>
+						<select
+							id="serviceRadiusKm"
+							name="serviceRadiusKm"
+							required
+							class="w-full min-h-[48px] px-3.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-base focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
+						>
+							<option value="1">1 km</option>
+							<option value="2" selected>2 km (Recommended)</option>
+							<option value="3">3 km</option>
+						</select>
+					</div>
+				</div>
+			</div>
+
+			<!-- Step 3: Operating Hours -->
+			<div class="rounded-3xl bg-surface border border-slate-200 p-5 sm:p-7">
+				<div class="flex items-center gap-3 pb-4 mb-5 border-b border-slate-200">
+					<span class="w-8 h-8 rounded-lg bg-primary text-white font-display font-bold text-sm flex items-center justify-center shrink-0">3</span>
+					<div>
+						<h3 class="font-display font-bold text-base text-slate-900">Operating Hours</h3>
+						<p class="text-xs text-slate-500">You can pause or update timings anytime in the Partner App</p>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+					<div>
+						<label for="openingTime" class="block text-sm font-semibold text-slate-700 mb-1.5">Opening Time</label>
+						<select
+							id="openingTime"
+							name="openingTime"
+							required
+							class="w-full min-h-[48px] px-3.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-base focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
+						>
+							{openingOptions.map((t) => (
+								<option value={t} selected={t === '09:00 AM'}>{t}</option>
+							))}
+						</select>
+					</div>
+
+					<div>
+						<label for="closingTime" class="block text-sm font-semibold text-slate-700 mb-1.5">Closing Time</label>
+						<select
+							id="closingTime"
+							name="closingTime"
+							required
+							class="w-full min-h-[48px] px-3.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-base focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
+						>
+							{closingOptions.map((t) => (
+								<option value={t} selected={t === '09:00 PM'}>{t}</option>
+							))}
+						</select>
+					</div>
+				</div>
+			</div>
+
+			<button
+				type="submit"
+				id="vendor-submit-btn"
+				class="w-full min-h-[54px] px-6 rounded-xl bg-primary hover:bg-primary-hover text-white font-semibold text-base shadow-sm flex items-center justify-center gap-2 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+			>
+				<span>Submit Partner Application</span>
+				<ArrowRight class="w-4 h-4" />
+			</button>
+		</form>
+	</div>
+</section>
+
+<script>
+	const form = document.getElementById('partner-form') as HTMLFormElement | null;
+	const detectBtn = document.getElementById('detect-btn') as HTMLButtonElement | null;
+	const geoStatus = document.getElementById('geo-status');
+	const latInput = document.getElementById('latitude') as HTMLInputElement | null;
+	const lngInput = document.getElementById('longitude') as HTMLInputElement | null;
+	const successState = document.getElementById('vendor-success-state');
+	const successShop = document.getElementById('vendor-success-shop');
+	const successEmail = document.getElementById('vendor-success-email');
+	const errorState = document.getElementById('vendor-error-state');
+	const errorMsg = document.getElementById('vendor-error-msg');
+	const submitBtn = document.getElementById('vendor-submit-btn') as HTMLButtonElement | null;
+	const resetBtn = document.getElementById('vendor-reset-btn');
+
+	function showGeoStatus(text: string, tone: 'success' | 'info' | 'warning') {
+		if (!geoStatus) return;
+		geoStatus.textContent = text;
+		const palette =
+			tone === 'success'
+				? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+				: tone === 'warning'
+					? 'bg-amber-50 border-amber-200 text-amber-900'
+					: 'bg-primary-soft border-primary/20 text-primary';
+		geoStatus.className = `mb-4 px-3.5 py-2.5 rounded-xl text-xs font-medium border ${palette}`;
+	}
+
+	function showError(msg: string) {
+		if (errorMsg) errorMsg.textContent = msg;
+		errorState?.classList.remove('hidden');
+		errorState?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+	}
+
+	detectBtn?.addEventListener('click', () => {
+		if (!latInput || !lngInput) return;
+
+		if (!navigator.geolocation) {
+			latInput.value = '21.170244';
+			lngInput.value = '72.831061';
+			showGeoStatus('Geolocation is unavailable in this browser. Loaded Surat center (21.170244, 72.831061) — adjust manually if needed.', 'warning');
+			return;
+		}
+
+		detectBtn.disabled = true;
+		showGeoStatus('Detecting your shop location via GPS...', 'info');
+
+		navigator.geolocation.getCurrentPosition(
+			(pos) => {
+				latInput.value = pos.coords.latitude.toFixed(6);
+				lngInput.value = pos.coords.longitude.toFixed(6);
+				showGeoStatus(`Location saved (${latInput.value}, ${lngInput.value}).`, 'success');
+				detectBtn.disabled = false;
+			},
+			() => {
+				latInput.value = '21.170244';
+				lngInput.value = '72.831061';
+				showGeoStatus('Location permission denied or unavailable. Loaded Surat center (21.170244, 72.831061) — you can edit these coordinates anytime.', 'warning');
+				detectBtn.disabled = false;
+			},
+			{ enableHighAccuracy: true, timeout: 10000 },
+		);
+	});
+
+	form?.addEventListener('submit', async (e) => {
+		e.preventDefault();
+		errorState?.classList.add('hidden');
+
+		const formData = new FormData(form);
+		const shopName = String(formData.get('shopName') || '').trim();
+		const ownerName = String(formData.get('ownerName') || '').trim();
+		const email = String(formData.get('email') || '').trim().toLowerCase();
+		const rawPhone = String(formData.get('phone') || '').replace(/\D/g, '');
+		const shopAddress = String(formData.get('shopAddress') || '').trim();
+		const latitude = parseFloat(String(formData.get('latitude') || ''));
+		const longitude = parseFloat(String(formData.get('longitude') || ''));
+		const serviceRadiusKm = parseInt(String(formData.get('serviceRadiusKm') || '2'), 10);
+		const openingTime = String(formData.get('openingTime') || '09:00 AM');
+		const closingTime = String(formData.get('closingTime') || '09:00 PM');
+
+		if (!shopName || !ownerName || !shopAddress) {
+			showError('Please fill in your shop name, owner name, and full shop address.');
+			return;
+		}
+		if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+			showError('Please enter a valid email address for approval updates and Partner App login.');
+			return;
+		}
+		if (!/^[0-9]{10}$/.test(rawPhone)) {
+			showError('Please enter a valid 10-digit Indian mobile number.');
+			return;
+		}
+		if (Number.isNaN(latitude) || Number.isNaN(longitude)) {
+			showError('Please enter valid latitude and longitude coordinates, or tap Detect My Location.');
+			return;
+		}
+
+		const payload = {
+			email,
+			phone: `+91${rawPhone}`,
+			ownerName,
+			shopName,
+			shopAddress,
+			latitude,
+			longitude,
+			serviceRadiusKm,
+			openingTime,
+			closingTime,
+		};
+
+		const apiBase = form.getAttribute('data-api-base') || 'http://localhost:4000/api/v1';
+
+		if (submitBtn) {
 			submitBtn.disabled = true;
-			submitBtn.innerHTML = '<span class="inline-block w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin mr-2"></span> Submitting...';
+			submitBtn.textContent = 'Submitting Application...';
+		}
 
-			const formData = new FormData(form);
-			const payload = {
-				phone: "+91" + formData.get('phone'),
-				ownerName: formData.get('ownerName'),
-				shopName: formData.get('shopName'),
-				shopAddress: formData.get('shopAddress'),
-				latitude: parseFloat(formData.get('latitude') as string),
-				longitude: parseFloat(formData.get('longitude') as string),
-				serviceRadiusKm: parseInt(formData.get('serviceRadiusKm') as string),
-				openingTime: formData.get('openingTime'),
-				closingTime: formData.get('closingTime'),
-			};
+		try {
+			const response = await fetch(`${apiBase.replace(/\/$/, '')}/auth/vendor/register`, {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify(payload),
+			});
 
+			let result: any = {};
 			try {
-				const response = await fetch('http://localhost:4000/api/v1/auth/vendor/register', {
-					method: 'POST',
-					headers: { 'Content-Type': 'application/json' },
-					body: JSON.stringify(payload),
-				});
-
-				const result = await response.json();
-
-				if (!response.ok) {
-					throw new Error(result.message || 'Submission failed');
-				}
-
-				if (successShopName) successShopName.textContent = payload.shopName as string;
-				form.classList.add('hidden');
-				successState?.classList.remove('hidden');
-				
-				// Track custom event
-				if (typeof window.trackEvent === 'function') {
-					window.trackEvent('vendor_form_submit', { shopName: payload.shopName });
-				}
-				
-				window.scrollTo({ top: document.getElementById('register')?.offsetTop! - 100, behavior: 'smooth' });
-
-			} catch (err: any) {
-				console.error(err);
-				if (errorMsg) errorMsg.textContent = err.message || 'Server error. Try again.';
-				errorState?.classList.remove('hidden');
-				submitBtn.disabled = false;
-				submitBtn.innerHTML = 'Submit Application';
+				result = await response.json();
+			} catch {
+				result = {};
 			}
-		});
-	</script>
+
+			if (!response.ok) {
+				throw new Error(Array.isArray(result.message) ? result.message.join(', ') : result.message || 'Could not submit application. Please verify your details.');
+			}
+
+			if (successShop) successShop.textContent = shopName;
+			if (successEmail) successEmail.textContent = email;
+			form.classList.add('hidden');
+			successState?.classList.remove('hidden');
+
+			if (typeof (window as any).trackEvent === 'function') {
+				(window as any).trackEvent('vendor_form_submit', { serviceRadiusKm });
+			}
+
+			document.getElementById('register')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+		} catch (err: any) {
+			const isNetwork = err?.name === 'TypeError' || /failed to fetch/i.test(err?.message || '');
+			showError(
+				isNetwork
+					? 'Could not reach the Juvania server right now. Please confirm the API server is running or email support@juvania.in.'
+					: err?.message || 'Submission failed. Please try again.',
+			);
+		} finally {
+			if (submitBtn) {
+				submitBtn.disabled = false;
+				submitBtn.innerHTML = '<span>Submit Partner Application</span><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
+			}
+		}
+	});
+
+	resetBtn?.addEventListener('click', () => {
+		form?.reset();
+		geoStatus?.classList.add('hidden');
+		errorState?.classList.add('hidden');
+		successState?.classList.add('hidden');
+		form?.classList.remove('hidden');
+	});
+</script>

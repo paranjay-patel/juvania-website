@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 136" width="1080" height="408">
+  <defs>
+    <linearGradient id="windowShine" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="40%" stop-color="#F8FAFC" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#E0F2FE" stop-opacity="0.6"/>
+    </linearGradient>
+    <filter id="softElevation" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#006591" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- 1. Background Fill (Exact 360 x 136 aspect ratio matching card header) -->
+  <rect width="360" height="136" fill="#F0F9FF"/>
+
+  <!-- Subtle Minimal Backdrop Circle -->
+  <circle cx="180" cy="72" r="54" fill="#BAE6FD" opacity="0.25"/>
+
+  <!-- 2. Ground Baseline -->
+  <line x1="68" y1="114" x2="292" y2="114" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- 3. Storefront Main Body (Centered at x=180, width=132, height=68, base at y=114) -->
+  <g filter="url(#softElevation)">
+    <!-- White Store Building Body -->
+    <rect x="114" y="46" width="132" height="68" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2" stroke-linejoin="round"/>
+    <!-- Bottom Base Plinth -->
+    <rect x="112" y="110" width="136" height="4" rx="2" fill="#E2E8F0" stroke="#0F172A" stroke-width="2"/>
+  </g>
+
+  <!-- 4. Shop Picture Window (Left side: x=122, y=52, w=70, h=52) -->
+  <rect x="122" y="52" width="70" height="52" rx="3" fill="url(#windowShine)" stroke="#0F172A" stroke-width="1.8"/>
+  <rect x="124" y="96" width="66" height="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8"/>
+
+  <!-- Inside Window: Clean Hung Ironed Shirt -->
+  <line x1="126" y1="58" x2="157" y2="58" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- Wire Hanger -->
+  <path d="M 139 58 Q 139 55 141 55 Q 143 55 143 57 L 143 59 L 137 63 L 149 63 Z" fill="none" stroke="#64748B" stroke-width="1.2" stroke-linejoin="round"/>
+  <!-- Crisp Pressed Shirt -->
+  <path d="M 136 63 L 150 63 L 154 68 L 150 70 L 149 82 L 139 82 L 138 70 L 134 68 Z" fill="#F0F9FF" stroke="#006591" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M 140 63 L 143 67 L 146 63" fill="none" stroke="#006591" stroke-width="1.2"/>
+  <line x1="143" y1="68" x2="143" y2="80" stroke="#006591" stroke-width="1" stroke-dasharray="1.5 2"/>
+
+  <!-- Inside Window: Steam Iron & Ironing Table -->
+  <!-- Table Top -->
+  <line x1="160" y1="84" x2="188" y2="84" stroke="#64748B" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Crossed Folding Legs -->
+  <line x1="166" y1="84" x2="182" y2="102" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="182" y1="84" x2="166" y2="102" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Steam Iron (Crisp Modern Silhouette) -->
+  <path d="M 168 82 L 182 82 C 184 82 185 80 184 78 L 181 74 L 171 74 C 168 74 168 82 168 82 Z" fill="#006591" stroke="#0F172A" stroke-width="1.2"/>
+  <path d="M 172 74 L 172 71 Q 172 69 175 69 L 178 69 Q 181 69 181 71 L 181 74" fill="none" stroke="#0F172A" stroke-width="1.2"/>
+  <!-- Soft Steam Puffs -->
+  <path d="M 184 73 Q 187 71 189 73 Q 191 71 193 73" fill="none" stroke="#0284C7" stroke-width="1.3" stroke-linecap="round" opacity="0.6"/>
+  <circle cx="188" cy="67" r="1.2" fill="#0284C7" opacity="0.5"/>
+  <circle cx="192" cy="64" r="0.8" fill="#0284C7" opacity="0.4"/>
+
+  <!-- 5. Shop Entrance Door (Right side: x=199, y=52, w=39, h=58) -->
+  <rect x="199" y="52" width="39" height="58" rx="2" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.8"/>
+  <!-- Glass Window in Door -->
+  <rect x="203" y="56" width="31" height="34" rx="2" fill="url(#windowShine)" stroke="#64748B" stroke-width="1.2"/>
+  <!-- Glare Stroke -->
+  <line x1="207" y1="60" x2="220" y2="73" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.9"/>
+  <!-- Minimal Vertical Door Handle -->
+  <line x1="227" y1="71" x2="227" y2="81" stroke="#0F172A" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Lower Solid Panel -->
+  <rect x="203" y="93" width="31" height="13" rx="1" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+
+  <!-- 6. Striped Awning Canopy (Centered from x=109 to 251, width=142, height=22, y=26 to 48) -->
+  <g>
+    <!-- Awning Soft Drop Shadow -->
+    <path d="M 112 46 L 248 46 L 244 49 L 116 49 Z" fill="#006591" opacity="0.14"/>
+
+    <!-- 6 Smooth Scalloped Stripes (Alternating #006591 Brand Blue & #FFFFFF Pure White) -->
+    <!-- Stripe 1: Blue -->
+    <path d="M 110 27 L 133 27 L 131 43 Q 120.5 49 110 43 Z" fill="#006591" stroke="#0F172A" stroke-width="1.8" stroke-linejoin="round"/>
+    <!-- Stripe 2: White -->
+    <path d="M 133 27 L 157 27 L 155 43 Q 144 49 131 43 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.8" stroke-linejoin="round"/>
+    <!-- Stripe 3: Blue -->
+    <path d="M 157 27 L 180 27 L 179 43 Q 168 49 155 43 Z" fill="#006591" stroke="#0F172A" stroke-width="1.8" stroke-linejoin="round"/>
+    <!-- Stripe 4: White -->
+    <path d="M 180 27 L 203 27 L 202 43 Q 191 49 179 43 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.8" stroke-linejoin="round"/>
+    <!-- Stripe 5: Blue -->
+    <path d="M 203 27 L 227 27 L 226 43 Q 214.5 49 202 43 Z" fill="#006591" stroke="#0F172A" stroke-width="1.8" stroke-linejoin="round"/>
+    <!-- Stripe 6: White -->
+    <path d="M 227 27 L 250 27 L 250 43 Q 238 49 226 43 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.8" stroke-linejoin="round"/>
+
+    <!-- Awning Top Mounting Bar -->
+    <line x1="109" y1="27" x2="251" y2="27" stroke="#0F172A" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+
+  <!-- 7. Potted Plant on Sidewalk (Right of Entrance: x=245 to 253, y=101 to 114) -->
+  <g>
+    <!-- Ceramic Terracotta/Slate Pot -->
+    <path d="M 244 103 L 252 103 L 251 114 L 245 114 Z" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.6" stroke-linejoin="round"/>
+    <!-- 3 Clean Rounded Leaves -->
+    <path d="M 248 103 Q 243 96 245 92 Q 248 96 248 103 Z" fill="#10B981" stroke="#0F172A" stroke-width="1.2"/>
+    <path d="M 248 103 Q 253 97 254 94 Q 251 100 248 103 Z" fill="#34D399" stroke="#0F172A" stroke-width="1.2"/>
+    <path d="M 248 103 Q 247 92 249 88 Q 246 94 248 103 Z" fill="#059669" stroke="#0F172A" stroke-width="1.2"/>
+  </g>
+
+  <!-- Subtle Fresh Sparkles -->
+  <path d="M 119 36 L 120 33 L 121 36 L 124 37 L 121 38 L 120 41 L 119 38 L 116 37 Z" fill="#006591" opacity="0.3"/>
+  <path d="M 241 34 L 242 32 L 243 34 L 245 35 L 243 36 L 242 38 L 241 36 L 239 35 Z" fill="#006591" opacity="0.3"/>
+</svg>

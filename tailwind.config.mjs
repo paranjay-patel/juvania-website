@@ -7,41 +7,30 @@ export default {
 		extend: {
 			fontFamily: {
 				sans: ['Inter', ...defaultTheme.fontFamily.sans],
-				display: ['Outfit', ...defaultTheme.fontFamily.sans],
+				display: ['Poppins', ...defaultTheme.fontFamily.sans],
 				poppins: ['Poppins', ...defaultTheme.fontFamily.sans],
 			},
 			colors: {
-				primary: '#0284C7',
-				'primary-hover': '#0369A1',
+				primary: '#006591',
+				'primary-hover': '#004D70',
+				'primary-soft': '#F0F8FC',
+				'primary-tint': '#E5F0F5',
+				surface: '#F8FAFC',
 			},
 			boxShadow: {
-				float: '0 20px 25px -5px rgba(2, 132, 199, 0.1), 0 8px 10px -6px rgba(2, 132, 199, 0.1)',
+				card: '0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 28px -12px rgba(0, 101, 145, 0.14)',
+				soft: '0 12px 32px -12px rgba(15, 23, 42, 0.08)',
 			},
 			keyframes: {
-				float: {
-					'0%, 100%': { transform: 'translateY(0)' },
-					'50%': { transform: 'translateY(-15px)' },
-				},
-				'fade-in-up': {
-					'0%': { opacity: '0', transform: 'translateY(20px)' },
+				'fade-up': {
+					'0%': { opacity: '0', transform: 'translateY(14px)' },
 					'100%': { opacity: '1', transform: 'translateY(0)' },
 				},
-				shimmer: {
-					'100%': { transform: 'translateX(100%)' }
-				},
-				blob: {
-					'0%': { transform: 'translate(0px, 0px) scale(1)' },
-					'33%': { transform: 'translate(300px, -200px) scale(1.2)' },
-					'66%': { transform: 'translate(-250px, 300px) scale(0.8)' },
-					'100%': { transform: 'translate(0px, 0px) scale(1)' },
-				}
 			},
 			animation: {
-				float: 'float 4s ease-in-out infinite',
-				'fade-in-up': 'fade-in-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
-				blob: 'blob 8s infinite ease-in-out',
-			}
+				'fade-up': 'fade-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+			},
 		},
 	},
 	plugins: [],
-}
+};

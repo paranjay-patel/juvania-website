@@ -1,177 +1,240 @@
 ---
-import { HelpCircle, User, Store, CreditCard } from '@lucide/astro';
+import { ChevronDown, User, BookOpen, Store, ShieldCheck, Search } from '@lucide/astro';
 
-const faqs = [
+const faqGroups = [
 	{
-		category: "Customers",
+		category: 'Customers',
 		icon: User,
-		color: "text-primary",
-		bg: "bg-sky-50",
 		items: [
-			{ q: "How do I schedule a pickup?", a: "Simply open the Juvania app, select your preferred local vendor, choose a time slot, and confirm. The vendor will arrive at your door at the scheduled time." },
-			{ q: "How are my clothes counted?", a: "To ensure 100% transparency, the vendor counts the clothes right in front of you at the time of pickup. The exact count is entered into the app and you instantly confirm it on your phone." },
-			{ q: "Can I track my order?", a: "Yes! You can track your order status in real-time within the app. You'll receive notifications when your clothes are picked up, being ironed, and out for delivery." },
-			{ q: "What happens if a piece of clothing is missing?", a: "Because we enforce a strict doorstep counting policy, the exact number of items is verified by both you and the vendor before the clothes ever leave your house. If a discrepancy occurs upon return, Juvania support will intervene and investigate using the verified digital receipt." },
-			{ q: "What services are available?", a: "We currently offer premium ironing services for all types of clothing. You can select standard daily wear, heavy garments, or delicate fabrics when placing your order." },
-			{ q: "Who picks up the clothes?", a: "The verified vendor you select (or the one we assign if you choose auto-assignment) will personally collect the clothes from your doorstep at your scheduled time." },
-			{ q: "Can I cancel my order?", a: "Yes, you can cancel your booking for free any time before the vendor starts the pickup trip. Once the vendor is on the way, a small cancellation fee may apply." },
-			{ q: "How are vendors selected?", a: "Every vendor on Juvania goes through a rigorous verification process. We check their setup, quality of work, and reliability before they are allowed to accept orders on our platform." }
-		]
+			{
+				q: 'How do I book an ironing pickup?',
+				a: 'Open the Juvania app, confirm your address, and either pick a nearby verified ironing shop or tap Auto Match (scored 40% distance, 40% rating, 20% reviews & price). Select a 2-hour pickup slot and submit — no pre-counting needed.',
+			},
+			{
+				q: 'Do I have to count my clothes before booking?',
+				a: 'No! When the vendor arrives at your doorstep, they count each garment in front of you inside the app (with optional 1–3 pickup photos). You review the exact count and unit prices and confirm digitally before handover.',
+			},
+			{
+				q: 'What garments are supported?',
+				a: 'We focus on dedicated ironing and steam pressing for Men’s Wear (Shirt, T-Shirt, Jeans, Trouser, Coat, Kurta, Pyjama) and Women’s Wear (Saree, Kurti, Salwar, Plazo, Dress, Dupatta, Blouse, Skirt).',
+			},
+			{
+				q: 'Can I track my order and cancel if needed?',
+				a: 'Yes. You get real-time push alerts for Accepted, Picked Up, Out for Delivery, and Delivered. You can cancel orders while they are PENDING or ACCEPTED. Once picked up, cancellation is disabled since garments are already with the shop.',
+			},
+		],
 	},
 	{
-		category: "Vendors",
+		category: 'Monthly Khata',
+		icon: BookOpen,
+		items: [
+			{
+				q: 'What is Monthly Khata (Digital Hisaab Passbook)?',
+				a: 'Monthly Khata replaces handwritten laundry diaries and paper chits. Every delivered order appears in a shared date-wise Digital Chithi visible to both you and the vendor — showing exact garment count, order bill, and your running balance.',
+			},
+			{
+				q: 'What happens if I pay for one order immediately on the spot?',
+				a: 'It still logs in your passbook for complete history! Regular deliveries marked "Add to Khata" add +₹Bill to your running monthly balance, while instant-paid orders show "Paid on Spot (₹0 Khata impact)".',
+			},
+			{
+				q: 'Can I pay partial cash or pay for just one specific order?',
+				a: 'Yes. You can tap "Pay Only This Order" inside your passbook anytime, or hand partial cash (e.g., ₹500 on an ₹840 tab). The vendor logs the cash credit, can optionally apply a Kasar round-off waiver, and the remaining balance carries forward cleanly to next month.',
+			},
+			{
+				q: 'What if I notice a count mistake in my passbook?',
+				a: 'Use the "Report Count Issue" option inside your order passbook entry within 24 hours of delivery. Both parties’ digital doorstep receipt and pickup photos make resolution quick and fair.',
+			},
+		],
+	},
+	{
+		category: 'Shop Partners',
 		icon: Store,
-		color: "text-emerald-600",
-		bg: "bg-emerald-50",
 		items: [
-			{ q: "How do I become a Juvania Partner?", a: "You can apply through our Partner page on this website. Fill out the basic details about your shop and location. Our local operations team will verify your shop within 24 hours." },
-			{ q: "Is there a registration fee?", a: "No, joining Juvania is completely free for vendors. We only charge a small performance-based commission per successful order generated through our application." },
-			{ q: "Do I need to hire delivery staff?", a: "Not necessarily. Many of our partners handle pickups and deliveries themselves within a 2km radius of their shop. However, if your order volume grows, you may choose to hire dedicated staff." },
-			{ q: "How do I update my service area?", a: "You can easily adjust your service radius (e.g., from 1km to 3km) directly from your Partner Dashboard in the vendor app to control how far you are willing to travel for pickups." }
-		]
+			{
+				q: 'How much does it cost for an ironing shop to join?',
+				a: 'Juvania charges 0% commission per garment. New partners start with a 30-day free trial, followed by a flat ₹299/month prepaid software recharge — strictly manual with zero auto-debit or bank e-mandates.',
+			},
+			{
+				q: 'What is the optional Top Rank Boost?',
+				a: 'In neighborhoods with 5 or more active ironing shops, partners can optionally add a ₹199/month prepaid boost to stay pinned near the top of customer search results.',
+			},
+			{
+				q: 'Do I set my own garment rates and service radius?',
+				a: 'Yes. You control every per-item rate on your rate card, your opening/closing hours, and your hyperlocal pickup radius between 1 km and 3 km (2 km recommended).',
+			},
+			{
+				q: 'How fast is partner approval?',
+				a: 'Our local Surat operations team verifies your shop details and UPI ID within 24 hours of submitting the registration form on the Partner page.',
+			},
+		],
 	},
 	{
-		category: "Payments",
-		icon: CreditCard,
-		color: "text-rose-500",
-		bg: "bg-rose-50",
+		category: 'Payments & Trust',
+		icon: ShieldCheck,
 		items: [
-			{ q: "How does pricing work?", a: "Pricing is transparent and based on a per-item rate set by the vendor you choose. You will see an estimated cost before booking, and the final price is confirmed once items are collected." },
-			{ q: "What payment methods are supported?", a: "We support all major payment methods including UPI (GPay, PhonePe, Paytm), Credit/Debit Cards, and Net Banking securely processed via Razorpay. Cash on delivery is also accepted by most vendors." },
-			{ q: "When do vendors get paid?", a: "For vendors, all digital payments collected from customers are compiled and transferred directly to your registered bank account on a weekly basis (every Wednesday)." },
-			{ q: "Are there any hidden fees?", a: "No hidden fees. The price you see on the app before confirming the order is the final price. We believe in absolute transparency." }
-		]
-	}
+			{
+				q: 'Does Juvania take a cut from my garment bill?',
+				a: 'No. Customer-to-vendor payments flow 100% directly to the shop via dynamic UPI QR (0% MDR using GPay, PhonePe, Paytm, or BHIM) or cash at the doorstep. There is zero platform markup.',
+			},
+			{
+				q: 'How do you make sure UPI payments go to the right shop?',
+				a: 'Every partner UPI ID is verified during onboarding (via ₹1 penny-drop or manual admin verification) before the shop can go live.',
+			},
+			{
+				q: 'When are phone numbers shared?',
+				a: 'Phone numbers remain hidden until a vendor accepts your order, protecting both customer and partner privacy.',
+			},
+		],
+	},
 ];
 ---
 
-	<!-- FAQ List Section -->
-	<section class="pb-24 pt-8 bg-slate-50 border-t border-slate-200">
-		<div class="max-w-4xl mx-auto px-4 sm:px-6">
-			
-			<div id="no-results" class="hidden text-center py-20">
-				<div class="w-20 h-20 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mx-auto mb-6">
-					<svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"></path></svg>
-				</div>
-				<h3 class="text-2xl font-bold text-slate-900 mb-2">No results found</h3>
-				<p class="text-slate-600">We couldn't find any FAQs matching your search.</p>
+<section class="py-12 sm:py-16 bg-surface">
+	<div class="max-w-3xl mx-auto px-4 sm:px-6">
+		<!-- Empty Search State -->
+		<div id="faq-no-results" class="hidden text-center py-14 bg-white rounded-3xl border border-slate-200 px-6">
+			<div class="w-14 h-14 rounded-2xl bg-surface border border-slate-200 text-slate-400 flex items-center justify-center mx-auto mb-4">
+				<Search class="w-6 h-6" />
 			</div>
-
-			<div id="faq-container" class="space-y-16">
-				{faqs.map((category) => (
-					<div class="faq-category-group" data-category={category.category}>
-						<!-- Category Header -->
-						<div class="flex items-center gap-4 mb-8">
-							<div class={`w-12 h-12 rounded-2xl ${category.bg} ${category.color} flex items-center justify-center shadow-sm`}>
-								<category.icon class="w-6 h-6" />
-							</div>
-							<h2 class="font-display text-3xl font-bold text-slate-900">{category.category}</h2>
-						</div>
-
-						<!-- FAQ Items -->
-						<div class="space-y-4">
-							{category.items.map((faq) => (
-								<details name="main-faq" class="faq-item group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition-all">
-									<summary class="flex justify-between items-center font-bold cursor-pointer list-none p-6 text-slate-900 text-lg hover:bg-slate-50 transition-colors">
-										<span class="faq-question">{faq.q}</span>
-										<span class="transition group-open:rotate-180 text-primary shrink-0 ml-4">
-											<HelpCircle class="w-5 h-5" />
-										</span>
-									</summary>
-									<div class="faq-answer p-6 pt-0 border-t border-slate-100 text-slate-600 text-base leading-relaxed bg-slate-50/50">
-										{faq.a}
-									</div>
-								</details>
-							))}
-						</div>
-					</div>
-				))}
-			</div>
-			
-			<!-- Bottom CTA -->
-			<div class="mt-20 bg-slate-900 rounded-[2rem] p-10 md:p-14 text-center relative overflow-hidden">
-				<div class="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-primary/20 to-sky-500/20 opacity-50"></div>
-				<div class="relative z-10">
-					<h3 class="font-display text-3xl font-bold text-white mb-4">Still have questions?</h3>
-					<p class="text-slate-300 mb-8 max-w-lg mx-auto text-lg">If you cannot find answer to your question in our FAQ, you can always contact us. We will answer to you shortly!</p>
-					<a href="/contact" class="inline-flex items-center justify-center px-8 py-4 rounded-2xl font-bold text-lg bg-white text-slate-900 hover:bg-slate-100 hover:-translate-y-0.5 transition-all shadow-xl shadow-white/10">Contact Support</a>
-				</div>
-			</div>
-
+			<h2 class="font-display font-bold text-lg text-slate-900 mb-1">No matching questions</h2>
+			<p class="text-sm text-slate-600 mb-5">Try another keyword or clear your search filter.</p>
+			<button
+				type="button"
+				id="faq-reset-all"
+				class="min-h-[44px] px-5 rounded-xl bg-primary text-white text-sm font-semibold hover:bg-primary-hover transition-colors"
+			>
+				Show All FAQs
+			</button>
 		</div>
-	</section>
 
-	<script>
-		// Client-side search logic
-		const searchInput = document.getElementById('faq-search') as HTMLInputElement;
-		const clearBtn = document.getElementById('search-clear-btn');
-		const faqContainer = document.getElementById('faq-container');
-		const noResults = document.getElementById('no-results');
-		
-		const groups = document.querySelectorAll('.faq-category-group');
-		const items = document.querySelectorAll('.faq-item');
+		<!-- Groups -->
+		<div id="faq-groups" class="space-y-10">
+			{faqGroups.map((group) => (
+				<div class="faq-group" data-group-category={group.category}>
+					<div class="flex items-center gap-3 mb-4">
+						<div class="w-10 h-10 rounded-xl bg-white border border-slate-200 text-primary flex items-center justify-center shadow-sm">
+							<group.icon class="w-5 h-5" />
+						</div>
+						<h2 class="font-display font-bold text-xl text-slate-900">{group.category}</h2>
+					</div>
 
-		function performSearch(query: string) {
-			const lowerQuery = query.toLowerCase();
-			let hasAnyMatch = false;
+					<div class="space-y-2.5">
+						{group.items.map((item) => (
+							<details
+								class="faq-item group bg-white rounded-2xl border border-slate-200 overflow-hidden"
+								data-item-category={group.category}
+							>
+								<summary class="flex items-center justify-between gap-4 min-h-[56px] px-5 py-4 cursor-pointer font-display font-semibold text-sm sm:text-base text-slate-900 hover:bg-slate-50 transition-colors">
+									<span class="faq-q">{item.q}</span>
+									<ChevronDown class="w-5 h-5 text-slate-400 group-open:rotate-180 group-open:text-primary transition-transform shrink-0" />
+								</summary>
+								<div class="faq-a px-5 pb-5 pt-1 text-sm text-slate-600 leading-relaxed border-t border-slate-100">
+									{item.a}
+								</div>
+							</details>
+						))}
+					</div>
+				</div>
+			))}
+		</div>
 
-			// Show/hide clear button
-			if (query.length > 0) {
-				clearBtn?.classList.remove('hidden');
-			} else {
-				clearBtn?.classList.add('hidden');
+		<!-- Bottom Support CTA -->
+		<div class="mt-14 rounded-3xl bg-slate-900 text-white p-7 sm:p-10 text-center">
+			<h2 class="font-display font-bold text-2xl text-white mb-2">Still have a question?</h2>
+			<p class="text-sm sm:text-base text-slate-300 max-w-md mx-auto mb-6">
+				Our Surat team responds daily between 9:00 AM and 8:00 PM IST.
+			</p>
+			<a
+				href="/contact"
+				class="inline-flex items-center justify-center min-h-[48px] px-6 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-semibold text-sm transition-colors"
+			>
+				Contact Support
+			</a>
+		</div>
+	</div>
+</section>
+
+<script>
+	const searchInput = document.getElementById('faq-search') as HTMLInputElement | null;
+	const clearBtn = document.getElementById('faq-search-clear');
+	const filterPills = document.querySelectorAll<HTMLButtonElement>('.faq-filter-pill');
+	const groups = document.querySelectorAll<HTMLElement>('.faq-group');
+	const groupsContainer = document.getElementById('faq-groups');
+	const noResults = document.getElementById('faq-no-results');
+	const resetAllBtn = document.getElementById('faq-reset-all');
+
+	let activeCategory = 'All';
+
+	function applyFilters() {
+		const query = (searchInput?.value || '').trim().toLowerCase();
+		clearBtn?.classList.toggle('hidden', query.length === 0);
+
+		let totalVisible = 0;
+
+		groups.forEach((group) => {
+			const groupCat = group.getAttribute('data-group-category') || '';
+			const catMatches = activeCategory === 'All' || activeCategory === groupCat;
+
+			if (!catMatches) {
+				group.classList.add('hidden');
+				return;
 			}
 
-			groups.forEach(group => {
-				let hasVisibleItemInGroup = false;
-				const groupItems = group.querySelectorAll('.faq-item');
+			let groupVisible = 0;
+			group.querySelectorAll<HTMLDetailsElement>('.faq-item').forEach((item) => {
+				const q = item.querySelector('.faq-q')?.textContent?.toLowerCase() || '';
+				const a = item.querySelector('.faq-a')?.textContent?.toLowerCase() || '';
+				const matchesQuery = query.length === 0 || q.includes(query) || a.includes(query);
 
-				groupItems.forEach(item => {
-					const q = item.querySelector('.faq-question')?.textContent?.toLowerCase() || '';
-					const a = item.querySelector('.faq-answer')?.textContent?.toLowerCase() || '';
-					
-					if (q.includes(lowerQuery) || a.includes(lowerQuery)) {
-						(item as HTMLElement).style.display = 'block';
-						hasVisibleItemInGroup = true;
-						hasAnyMatch = true;
-						
-						// If searching, automatically open matched items
-						if (query.length > 0) {
-							(item as HTMLDetailsElement).open = true;
-						} else {
-							(item as HTMLDetailsElement).open = false; // close them when clearing
-						}
-					} else {
-						(item as HTMLElement).style.display = 'none';
-					}
-				});
-
-				// Hide category header if no items match in this category
-				if (hasVisibleItemInGroup) {
-					(group as HTMLElement).style.display = 'block';
-				} else {
-					(group as HTMLElement).style.display = 'none';
+				item.classList.toggle('hidden', !matchesQuery);
+				if (matchesQuery) {
+					groupVisible++;
+					totalVisible++;
+					if (query.length > 0) item.open = true;
 				}
 			});
 
-			if (hasAnyMatch) {
-				faqContainer?.classList.remove('hidden');
-				noResults?.classList.add('hidden');
-			} else {
-				faqContainer?.classList.add('hidden');
-				noResults?.classList.remove('hidden');
-			}
+			group.classList.toggle('hidden', groupVisible === 0);
+		});
+
+		groupsContainer?.classList.toggle('hidden', totalVisible === 0);
+		noResults?.classList.toggle('hidden', totalVisible > 0);
+	}
+
+	filterPills.forEach((pill) => {
+		pill.addEventListener('click', () => {
+			activeCategory = pill.getAttribute('data-faq-filter') || 'All';
+			filterPills.forEach((p) => {
+				const active = p === pill;
+				p.setAttribute('aria-selected', String(active));
+				p.className = `faq-filter-pill shrink-0 min-h-[42px] px-4 rounded-full text-xs sm:text-sm font-semibold border transition-colors ${
+					active ? 'bg-primary text-white border-primary' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+				}`;
+			});
+			applyFilters();
+		});
+	});
+
+	searchInput?.addEventListener('input', applyFilters);
+
+	clearBtn?.addEventListener('click', () => {
+		if (searchInput) {
+			searchInput.value = '';
+			searchInput.focus();
 		}
+		applyFilters();
+	});
 
-		searchInput?.addEventListener('input', (e) => {
-			performSearch((e.target as HTMLInputElement).value);
+	resetAllBtn?.addEventListener('click', () => {
+		if (searchInput) searchInput.value = '';
+		activeCategory = 'All';
+		filterPills.forEach((p) => {
+			const active = p.getAttribute('data-faq-filter') === 'All';
+			p.setAttribute('aria-selected', String(active));
+			p.className = `faq-filter-pill shrink-0 min-h-[42px] px-4 rounded-full text-xs sm:text-sm font-semibold border transition-colors ${
+				active ? 'bg-primary text-white border-primary' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+			}`;
 		});
-
-		clearBtn?.addEventListener('click', () => {
-			if (searchInput) {
-				searchInput.value = '';
-				performSearch('');
-				searchInput.focus();
-			}
-		});
-	</script>
+		applyFilters();
+	});
+</script>

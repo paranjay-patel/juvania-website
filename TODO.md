@@ -1,16 +1,16 @@
-# Launch Checklist & TODOs
+# Launch Checklist & TODOs (`juvania-website`)
 
-This file tracks pending items that need to be completed before the final production launch of the website.
+## Completed in `redesign/mobile-first`
+- [x] **Primary Domain Configured:** `astro.config.mjs` and `Layout.astro` canonical/OG tags aligned to `https://juvania.in`.
+- [x] **Brand Alignment & Favicon:** Updated `public/favicon.svg`, `Logo.astro`, Tailwind tokens (`#006591`), and capped all typography at `font-bold` (`700`) per `Design_Philosophy.md`.
+- [x] **Mobile Navigation Drawer:** Added accessible slide-in drawer (`#mobile-drawer`), hamburger button, Escape/backdrop dismissal, and `>= 48px` touch targets.
+- [x] **Vendor Registration API Contract Fix:** Added required `email` field, accurate `1–3 km` radius options, inline GPS feedback (removed `alert()`), and env-driven `PUBLIC_API_BASE_URL`.
+- [x] **v2 Product Copy & Interactive Demos:** Added live Rate Card + Monthly Khata Passbook demo, Vendor Savings Calculator, App Download / Early Access modal, and FAQ category filters.
 
-## Pre-Launch
-- [ ] **Finalize Branding:** Confirm final project name and secure the primary domain.
-- [ ] **Cloudflare Analytics:** Once the domain is purchased and added to Cloudflare, generate a Web Analytics token and replace `YOUR_CLOUDFLARE_TOKEN_HERE` in `src/layouts/Layout.astro`.
-- [ ] **Update Config URL:** Update the `site: 'https://juvania.app'` URL in `astro.config.mjs` to match your newly purchased domain for correct canonical URLs and SEO indexing.
-- [ ] **Update Hardcoded Links:** Search the codebase for `juvania.app` (e.g., in `Layout.astro` fallback URLs) and update them to the final domain.
-- [ ] **Social Links:** Update the `#` hrefs in the footer social icons (`Layout.astro`) to point to your actual Twitter and Instagram profiles.
-- [ ] **Forms:** Ensure backend logic for the Contact and Vendor onboarding forms is fully connected to your production API or email service.
-
-## Final Polish
-- [ ] **Legal Pages**: Update `src/pages/terms.astro` and `src/pages/privacy.astro` with your actual, legally-compliant company policies before submitting the app to the App Store/Play Store (they require real policies).
-- [ ] **Favicon**: Replace the default `public/favicon.svg` and `public/favicon.ico` with your actual "P" logo so it shows up correctly in browser tabs.
-- [ ] **Analytics Event Testing**: Once you deploy, click the CTA buttons and submit a test form, then check your Cloudflare/Analytics dashboard to ensure events are logging correctly. 
+## Pre-Launch Remaining
+- [ ] **Cloudflare Web Analytics:** Replace `YOUR_CLOUDFLARE_TOKEN_HERE` in `src/layouts/Layout.astro` once live analytics token is generated.
+- [ ] **Production API URL:** Set `PUBLIC_API_BASE_URL=https://api.juvania.in/api/v1` in Cloudflare Pages environment variables so `/vendor#register` hits production.
+- [ ] **Live App Store / Play Store URLs:** Replace the "Launching" pills inside `src/components/AppDownloadModal.astro` with live App Store and Google Play URLs once published.
+- [ ] **Contact Form Backend:** Connect `src/sections/contact/ContactForm.astro` to a production API/email handler (currently client-side validated confirmation UI).
+- [ ] **Support Phone / WhatsApp & Social Links:** Add finalized official phone/WhatsApp details and live X / Instagram profile URLs in `Layout.astro` and `ContactForm.astro`.
+- [ ] **Legal Review:** Have `src/pages/privacy.astro` and `src/pages/terms.astro` reviewed before final App Store / Play Store submission.

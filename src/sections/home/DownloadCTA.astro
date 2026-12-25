@@ -1,0 +1,59 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import AppleIcon from '../../components/icons/AppleIcon.astro';
+import GooglePlayIcon from '../../components/icons/GooglePlayIcon.astro';
+---
+
+<section id="download" class="py-12 sm:py-16 lg:py-20 bg-white">
+	<div class="max-w-7xl mx-auto px-4 sm:px-6">
+		<div class="rounded-3xl bg-primary text-white px-6 py-12 sm:px-10 sm:py-14 lg:px-16 lg:py-16 text-center relative overflow-hidden">
+			<!-- Subtle architectural grid overlay -->
+			<div
+				class="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.08)_1px,transparent_1px)] bg-[size:3rem_3rem] [mask-image:radial-gradient(ellipse_70%_70%_at_50%_50%,#000_25%,transparent_100%)] pointer-events-none"
+				aria-hidden="true"
+			></div>
+
+			<div class="relative z-10 max-w-2xl mx-auto">
+				<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-semibold mb-4">
+					<span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span>
+					Surat Pilot Launch
+				</span>
+				<h2 class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl tracking-tight leading-tight mb-4">
+					Freshly pressed clothes, without the paper slips.
+				</h2>
+				<p class="text-sm sm:text-base text-sky-100 leading-relaxed mb-8">
+					Now onboarding households and local ironing shops across Vesu, Adajan, Pal, and Piplod in Surat.
+				</p>
+
+				<div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 mb-5">
+					<button
+						type="button"
+						data-open-download-modal
+						data-track-location="footer_cta_ios"
+						class="min-h-[52px] px-7 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-semibold text-sm sm:text-base flex items-center justify-center gap-2.5 transition-colors shadow-sm"
+					>
+						<AppleIcon class="w-5 h-5" />
+						<span>App Store</span>
+					</button>
+					<button
+						type="button"
+						data-open-download-modal
+						data-track-location="footer_cta_android"
+						class="min-h-[52px] px-7 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm sm:text-base flex items-center justify-center gap-2.5 transition-colors border border-white/15"
+					>
+						<GooglePlayIcon class="w-5 h-5" />
+						<span>Google Play</span>
+					</button>
+				</div>
+
+				<a
+					href="/vendor#register"
+					class="inline-flex items-center gap-1.5 text-sm font-medium text-sky-100 hover:text-white transition-colors min-h-[36px]"
+				>
+					<span>Own an ironing shop? Partner With Us</span>
+					<ArrowRight class="w-4 h-4" />
+				</a>
+			</div>
+		</div>
+	</div>
+</section>

@@ -1,33 +1,20 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Hero from '../sections/Hero.astro';
-import Problem from '../sections/Problem.astro';
-import HowItWorks from '../sections/HowItWorks.astro';
-import MarketplaceExplanation from '../sections/MarketplaceExplanation.astro';
-import Benefits from '../sections/Benefits.astro';
-import VendorCTA from '../sections/VendorCTA.astro';
-import DownloadApp from '../sections/DownloadApp.astro';
+import Hero from '../sections/home/Hero.astro';
+import ProblemComparison from '../sections/home/ProblemComparison.astro';
+import InteractiveDemo from '../sections/home/InteractiveDemo.astro';
+import HowItWorks from '../sections/home/HowItWorks.astro';
+import FeatureBento from '../sections/home/FeatureBento.astro';
+import VendorTeaser from '../sections/home/VendorTeaser.astro';
+import DownloadCTA from '../sections/home/DownloadCTA.astro';
 ---
 
-<Layout title="Juvania - Premium On-Demand Doorstep Ironing">
+<Layout title="Juvania — Doorstep Ironing & Digital Monthly Khata in Surat">
 	<Hero />
-	<Problem />
+	<ProblemComparison />
+	<InteractiveDemo />
 	<HowItWorks />
-	<MarketplaceExplanation />
-	<Benefits />
-	<VendorCTA />
-	<DownloadApp />
+	<FeatureBento />
+	<VendorTeaser />
+	<DownloadCTA />
 </Layout>
-
-<style is:global>
-	.perspective-1000 {
-		perspective: 1000px;
-	}
-
-	details > summary {
-		list-style: none;
-	}
-	details > summary::-webkit-details-marker {
-		display: none;
-	}
-</style>
