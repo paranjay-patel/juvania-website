@@ -2,7 +2,7 @@
 
 Mobile-first editorial website for **Juvania** (`juvania.in`) — Surat's hyperlocal doorstep ironing marketplace with transparent doorstep counting, 0%-fee direct UPI/cash payments, and Digital Monthly Khata.
 
-## Visual Direction & Alignment (`juvania-docs/Design_Philosophy.md`)
+## Visual Direction & Alignment (`juvania-docs/product/Design_Philosophy.md`)
 - **Brand Blue:** `#006591` (matches Flutter Customer & Vendor apps)
 - **Warm Editorial Neutrals:** Cotton white (`#FFFFFF`), warm linen (`#F7F6F2`), stone hairlines (`#E6E4DD`), deep charcoal ink (`#161616`), muted ink (`#57534E`)
 - **Typography:** `Poppins` (headings, brand mark, tabular prices) + `Inter` (body, UI, forms), capped at `font-bold` (`700`) — no `800`/`900` weights
