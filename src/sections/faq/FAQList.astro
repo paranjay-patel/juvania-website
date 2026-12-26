@@ -191,7 +191,7 @@ const faqGroups = [
 			activeCategory = pill.getAttribute('data-faq-filter') || 'All';
 			filterPills.forEach((p) => {
 				const active = p === pill;
-				p.setAttribute('aria-selected', String(active));
+				p.setAttribute('aria-pressed', String(active));
 				p.className = `faq-filter-pill shrink-0 min-h-[42px] px-4 rounded-full text-xs sm:text-sm font-semibold border transition-colors ${
 					active ? 'bg-primary text-white border-primary' : 'bg-white text-ink-muted border-line hover:bg-linen'
 				}`;
@@ -215,7 +215,7 @@ const faqGroups = [
 		activeCategory = 'All';
 		filterPills.forEach((p) => {
 			const active = p.getAttribute('data-faq-filter') === 'All';
-			p.setAttribute('aria-selected', String(active));
+			p.setAttribute('aria-pressed', String(active));
 			p.className = `faq-filter-pill shrink-0 min-h-[42px] px-4 rounded-full text-xs sm:text-sm font-semibold border transition-colors ${
 				active ? 'bg-primary text-white border-primary' : 'bg-white text-ink-muted border-line hover:bg-linen'
 			}`;

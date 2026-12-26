@@ -47,24 +47,34 @@ import { Send, Check, RefreshCw } from '@lucide/astro';
 			<div class="lg:col-span-7 p-6 sm:p-9">
 				<div id="contact-success" class="hidden py-10 text-center" role="status">
 					<div class="w-14 h-14 rounded-full bg-emerald-700 text-white flex items-center justify-center mx-auto mb-4">
-						<Check class="w-7 h-7" />
+						<Check class="w-7 h-7" aria-hidden="true" />
 					</div>
-					<h3 class="font-display font-bold text-2xl text-ink mb-2">Message received</h3>
-					<p class="text-sm sm:text-base text-ink-muted max-w-sm mx-auto mb-6">
-						Thanks for writing in about <strong id="contact-saved-topic" class="font-semibold text-ink"></strong>. Our team replies within 2 hours during support hours.
+					<h3 class="font-display font-bold text-2xl text-ink mb-2">Email draft ready</h3>
+					<p class="text-sm sm:text-base text-ink-muted max-w-md mx-auto mb-5">
+						Your message about <strong id="contact-saved-topic" class="font-semibold text-ink"></strong> is ready to send from your email app. If it did not open automatically, tap the button below to email <strong class="font-semibold text-ink">support@juvania.in</strong>.
 					</p>
-					<button
-						type="button"
-						id="contact-reset"
-						class="min-h-[48px] px-6 rounded-xl bg-linen hover:bg-stone-200/70 border border-line text-ink text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors"
-					>
-						<RefreshCw class="w-4 h-4" />
-						<span>Send another message</span>
-					</button>
+					<div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+						<a
+							id="contact-mailto-link"
+							href="mailto:support@juvania.in"
+							class="min-h-[48px] px-6 rounded-xl bg-primary hover:bg-primary-hover text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors"
+						>
+							<Send class="w-4 h-4" aria-hidden="true" />
+							<span>Open email app</span>
+						</a>
+						<button
+							type="button"
+							id="contact-reset"
+							class="min-h-[48px] px-6 rounded-xl bg-linen hover:bg-stone-200/70 border border-line text-ink text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors"
+						>
+							<RefreshCw class="w-4 h-4" aria-hidden="true" />
+							<span>Write another note</span>
+						</button>
+					</div>
 				</div>
 
 				<form id="contact-form" class="space-y-4" novalidate>
-					<h3 class="font-display font-bold text-xl text-ink mb-2">Send a message</h3>
+					<h3 class="font-display font-bold text-xl text-ink mb-2">Draft an email to support</h3>
 
 					<div>
 						<label for="contact-topic" class="block text-sm font-semibold text-ink mb-1.5">
@@ -92,8 +102,11 @@ import { Send, Check, RefreshCw } from '@lucide/astro';
 								id="contact-name"
 								name="name"
 								required
+								maxlength="100"
+								autocomplete="name"
+								aria-describedby="err-contact-name"
 								placeholder="Your full name"
-								class="w-full min-h-[48px] px-4 rounded-xl border border-line bg-linen focus:bg-white text-ink text-base placeholder:text-stone-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
+								class="w-full min-h-[48px] px-4 rounded-xl border border-line bg-linen focus:bg-white text-ink text-base placeholder:text-stone-500 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
 							/>
 							<p id="err-contact-name" class="hidden text-xs font-medium text-rose-700 mt-1" role="alert">
 								Enter at least 2 characters.
@@ -114,13 +127,15 @@ import { Send, Check, RefreshCw } from '@lucide/astro';
 									name="phone"
 									required
 									inputmode="numeric"
+									pattern="[6-9][0-9]{9}"
 									maxlength="10"
+									aria-describedby="err-contact-phone"
 									placeholder="9876543210"
-									class="flex-1 min-w-0 px-3.5 py-2.5 bg-transparent text-ink text-base placeholder:text-stone-400 focus:outline-none"
+									class="flex-1 min-w-0 px-3.5 py-2.5 bg-transparent text-ink text-base placeholder:text-stone-500 focus:outline-none"
 								/>
 							</div>
 							<p id="err-contact-phone" class="hidden text-xs font-medium text-rose-700 mt-1" role="alert">
-								Enter a valid 10-digit Indian mobile number.
+								Enter a valid 10-digit Indian mobile number starting with 6–9.
 							</p>
 						</div>
 					</div>
@@ -134,8 +149,10 @@ import { Send, Check, RefreshCw } from '@lucide/astro';
 							name="message"
 							rows="4"
 							required
+							maxlength="1000"
+							aria-describedby="err-contact-message"
 							placeholder="How can we help today?"
-							class="w-full px-4 py-3 rounded-xl border border-line bg-linen focus:bg-white text-ink text-base placeholder:text-stone-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all resize-none"
+							class="w-full px-4 py-3 rounded-xl border border-line bg-linen focus:bg-white text-ink text-base placeholder:text-stone-500 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all resize-none"
 						></textarea>
 						<p id="err-contact-message" class="hidden text-xs font-medium text-rose-700 mt-1" role="alert">
 							Write at least 10 characters.
@@ -147,11 +164,11 @@ import { Send, Check, RefreshCw } from '@lucide/astro';
 						id="contact-submit"
 						class="w-full min-h-[52px] px-6 rounded-xl bg-primary hover:bg-primary-hover text-white font-semibold text-base flex items-center justify-center gap-2 transition-colors"
 					>
-						<span>Send message</span>
-						<Send class="w-4 h-4" />
+						<span id="contact-submit-label">Prepare email to support</span>
+						<Send class="w-4 h-4" aria-hidden="true" />
 					</button>
-					<p class="text-[11px] text-stone-500 text-center">
-						For direct delivery, connect this form endpoint in production or email <a href="mailto:support@juvania.in" class="text-primary font-medium hover:underline">support@juvania.in</a>.
+					<p class="text-[11px] text-ink-muted text-center">
+						This opens a pre-filled draft in your email app addressed to <a href="mailto:support@juvania.in" class="text-primary font-medium hover:underline">support@juvania.in</a>. We reply during support hours (9 AM – 8 PM IST).
 					</p>
 				</form>
 			</div>
@@ -163,9 +180,14 @@ import { Send, Check, RefreshCw } from '@lucide/astro';
 	const form = document.getElementById('contact-form') as HTMLFormElement | null;
 	const successEl = document.getElementById('contact-success');
 	const savedTopic = document.getElementById('contact-saved-topic');
+	const mailtoLink = document.getElementById('contact-mailto-link') as HTMLAnchorElement | null;
 	const resetBtn = document.getElementById('contact-reset');
 	const submitBtn = document.getElementById('contact-submit') as HTMLButtonElement | null;
+	const submitLabel = document.getElementById('contact-submit-label');
 
+	const nameInput = document.getElementById('contact-name') as HTMLInputElement | null;
+	const phoneInput = document.getElementById('contact-phone') as HTMLInputElement | null;
+	const messageInput = document.getElementById('contact-message') as HTMLTextAreaElement | null;
 	const errName = document.getElementById('err-contact-name');
 	const errPhone = document.getElementById('err-contact-phone');
 	const errMessage = document.getElementById('err-contact-message');
@@ -173,47 +195,59 @@ import { Send, Check, RefreshCw } from '@lucide/astro';
 	form?.addEventListener('submit', (e) => {
 		e.preventDefault();
 		[errName, errPhone, errMessage].forEach((el) => el?.classList.add('hidden'));
+		[nameInput, phoneInput, messageInput].forEach((el) => el?.removeAttribute('aria-invalid'));
 
 		const topic = (document.getElementById('contact-topic') as HTMLSelectElement).value;
-		const name = (document.getElementById('contact-name') as HTMLInputElement).value.trim();
-		const phone = (document.getElementById('contact-phone') as HTMLInputElement).value.replace(/\D/g, '');
-		const message = (document.getElementById('contact-message') as HTMLTextAreaElement).value.trim();
+		const name = (nameInput?.value || '').trim();
+		const phone = (phoneInput?.value || '').replace(/\D/g, '');
+		const message = (messageInput?.value || '').trim();
 
-		let valid = true;
+		let firstInvalid: HTMLElement | null = null;
 		if (name.length < 2) {
 			errName?.classList.remove('hidden');
-			valid = false;
+			nameInput?.setAttribute('aria-invalid', 'true');
+			firstInvalid ||= nameInput;
 		}
-		if (!/^[0-9]{10}$/.test(phone)) {
+		if (!/^[6-9]\d{9}$/.test(phone)) {
 			errPhone?.classList.remove('hidden');
-			valid = false;
+			phoneInput?.setAttribute('aria-invalid', 'true');
+			firstInvalid ||= phoneInput;
 		}
 		if (message.length < 10) {
 			errMessage?.classList.remove('hidden');
-			valid = false;
+			messageInput?.setAttribute('aria-invalid', 'true');
+			firstInvalid ||= messageInput;
 		}
-		if (!valid) return;
+		if (firstInvalid) {
+			firstInvalid.focus();
+			return;
+		}
 
-		if (submitBtn) {
+		const subject = `[Juvania Support] ${topic} — ${name}`;
+		const body = `Name: ${name}\nMobile: +91 ${phone}\nTopic: ${topic}\n\n${message}`;
+		const mailtoHref = `mailto:support@juvania.in?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+		if (mailtoLink) mailtoLink.href = mailtoHref;
+		if (savedTopic) savedTopic.textContent = topic;
+		if (submitBtn && submitLabel) {
 			submitBtn.disabled = true;
-			submitBtn.textContent = 'Sending...';
+			submitLabel.textContent = 'Opening email draft...';
 		}
 
-		window.setTimeout(() => {
-			if (savedTopic) savedTopic.textContent = topic;
-			form.classList.add('hidden');
-			successEl?.classList.remove('hidden');
+		window.location.href = mailtoHref;
 
-			if (typeof (window as any).trackEvent === 'function') {
-				(window as any).trackEvent('contact_submit', { topic });
-			}
+		form.classList.add('hidden');
+		successEl?.classList.remove('hidden');
 
-			form.reset();
-			if (submitBtn) {
-				submitBtn.disabled = false;
-				submitBtn.innerHTML = '<span>Send message</span><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>';
-			}
-		}, 600);
+		if (typeof window.trackEvent === 'function') {
+			window.trackEvent('contact_draft_opened', { topic });
+		}
+
+		form.reset();
+		if (submitBtn && submitLabel) {
+			submitBtn.disabled = false;
+			submitLabel.textContent = 'Prepare email to support';
+		}
 	});
 
 	resetBtn?.addEventListener('click', () => {

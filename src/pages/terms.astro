@@ -44,23 +44,31 @@ import { ArrowRight } from '@lucide/astro';
 				<div class="py-8">
 					<h2 class="font-display font-bold text-xl text-ink mb-3">3. Doorstep verification &amp; cancellations</h2>
 					<ul class="space-y-2.5 list-disc pl-5">
-						<li>Both customer and vendor confirm garment counts at pickup before the order moves to <code class="px-1.5 py-0.5 rounded bg-white border border-line text-xs font-mono text-ink">PICKED_UP</code>.</li>
+						<li>Both customer and vendor confirm garment counts at pickup before the order is marked as picked up.</li>
 						<li>Please remove valuables from pockets before handing over garments.</li>
-						<li>Orders may be cancelled while <code class="px-1.5 py-0.5 rounded bg-white border border-line text-xs font-mono text-ink">PENDING</code> or <code class="px-1.5 py-0.5 rounded bg-white border border-line text-xs font-mono text-ink">ACCEPTED</code>. Once picked up, cancellation is disabled.</li>
+						<li>Orders may be cancelled while waiting for acceptance or after acceptance prior to pickup. Once garments are picked up (or already paid), in-app cancellation is disabled.</li>
 					</ul>
 				</div>
 
 				<div class="py-8">
-					<h2 class="font-display font-bold text-xl text-ink mb-3">4. Disputes &amp; liability</h2>
+					<h2 class="font-display font-bold text-xl text-ink mb-3">4. Disputes, acceptable use &amp; liability</h2>
+					<ul class="space-y-2.5 list-disc pl-5">
+						<li>Count discrepancies, wrong deliveries, or garment damage must be reported within <strong class="font-semibold text-ink">24 hours of delivery</strong> via the order or passbook screen. Juvania mediates using the doorstep receipt and pickup photos. Because independent shops perform the ironing, final service liability rests with the fulfilling shop.</li>
+						<li>Users and partners must provide accurate contact/location details, never submit fraudulent payment confirmations or abusive reviews, and refrain from attempting unauthorized access to Juvania systems.</li>
+					</ul>
+				</div>
+
+				<div class="py-8">
+					<h2 class="font-display font-bold text-xl text-ink mb-3">5. Partner prepaid plans &amp; refunds</h2>
 					<p>
-						Count discrepancies, wrong deliveries, or garment damage must be reported within <strong class="font-semibold text-ink">24 hours of delivery</strong> via the order or passbook screen. Juvania mediates using the doorstep receipt and pickup photos. Because independent shops perform the ironing, final service liability rests with the fulfilling shop.
+						Shop partners start with a 30-day free trial, then continue via a manual flat ₹299/month prepaid recharge (or ₹199/month introductory rate where offered, with zero bank auto-debit or e-mandate). Prepaid plans are non-refundable once the billing month starts, except in cases of duplicate charge or verified billing error reported within 7 days. Historical orders and Monthly Khata passbooks remain accessible even if a shop&rsquo;s prepaid plan expires.
 					</p>
 				</div>
 
 				<div class="py-8">
-					<h2 class="font-display font-bold text-xl text-ink mb-3">5. Partner prepaid plans</h2>
+					<h2 class="font-display font-bold text-xl text-ink mb-3">6. Governing law &amp; jurisdiction</h2>
 					<p>
-						Shop partners start with a 30-day free trial, then continue via a manual flat ₹299/month prepaid recharge (zero bank auto-debit or e-mandate). Historical orders and Monthly Khata passbooks remain accessible even if a shop&rsquo;s prepaid plan expires.
+						These Terms are governed by the laws of India. Any dispute arising out of the use of Juvania that cannot be resolved amicably through support mediation shall be subject to the exclusive jurisdiction of the competent courts in Surat, Gujarat.
 					</p>
 				</div>
 
@@ -74,7 +82,7 @@ import { ArrowRight } from '@lucide/astro';
 						class="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 rounded-xl bg-primary hover:bg-primary-hover text-white text-sm font-semibold shrink-0 transition-colors"
 					>
 						<span>Contact support</span>
-						<ArrowRight class="w-4 h-4" />
+						<ArrowRight class="w-4 h-4" aria-hidden="true" />
 					</a>
 				</div>
 			</div>

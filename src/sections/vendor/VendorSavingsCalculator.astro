@@ -41,7 +41,7 @@ import { ArrowRight } from '@lucide/astro';
 							value="80"
 							class="juvania-range"
 						/>
-						<div class="flex justify-between text-xs text-stone-500 mt-2 tabular-nums">
+						<div class="flex justify-between text-xs text-ink-muted mt-2 tabular-nums">
 							<span>20</span>
 							<span>100</span>
 							<span>180</span>
@@ -53,10 +53,11 @@ import { ArrowRight } from '@lucide/astro';
 						<p class="font-display font-bold text-sm sm:text-base text-ink mb-3">
 							Average ironing rate per piece
 						</p>
-						<div class="grid grid-cols-3 gap-2.5">
+						<div class="grid grid-cols-3 gap-2.5" role="group" aria-label="Average ironing rate per piece">
 							<button
 								type="button"
 								data-calc-rate="8"
+								aria-pressed="false"
 								class="calc-rate-btn min-h-[48px] px-3 rounded-xl border text-sm font-bold tabular-nums transition-colors bg-white border-line text-ink-muted hover:bg-linen"
 							>
 								₹8/pc
@@ -64,6 +65,7 @@ import { ArrowRight } from '@lucide/astro';
 							<button
 								type="button"
 								data-calc-rate="10"
+								aria-pressed="true"
 								class="calc-rate-btn min-h-[48px] px-3 rounded-xl border text-sm font-bold tabular-nums transition-colors bg-primary-soft border-primary text-primary"
 							>
 								₹10/pc
@@ -71,6 +73,7 @@ import { ArrowRight } from '@lucide/astro';
 							<button
 								type="button"
 								data-calc-rate="15"
+								aria-pressed="false"
 								class="calc-rate-btn min-h-[48px] px-3 rounded-xl border text-sm font-bold tabular-nums transition-colors bg-white border-line text-ink-muted hover:bg-linen"
 							>
 								₹15/pc
@@ -78,7 +81,7 @@ import { ArrowRight } from '@lucide/astro';
 						</div>
 					</div>
 
-					<p class="text-xs text-stone-500 leading-relaxed">
+					<p class="text-xs text-ink-muted leading-relaxed">
 						Based on 26 working days/month. Direct UPI and cash payments carry zero gateway fee on Juvania.
 					</p>
 				</div>
@@ -151,6 +154,7 @@ import { ArrowRight } from '@lucide/astro';
 
 		rateBtns.forEach((btn) => {
 			const isSelected = parseInt(btn.getAttribute('data-calc-rate') || '0', 10) === avgRate;
+			btn.setAttribute('aria-pressed', String(isSelected));
 			btn.className = `calc-rate-btn min-h-[48px] px-3 rounded-xl border text-sm font-bold tabular-nums transition-colors ${
 				isSelected
 					? 'bg-primary-soft border-primary text-primary'

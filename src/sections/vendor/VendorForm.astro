@@ -1,7 +1,17 @@
 ---
 import { LocateFixed, Check, ArrowRight, RefreshCw } from '@lucide/astro';
 
-const apiBase = import.meta.env.PUBLIC_API_BASE_URL || 'http://localhost:4000/api/v1';
+const rawApiBase = (import.meta.env.PUBLIC_API_BASE_URL || '').trim();
+const apiBase = import.meta.env.DEV
+	? (rawApiBase || 'http://localhost:4000/api/v1')
+	: (rawApiBase || 'https://api.juvania.in/api/v1');
+
+if (!import.meta.env.DEV) {
+	if (!apiBase.startsWith('https://') || /^https:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/i.test(apiBase)) {
+		throw new Error(`PUBLIC_API_BASE_URL must be an HTTPS non-localhost URL in production builds. Got: ${apiBase}`);
+	}
+}
+
 const openingOptions = ['07:00 AM', '08:00 AM', '09:00 AM', '10:00 AM', '11:00 AM'];
 const closingOptions = ['06:00 PM', '07:00 PM', '08:00 PM', '09:00 PM', '10:00 PM', '11:00 PM'];
 ---
@@ -56,7 +66,13 @@ const closingOptions = ['06:00 PM', '07:00 PM', '08:00 PM', '09:00 PM', '10:00 P
 		</div>
 
 		<!-- Registration Form -->
-		<form id="partner-form" data-api-base={apiBase} class="space-y-8" novalidate>
+		<form id="partner-form" data-api-base={apiBase} class="space-y-8" novalidate aria-describedby="vendor-error-msg">
+			<!-- Honeypot field for automated bots -->
+			<div class="absolute -left-[9999px] w-px h-px overflow-hidden" aria-hidden="true">
+				<label for="companyWebsite">Leave this field empty</label>
+				<input type="text" id="companyWebsite" name="companyWebsite" tabindex="-1" autocomplete="off" />
+			</div>
+
 			<!-- Step 1 -->
 			<div class="border-t border-line pt-6">
 				<div class="mb-5">
@@ -75,8 +91,9 @@ const closingOptions = ['06:00 PM', '07:00 PM', '08:00 PM', '09:00 PM', '10:00 P
 							id="shopName"
 							name="shopName"
 							required
+							maxlength="120"
 							placeholder="e.g. Shree Sai Steam Press"
-							class="w-full min-h-[48px] px-4 rounded-xl border border-line bg-linen focus:bg-white text-ink text-base placeholder:text-stone-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
+							class="w-full min-h-[48px] px-4 rounded-xl border border-line bg-linen focus:bg-white text-ink text-base placeholder:text-stone-500 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
 						/>
 					</div>
 
@@ -89,8 +106,9 @@ const closingOptions = ['06:00 PM', '07:00 PM', '08:00 PM', '09:00 PM', '10:00 P
 							id="ownerName"
 							name="ownerName"
 							required
+							maxlength="100"
 							placeholder="e.g. Rameshbhai Patel"
-							class="w-full min-h-[48px] px-4 rounded-xl border border-line bg-linen focus:bg-white text-ink text-base placeholder:text-stone-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
+							class="w-full min-h-[48px] px-4 rounded-xl border border-line bg-linen focus:bg-white text-ink text-base placeholder:text-stone-500 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
 						/>
 					</div>
 
@@ -103,11 +121,12 @@ const closingOptions = ['06:00 PM', '07:00 PM', '08:00 PM', '09:00 PM', '10:00 P
 							id="email"
 							name="email"
 							required
+							maxlength="254"
 							autocomplete="email"
 							placeholder="shopowner@example.com"
-							class="w-full min-h-[48px] px-4 rounded-xl border border-line bg-linen focus:bg-white text-ink text-base placeholder:text-stone-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
+							class="w-full min-h-[48px] px-4 rounded-xl border border-line bg-linen focus:bg-white text-ink text-base placeholder:text-stone-500 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
 						/>
-						<p class="text-[11px] text-stone-500 mt-1">Needed for approval updates and Partner App OTP login.</p>
+						<p class="text-[11px] text-ink-muted mt-1">Needed for approval updates and Partner App OTP login.</p>
 					</div>
 
 					<div>
@@ -124,10 +143,10 @@ const closingOptions = ['06:00 PM', '07:00 PM', '08:00 PM', '09:00 PM', '10:00 P
 								name="phone"
 								required
 								inputmode="numeric"
-								pattern="[0-9]{10}"
+								pattern="[6-9][0-9]{9}"
 								maxlength="10"
 								placeholder="9876543210"
-								class="flex-1 min-w-0 px-3.5 py-2.5 bg-transparent text-ink text-base placeholder:text-stone-400 focus:outline-none"
+								class="flex-1 min-w-0 px-3.5 py-2.5 bg-transparent text-ink text-base placeholder:text-stone-500 focus:outline-none"
 							/>
 						</div>
 					</div>
@@ -151,8 +170,9 @@ const closingOptions = ['06:00 PM', '07:00 PM', '08:00 PM', '09:00 PM', '10:00 P
 						name="shopAddress"
 						rows="2"
 						required
+						maxlength="400"
 						placeholder="Shop 12, Near Someshwara Square, Vesu, Surat"
-						class="w-full px-4 py-3 rounded-xl border border-line bg-linen focus:bg-white text-ink text-base placeholder:text-stone-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
+						class="w-full px-4 py-3 rounded-xl border border-line bg-linen focus:bg-white text-ink text-base placeholder:text-stone-500 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
 					></textarea>
 				</div>
 
@@ -166,7 +186,7 @@ const closingOptions = ['06:00 PM', '07:00 PM', '08:00 PM', '09:00 PM', '10:00 P
 						id="detect-btn"
 						class="min-h-[46px] px-4 rounded-xl bg-white hover:bg-primary-soft border border-line hover:border-primary/40 text-primary font-semibold text-sm inline-flex items-center justify-center gap-2 shrink-0 transition-colors"
 					>
-						<LocateFixed class="w-4 h-4" />
+						<LocateFixed class="w-4 h-4" aria-hidden="true" />
 						<span>Detect my location</span>
 					</button>
 				</div>
@@ -183,9 +203,11 @@ const closingOptions = ['06:00 PM', '07:00 PM', '08:00 PM', '09:00 PM', '10:00 P
 							id="latitude"
 							name="latitude"
 							step="any"
+							min="-90"
+							max="90"
 							required
 							placeholder="21.1702"
-							class="w-full min-h-[48px] px-4 rounded-xl border border-line bg-linen focus:bg-white text-ink text-base placeholder:text-stone-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all tabular-nums"
+							class="w-full min-h-[48px] px-4 rounded-xl border border-line bg-linen focus:bg-white text-ink text-base placeholder:text-stone-500 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all tabular-nums"
 						/>
 					</div>
 
@@ -198,9 +220,11 @@ const closingOptions = ['06:00 PM', '07:00 PM', '08:00 PM', '09:00 PM', '10:00 P
 							id="longitude"
 							name="longitude"
 							step="any"
+							min="-180"
+							max="180"
 							required
 							placeholder="72.8311"
-							class="w-full min-h-[48px] px-4 rounded-xl border border-line bg-linen focus:bg-white text-ink text-base placeholder:text-stone-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all tabular-nums"
+							class="w-full min-h-[48px] px-4 rounded-xl border border-line bg-linen focus:bg-white text-ink text-base placeholder:text-stone-500 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all tabular-nums"
 						/>
 					</div>
 
@@ -261,13 +285,31 @@ const closingOptions = ['06:00 PM', '07:00 PM', '08:00 PM', '09:00 PM', '10:00 P
 				</div>
 			</div>
 
+			<div class="border-t border-line pt-6">
+				<label class="flex items-start gap-3 cursor-pointer text-sm text-ink-muted leading-relaxed">
+					<input
+						type="checkbox"
+						id="partnerConsent"
+						name="partnerConsent"
+						required
+						class="mt-1 w-4 h-4 rounded border-line text-primary focus:ring-primary/30 shrink-0"
+					/>
+					<span>
+						I agree to the{' '}
+						<a href="/terms" class="text-primary font-semibold underline underline-offset-2 hover:text-primary-hover">Terms of Service</a>{' '}
+						and{' '}
+						<a href="/privacy" class="text-primary font-semibold underline underline-offset-2 hover:text-primary-hover">Privacy Policy</a>, and consent to Juvania contacting me regarding partner verification.
+					</span>
+				</label>
+			</div>
+
 			<button
 				type="submit"
 				id="vendor-submit-btn"
 				class="w-full min-h-[54px] px-6 rounded-xl bg-primary hover:bg-primary-hover text-white font-semibold text-base flex items-center justify-center gap-2 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
 			>
-				<span>Submit partner application</span>
-				<ArrowRight class="w-4 h-4" />
+				<span id="vendor-submit-label">Submit partner application</span>
+				<ArrowRight class="w-4 h-4" aria-hidden="true" />
 			</button>
 		</form>
 	</div>
@@ -279,13 +321,21 @@ const closingOptions = ['06:00 PM', '07:00 PM', '08:00 PM', '09:00 PM', '10:00 P
 	const geoStatus = document.getElementById('geo-status');
 	const latInput = document.getElementById('latitude') as HTMLInputElement | null;
 	const lngInput = document.getElementById('longitude') as HTMLInputElement | null;
+	const consentInput = document.getElementById('partnerConsent') as HTMLInputElement | null;
 	const successState = document.getElementById('vendor-success-state');
 	const successShop = document.getElementById('vendor-success-shop');
 	const successEmail = document.getElementById('vendor-success-email');
 	const errorState = document.getElementById('vendor-error-state');
 	const errorMsg = document.getElementById('vendor-error-msg');
 	const submitBtn = document.getElementById('vendor-submit-btn') as HTMLButtonElement | null;
+	const submitLabel = document.getElementById('vendor-submit-label');
 	const resetBtn = document.getElementById('vendor-reset-btn');
+
+	const fieldIds = ['shopName', 'ownerName', 'email', 'phone', 'shopAddress', 'latitude', 'longitude', 'partnerConsent'];
+
+	function clearInvalid() {
+		fieldIds.forEach((id) => document.getElementById(id)?.removeAttribute('aria-invalid'));
+	}
 
 	function showGeoStatus(text: string, tone: 'success' | 'info' | 'warning') {
 		if (!geoStatus) return;
@@ -299,19 +349,21 @@ const closingOptions = ['06:00 PM', '07:00 PM', '08:00 PM', '09:00 PM', '10:00 P
 		geoStatus.className = `mb-4 px-3.5 py-2.5 rounded-xl text-xs font-medium border ${palette}`;
 	}
 
-	function showError(msg: string) {
+	function showError(msg: string, invalidIds: string[] = []) {
+		invalidIds.forEach((id) => document.getElementById(id)?.setAttribute('aria-invalid', 'true'));
 		if (errorMsg) errorMsg.textContent = msg;
 		errorState?.classList.remove('hidden');
 		errorState?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+		if (invalidIds.length > 0) {
+			document.getElementById(invalidIds[0])?.focus({ preventScroll: true });
+		}
 	}
 
 	detectBtn?.addEventListener('click', () => {
 		if (!latInput || !lngInput) return;
 
 		if (!navigator.geolocation) {
-			latInput.value = '21.170244';
-			lngInput.value = '72.831061';
-			showGeoStatus('Geolocation is unavailable in this browser. Loaded Surat center (21.170244, 72.831061); adjust if needed.', 'warning');
+			showGeoStatus('Geolocation is unavailable in this browser. Please enter your shop latitude and longitude manually (e.g. from Google Maps).', 'warning');
 			return;
 		}
 
@@ -326,9 +378,7 @@ const closingOptions = ['06:00 PM', '07:00 PM', '08:00 PM', '09:00 PM', '10:00 P
 				detectBtn.disabled = false;
 			},
 			() => {
-				latInput.value = '21.170244';
-				lngInput.value = '72.831061';
-				showGeoStatus('Location permission denied or unavailable. Loaded Surat center (21.170244, 72.831061); you can edit manually.', 'warning');
+				showGeoStatus('Location permission was denied or unavailable. Please enter your shop latitude and longitude manually (e.g. Surat center is ~21.1702, 72.8311).', 'warning');
 				detectBtn.disabled = false;
 			},
 			{ enableHighAccuracy: true, timeout: 10000 },
@@ -338,8 +388,10 @@ const closingOptions = ['06:00 PM', '07:00 PM', '08:00 PM', '09:00 PM', '10:00 P
 	form?.addEventListener('submit', async (e) => {
 		e.preventDefault();
 		errorState?.classList.add('hidden');
+		clearInvalid();
 
 		const formData = new FormData(form);
+		const honeypot = String(formData.get('companyWebsite') || '').trim();
 		const shopName = String(formData.get('shopName') || '').trim();
 		const ownerName = String(formData.get('ownerName') || '').trim();
 		const email = String(formData.get('email') || '').trim().toLowerCase();
@@ -351,20 +403,54 @@ const closingOptions = ['06:00 PM', '07:00 PM', '08:00 PM', '09:00 PM', '10:00 P
 		const openingTime = String(formData.get('openingTime') || '09:00 AM');
 		const closingTime = String(formData.get('closingTime') || '09:00 PM');
 
-		if (!shopName || !ownerName || !shopAddress) {
-			showError('Please fill in your shop name, owner name, and full shop address.');
+		// Quietly discard automated bot submissions filling the hidden field.
+		if (honeypot.length > 0) {
+			if (successShop) successShop.textContent = shopName || 'your shop';
+			if (successEmail) successEmail.textContent = email || 'your email';
+			form.classList.add('hidden');
+			successState?.classList.remove('hidden');
+			return;
+		}
+
+		const missing: string[] = [];
+		if (!shopName) missing.push('shopName');
+		if (!ownerName) missing.push('ownerName');
+		if (!shopAddress) missing.push('shopAddress');
+		if (missing.length > 0) {
+			showError('Please fill in your shop name, owner name, and full shop address.', missing);
+			return;
+		}
+		if (shopName.length > 120 || ownerName.length > 100 || shopAddress.length > 400 || email.length > 254) {
+			showError('One or more fields exceed the allowed character length. Please shorten your entries.');
 			return;
 		}
 		if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-			showError('Please enter a valid email address for approval updates and Partner App login.');
+			showError('Please enter a valid email address for approval updates and Partner App login.', ['email']);
 			return;
 		}
-		if (!/^[0-9]{10}$/.test(rawPhone)) {
-			showError('Please enter a valid 10-digit Indian mobile number.');
+		if (!/^[6-9]\d{9}$/.test(rawPhone)) {
+			showError('Please enter a valid 10-digit Indian mobile number starting with 6–9.', ['phone']);
 			return;
 		}
-		if (Number.isNaN(latitude) || Number.isNaN(longitude)) {
-			showError('Please enter valid latitude and longitude coordinates, or tap Detect my location.');
+		if (
+			Number.isNaN(latitude) ||
+			Number.isNaN(longitude) ||
+			latitude < -90 ||
+			latitude > 90 ||
+			longitude < -180 ||
+			longitude > 180
+		) {
+			showError('Please enter valid coordinates (latitude between -90 and 90, longitude between -180 and 180), or tap Detect my location.', ['latitude', 'longitude']);
+			return;
+		}
+		if (!consentInput?.checked) {
+			showError('Please accept the Terms of Service and Privacy Policy before submitting.', ['partnerConsent']);
+			return;
+		}
+
+		const apiBase = (form.getAttribute('data-api-base') || '').trim().replace(/\/$/, '');
+		if (!apiBase) {
+			showError('Registration service is temporarily unavailable. Please email support@juvania.in.');
 			return;
 		}
 
@@ -381,29 +467,39 @@ const closingOptions = ['06:00 PM', '07:00 PM', '08:00 PM', '09:00 PM', '10:00 P
 			closingTime,
 		};
 
-		const apiBase = form.getAttribute('data-api-base') || 'http://localhost:4000/api/v1';
-
-		if (submitBtn) {
+		if (submitBtn && submitLabel) {
 			submitBtn.disabled = true;
-			submitBtn.textContent = 'Submitting application...';
+			submitLabel.textContent = 'Submitting application...';
 		}
 
+		const controller = new AbortController();
+		const timeoutId = window.setTimeout(() => controller.abort(), 15000);
+
 		try {
-			const response = await fetch(`${apiBase.replace(/\/$/, '')}/auth/vendor/register`, {
+			const response = await fetch(`${apiBase}/auth/vendor/register`, {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
 				body: JSON.stringify(payload),
+				signal: controller.signal,
 			});
 
-			let result: any = {};
+			let result: { message?: string | string[] } = {};
 			try {
 				result = await response.json();
 			} catch {
 				result = {};
 			}
 
+			if (response.status === 429) {
+				throw new Error('Too many attempts right now. Please wait a minute and try again.');
+			}
+
 			if (!response.ok) {
-				throw new Error(Array.isArray(result.message) ? result.message.join(', ') : result.message || 'Could not submit application. Please verify your details.');
+				throw new Error(
+					Array.isArray(result.message)
+						? result.message.join(', ')
+						: result.message || 'Could not submit application. Please verify your details.',
+				);
 			}
 
 			if (successShop) successShop.textContent = shopName;
@@ -411,28 +507,34 @@ const closingOptions = ['06:00 PM', '07:00 PM', '08:00 PM', '09:00 PM', '10:00 P
 			form.classList.add('hidden');
 			successState?.classList.remove('hidden');
 
-			if (typeof (window as any).trackEvent === 'function') {
-				(window as any).trackEvent('vendor_form_submit', { serviceRadiusKm });
+			if (typeof window.trackEvent === 'function') {
+				window.trackEvent('vendor_form_submit', { serviceRadiusKm });
 			}
 
 			document.getElementById('register')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-		} catch (err: any) {
-			const isNetwork = err?.name === 'TypeError' || /failed to fetch/i.test(err?.message || '');
-			showError(
-				isNetwork
-					? 'Could not reach the Juvania server right now. Please confirm the API server is running or email support@juvania.in.'
-					: err?.message || 'Submission failed. Please try again.',
-			);
+		} catch (err: unknown) {
+			const error = err as { name?: string; message?: string };
+			const isTimeout = error?.name === 'AbortError';
+			const isNetwork = error?.name === 'TypeError' || /failed to fetch/i.test(error?.message || '');
+			if (isTimeout) {
+				showError('The request timed out. Please check your internet connection and try again, or email support@juvania.in.');
+			} else if (isNetwork) {
+				showError('Could not submit right now due to a connection issue. Please try again in a moment or email support@juvania.in.');
+			} else {
+				showError(error?.message || 'Submission failed. Please try again.');
+			}
 		} finally {
-			if (submitBtn) {
+			window.clearTimeout(timeoutId);
+			if (submitBtn && submitLabel) {
 				submitBtn.disabled = false;
-				submitBtn.innerHTML = '<span>Submit partner application</span><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
+				submitLabel.textContent = 'Submit partner application';
 			}
 		}
 	});
 
 	resetBtn?.addEventListener('click', () => {
 		form?.reset();
+		clearInvalid();
 		geoStatus?.classList.add('hidden');
 		errorState?.classList.add('hidden');
 		successState?.classList.add('hidden');

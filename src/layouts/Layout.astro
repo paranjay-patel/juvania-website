@@ -2,15 +2,14 @@
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
 import AppDownloadModal from '../components/AppDownloadModal.astro';
-import XIcon from '../components/icons/XIcon.astro';
-import InstagramIcon from '../components/icons/InstagramIcon.astro';
 import { Menu, X, ArrowRight } from '@lucide/astro';
 
 interface Props {
 	title: string;
 	description?: string;
 	image?: string;
-	schema?: string;
+	schema?: Record<string, unknown>;
+	noindex?: boolean;
 }
 
 const {
@@ -18,11 +17,14 @@ const {
 	description = 'Juvania connects Surat households with local ironing shops within 3 km. Transparent doorstep counting, direct UPI or cash, and Digital Monthly Khata.',
 	image = '/og-image.png',
 	schema,
+	noindex = false,
 } = Astro.props;
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://juvania.in');
-const socialImageURL = new URL(image, Astro.site || 'https://juvania.in');
-const pathname = Astro.url.pathname;
+const siteOrigin = Astro.site || 'https://juvania.in';
+const normalizedPath = Astro.url.pathname === '/' ? '/' : Astro.url.pathname.replace(/\/+$/, '');
+const canonicalURL = new URL(normalizedPath, siteOrigin);
+const socialImageURL = new URL(image, siteOrigin);
+const pathname = normalizedPath;
 
 const navLinks = [
 	{ label: 'How it works', href: '/#how-it-works', match: null },
@@ -35,10 +37,10 @@ const navLinks = [
 
 const isRouteActive = (match: string | null) => {
 	if (!match) return false;
-	return pathname === match || pathname === `${match}/`;
+	return pathname === match;
 };
 
-const defaultSchema = JSON.stringify({
+const defaultSchema: Record<string, unknown> = {
 	'@context': 'https://schema.org',
 	'@type': 'LocalBusiness',
 	name: 'Juvania',
@@ -61,7 +63,19 @@ const defaultSchema = JSON.stringify({
 		addressRegion: 'Gujarat',
 		addressCountry: 'IN',
 	},
-});
+};
+
+const safeJsonLd = JSON.stringify(schema || defaultSchema)
+	.replace(/</g, '\\u003c')
+	.replace(/>/g, '\\u003e')
+	.replace(/&/g, '\\u0026')
+	.replace(/\u2028/g, '\\u2028')
+	.replace(/\u2029/g, '\\u2029');
+
+const cfAnalyticsToken = import.meta.env.PUBLIC_CF_WEB_ANALYTICS_TOKEN?.trim();
+const shouldRenderCfBeacon = Boolean(
+	cfAnalyticsToken && !cfAnalyticsToken.includes('YOUR_CLOUDFLARE_TOKEN_HERE'),
+);
 ---
 
 <!doctype html>
@@ -71,18 +85,27 @@ const defaultSchema = JSON.stringify({
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta name="theme-color" content="#006591" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
+		<link rel="icon" href="/favicon.ico" sizes="any" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
 		<title>{title}</title>
 		<meta name="description" content={description} />
-		<link rel="canonical" href={canonicalURL} />
+		{noindex ? (
+			<meta name="robots" content="noindex, nofollow" />
+		) : (
+			<link rel="canonical" href={canonicalURL} />
+		)}
 
 		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Juvania" />
+		<meta property="og:locale" content="en_IN" />
 		<meta property="og:url" content={canonicalURL} />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:image" content={socialImageURL} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="Juvania — Local doorstep ironing & Monthly Khata in Surat" />
 
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:url" content={canonicalURL} />
@@ -90,7 +113,7 @@ const defaultSchema = JSON.stringify({
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={socialImageURL} />
 
-		<script type="application/ld+json" set:html={schema || defaultSchema} />
+		{!noindex && <script type="application/ld+json" set:html={safeJsonLd} />}
 
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -100,42 +123,27 @@ const defaultSchema = JSON.stringify({
 		/>
 
 		<link rel="sitemap" href="/sitemap-index.xml" />
-
-		<script is:inline>
-			window.trackEvent = function (eventName, eventData = {}) {
-				if (typeof zaraz !== 'undefined') zaraz.track(eventName, eventData);
-				if (typeof gtag !== 'undefined') gtag('event', eventName, eventData);
-				if (typeof posthog !== 'undefined') posthog.capture(eventName, eventData);
-			};
-
-			document.addEventListener('DOMContentLoaded', () => {
-				document.querySelectorAll('details').forEach((detail) => {
-					detail.addEventListener('toggle', () => {
-						if (detail.open) {
-							const summary = detail.querySelector('summary');
-							const questionText = summary ? summary.textContent.trim() : 'Unknown';
-							window.trackEvent('faq_expand', { question: questionText });
-						}
-					});
-				});
-			});
-		</script>
 	</head>
 	<body class="min-h-screen flex flex-col bg-white text-ink selection:bg-primary/15 selection:text-primary">
+		<a
+			href="#main-content"
+			class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[90] focus:px-4 focus:py-2.5 focus:rounded-xl focus:bg-primary focus:text-white focus:font-semibold focus:text-sm"
+		>
+			Skip to main content
+		</a>
+
 		<div
 			id="scroll-progress"
 			class="fixed top-0 left-0 h-[2px] bg-primary z-[70] w-0 pointer-events-none"
 			aria-hidden="true"
 		></div>
 
-		<!-- Clean Editorial Header -->
-		<header class="fixed top-0 inset-x-0 h-16 lg:h-[72px] bg-white/95 backdrop-blur-md border-b border-line z-50">
+		<header id="site-header" class="fixed top-0 inset-x-0 h-16 lg:h-[72px] bg-white/95 backdrop-blur-md border-b border-line z-50">
 			<div class="max-w-7xl mx-auto px-4 sm:px-6 h-full flex items-center justify-between gap-4">
 				<a href="/" class="inline-flex items-center min-h-[44px] pr-2 no-underline" aria-label="Juvania Home">
 					<Logo />
 				</a>
 
-				<!-- Desktop Navigation (clean hairline underline on active route) -->
 				<nav class="hidden lg:flex items-center gap-7" aria-label="Primary">
 					{navLinks.map((link) => {
 						const active = isRouteActive(link.match);
@@ -155,11 +163,10 @@ const defaultSchema = JSON.stringify({
 					})}
 				</nav>
 
-				<!-- Desktop Actions -->
 				<div class="hidden lg:flex items-center gap-3">
 					<a
 						href="/vendor#register"
-						onclick="if(typeof window.trackEvent==='function') window.trackEvent('cta_click',{location:'header',type:'partner'})"
+						data-track-cta="header_partner"
 						class="inline-flex items-center justify-center min-h-[42px] px-4 rounded-xl text-sm font-semibold text-ink hover:text-primary transition-colors"
 					>
 						Partner with us
@@ -174,7 +181,6 @@ const defaultSchema = JSON.stringify({
 					</button>
 				</div>
 
-				<!-- Mobile Actions -->
 				<div class="flex lg:hidden items-center gap-2">
 					<button
 						type="button"
@@ -192,13 +198,12 @@ const defaultSchema = JSON.stringify({
 						aria-controls="mobile-drawer"
 						class="inline-flex items-center justify-center w-12 h-12 -mr-2 rounded-xl text-ink hover:bg-linen transition-colors"
 					>
-						<Menu class="w-6 h-6" />
+						<Menu class="w-6 h-6" aria-hidden="true" />
 					</button>
 				</div>
 			</div>
 		</header>
 
-		<!-- Accessible Mobile Navigation Drawer -->
 		<div
 			id="mobile-drawer"
 			class="fixed inset-0 z-[80] hidden lg:hidden"
@@ -209,11 +214,11 @@ const defaultSchema = JSON.stringify({
 		>
 			<div
 				id="mobile-drawer-backdrop"
-				class="fixed inset-0 bg-slate-900/35 backdrop-blur-[2px] opacity-0 transition-opacity duration-200"
+				class="fixed inset-0 bg-ink/35 backdrop-blur-[2px] opacity-0 transition-opacity duration-200"
 			></div>
 			<nav
 				id="mobile-drawer-panel"
-				class="fixed top-0 right-0 bottom-0 w-[min(86vw,340px)] bg-white shadow-2xl border-l border-line flex flex-col translate-x-full transition-transform duration-250 ease-out"
+				class="fixed top-0 right-0 bottom-0 w-[min(86vw,340px)] bg-white shadow-2xl border-l border-line flex flex-col translate-x-full transition-transform duration-200 ease-out"
 			>
 				<div class="h-16 px-5 border-b border-line flex items-center justify-between shrink-0">
 					<Logo />
@@ -223,7 +228,7 @@ const defaultSchema = JSON.stringify({
 						aria-label="Close navigation menu"
 						class="w-11 h-11 -mr-1.5 rounded-xl text-ink-muted hover:text-ink hover:bg-linen flex items-center justify-center transition-colors"
 					>
-						<X class="w-6 h-6" />
+						<X class="w-6 h-6" aria-hidden="true" />
 					</button>
 				</div>
 
@@ -238,7 +243,7 @@ const defaultSchema = JSON.stringify({
 								}`}
 							>
 								<span>Home</span>
-								<ArrowRight class="w-4 h-4 text-stone-400" />
+								<ArrowRight class="w-4 h-4 text-ink-muted" aria-hidden="true" />
 							</a>
 						</li>
 						<li>
@@ -248,7 +253,7 @@ const defaultSchema = JSON.stringify({
 								class="flex items-center justify-between min-h-[54px] text-base font-medium text-ink hover:text-primary transition-colors"
 							>
 								<span>How it works</span>
-								<ArrowRight class="w-4 h-4 text-stone-400" />
+								<ArrowRight class="w-4 h-4 text-ink-muted" aria-hidden="true" />
 							</a>
 						</li>
 						<li>
@@ -258,7 +263,7 @@ const defaultSchema = JSON.stringify({
 								class="flex items-center justify-between min-h-[54px] text-base font-medium text-ink hover:text-primary transition-colors"
 							>
 								<span>Khata passbook demo</span>
-								<ArrowRight class="w-4 h-4 text-stone-400" />
+								<ArrowRight class="w-4 h-4 text-ink-muted" aria-hidden="true" />
 							</a>
 						</li>
 						<li>
@@ -270,7 +275,7 @@ const defaultSchema = JSON.stringify({
 								}`}
 							>
 								<span>About</span>
-								<ArrowRight class="w-4 h-4 text-stone-400" />
+								<ArrowRight class="w-4 h-4 text-ink-muted" aria-hidden="true" />
 							</a>
 						</li>
 						<li>
@@ -282,7 +287,7 @@ const defaultSchema = JSON.stringify({
 								}`}
 							>
 								<span>Help &amp; FAQ</span>
-								<ArrowRight class="w-4 h-4 text-stone-400" />
+								<ArrowRight class="w-4 h-4 text-ink-muted" aria-hidden="true" />
 							</a>
 						</li>
 						<li>
@@ -294,7 +299,7 @@ const defaultSchema = JSON.stringify({
 								}`}
 							>
 								<span>Contact</span>
-								<ArrowRight class="w-4 h-4 text-stone-400" />
+								<ArrowRight class="w-4 h-4 text-ink-muted" aria-hidden="true" />
 							</a>
 						</li>
 					</ul>
@@ -304,7 +309,7 @@ const defaultSchema = JSON.stringify({
 						data-mobile-nav-link
 						class="mt-6 block rounded-2xl bg-primary p-4 text-white hover:bg-primary-hover transition-colors"
 					>
-						<p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-sky-200 mb-1">
+						<p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-sky-100 mb-1">
 							For ironing shops
 						</p>
 						<p class="font-display font-bold text-base leading-snug">
@@ -312,7 +317,7 @@ const defaultSchema = JSON.stringify({
 						</p>
 						<p class="text-xs text-sky-100 mt-1.5 inline-flex items-center gap-1">
 							0% commission. ₹299/mo prepaid after trial.
-							<ArrowRight class="w-3.5 h-3.5 shrink-0" />
+							<ArrowRight class="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
 						</p>
 					</a>
 				</div>
@@ -334,12 +339,11 @@ const defaultSchema = JSON.stringify({
 			</nav>
 		</div>
 
-		<main class="mt-16 lg:mt-[72px] flex-1">
+		<main id="main-content" class="mt-16 lg:mt-[72px] flex-1">
 			<slot />
 		</main>
 
-		<!-- Warm Linen Editorial Footer -->
-		<footer class="bg-linen border-t border-line pt-14 pb-8 mt-auto">
+		<footer id="site-footer" class="bg-linen border-t border-line pt-14 pb-8 mt-auto">
 			<div class="max-w-7xl mx-auto px-4 sm:px-6">
 				<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8 lg:gap-10 mb-12">
 					<div class="col-span-2 sm:col-span-3 lg:col-span-2">
@@ -349,8 +353,8 @@ const defaultSchema = JSON.stringify({
 						<p class="text-ink-muted text-sm leading-relaxed max-w-xs mb-3">
 							Doorstep ironing from local press shops in Surat. Counted at your door, paid directly via UPI, cash, or Monthly Khata.
 						</p>
-						<p class="text-xs font-medium text-stone-500">
-							Vesu &bull; Adajan &bull; Pal &bull; Piplod, Surat
+						<p class="text-xs font-medium text-ink-muted">
+							Vesu &bull; Adajan &bull; Pal &amp; Piplod, Surat
 						</p>
 					</div>
 
@@ -383,22 +387,11 @@ const defaultSchema = JSON.stringify({
 					</div>
 				</div>
 
-				<div class="border-t border-line pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-stone-500">
-					<p>&copy; {new Date().getFullYear()} Juvania. Made in Surat.</p>
-					<div class="flex items-center gap-4">
-						<a href="mailto:support@juvania.in" class="text-sm font-medium text-ink-muted hover:text-primary transition-colors">
-							support@juvania.in
-						</a>
-						<span class="h-4 w-px bg-line" aria-hidden="true"></span>
-						<div class="flex items-center gap-1">
-							<a href="#" aria-label="Juvania on X" class="w-10 h-10 rounded-lg flex items-center justify-center text-ink-muted hover:text-primary hover:bg-white transition-colors">
-								<XIcon class="w-4 h-4" />
-							</a>
-							<a href="#" aria-label="Juvania on Instagram" class="w-10 h-10 rounded-lg flex items-center justify-center text-ink-muted hover:text-primary hover:bg-white transition-colors">
-								<InstagramIcon class="w-4 h-4" />
-							</a>
-						</div>
-					</div>
+				<div class="border-t border-line pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-ink-muted">
+					<p>&copy; {new Date().getFullYear()} Juvania. Made in Surat, Gujarat.</p>
+					<a href="mailto:support@juvania.in" class="text-sm font-medium text-ink-muted hover:text-primary transition-colors">
+						support@juvania.in
+					</a>
 				</div>
 			</div>
 		</footer>
@@ -406,6 +399,29 @@ const defaultSchema = JSON.stringify({
 		<AppDownloadModal />
 
 		<script>
+			window.trackEvent = function (eventName: string, eventData: Record<string, unknown> = {}) {
+				if (typeof window.zaraz !== 'undefined') window.zaraz.track(eventName, eventData);
+				if (typeof window.gtag !== 'undefined') window.gtag('event', eventName, eventData);
+				if (typeof window.posthog !== 'undefined') window.posthog.capture(eventName, eventData);
+			};
+
+			document.querySelectorAll<HTMLElement>('[data-track-cta]').forEach((el) => {
+				el.addEventListener('click', () => {
+					const cta = el.getAttribute('data-track-cta') || 'unknown';
+					window.trackEvent?.('cta_click', { location: cta });
+				});
+			});
+
+			document.querySelectorAll<HTMLDetailsElement>('details').forEach((detail) => {
+				detail.addEventListener('toggle', () => {
+					if (detail.open) {
+						const summary = detail.querySelector('summary');
+						const questionText = summary?.textContent?.trim() || 'Unknown';
+						window.trackEvent?.('faq_expand', { question: questionText });
+					}
+				});
+			});
+
 			const progressEl = document.getElementById('scroll-progress');
 			let scrollTicking = false;
 			const updateProgress = () => {
@@ -436,6 +452,21 @@ const defaultSchema = JSON.stringify({
 			const drawer = document.getElementById('mobile-drawer');
 			const drawerBackdrop = document.getElementById('mobile-drawer-backdrop');
 			const drawerPanel = document.getElementById('mobile-drawer-panel');
+			const pageLandmarks = [
+				document.getElementById('site-header'),
+				document.getElementById('main-content'),
+				document.getElementById('site-footer'),
+			].filter((el): el is HTMLElement => Boolean(el));
+
+			const setLandmarksInert = (inertState: boolean) => {
+				pageLandmarks.forEach((el) => {
+					if (inertState) {
+						el.setAttribute('inert', '');
+					} else {
+						el.removeAttribute('inert');
+					}
+				});
+			};
 
 			const openDrawer = () => {
 				if (!drawer || !drawerBackdrop || !drawerPanel || !menuBtn) return;
@@ -443,11 +474,12 @@ const defaultSchema = JSON.stringify({
 				drawer.setAttribute('aria-hidden', 'false');
 				menuBtn.setAttribute('aria-expanded', 'true');
 				document.body.style.overflow = 'hidden';
+				setLandmarksInert(true);
 				requestAnimationFrame(() => {
 					drawerBackdrop.classList.remove('opacity-0');
 					drawerPanel.classList.remove('translate-x-full');
 				});
-				setTimeout(() => closeMenuBtn?.focus(), 60);
+				window.setTimeout(() => closeMenuBtn?.focus(), 60);
 			};
 
 			const closeDrawer = (restoreFocus = true) => {
@@ -457,10 +489,11 @@ const defaultSchema = JSON.stringify({
 				menuBtn.setAttribute('aria-expanded', 'false');
 				drawer.setAttribute('aria-hidden', 'true');
 				document.body.style.overflow = '';
-				setTimeout(() => {
+				setLandmarksInert(false);
+				window.setTimeout(() => {
 					drawer.classList.add('hidden');
 					if (restoreFocus) menuBtn.focus();
-				}, 220);
+				}, 200);
 			};
 
 			menuBtn?.addEventListener('click', openDrawer);
@@ -472,14 +505,37 @@ const defaultSchema = JSON.stringify({
 			});
 
 			document.addEventListener('keydown', (e) => {
-				if (e.key === 'Escape' && drawer && !drawer.classList.contains('hidden')) {
+				if (!drawer || drawer.classList.contains('hidden')) return;
+				if (e.key === 'Escape') {
 					closeDrawer(true);
+					return;
+				}
+				if (e.key === 'Tab' && drawerPanel) {
+					const focusables = Array.from(
+						drawerPanel.querySelectorAll<HTMLElement>(
+							'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+						),
+					);
+					if (focusables.length === 0) return;
+					const first = focusables[0];
+					const last = focusables[focusables.length - 1];
+					if (e.shiftKey && document.activeElement === first) {
+						e.preventDefault();
+						last.focus();
+					} else if (!e.shiftKey && document.activeElement === last) {
+						e.preventDefault();
+						first.focus();
+					}
 				}
 			});
 		</script>
 
-		<!-- Cloudflare Web Analytics -->
-		<!-- TODO(Pre-Launch): Replace YOUR_CLOUDFLARE_TOKEN_HERE with your live Cloudflare Web Analytics token -->
-		<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "YOUR_CLOUDFLARE_TOKEN_HERE"}'></script>
+		{shouldRenderCfBeacon && (
+			<script
+				defer
+				src="https://static.cloudflareinsights.com/beacon.min.js"
+				data-cf-beacon={JSON.stringify({ token: cfAnalyticsToken })}
+			></script>
+		)}
 	</body>
 </html>

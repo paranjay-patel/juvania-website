@@ -1,5 +1,5 @@
 ---
-import { X, ArrowRight, Check } from '@lucide/astro';
+import { X, ArrowRight, Mail } from '@lucide/astro';
 import AppleIcon from './icons/AppleIcon.astro';
 import GooglePlayIcon from './icons/GooglePlayIcon.astro';
 ---
@@ -11,11 +11,12 @@ import GooglePlayIcon from './icons/GooglePlayIcon.astro';
 	aria-modal="true"
 	aria-labelledby="download-modal-title"
 	aria-hidden="true"
+	inert
 >
 	<!-- Backdrop -->
 	<div
 		id="download-modal-backdrop"
-		class="fixed inset-0 bg-slate-900/35 backdrop-blur-[2px] transition-opacity duration-200 opacity-0"
+		class="fixed inset-0 bg-ink/35 backdrop-blur-[2px] transition-opacity duration-200 opacity-0"
 	></div>
 
 	<!-- Sheet / Dialog -->
@@ -45,7 +46,7 @@ import GooglePlayIcon from './icons/GooglePlayIcon.astro';
 				aria-label="Close download dialog"
 				class="w-11 h-11 rounded-full bg-linen hover:bg-line/70 text-ink-muted hover:text-ink flex items-center justify-center shrink-0 transition-colors"
 			>
-				<X class="w-5 h-5" />
+				<X class="w-5 h-5" aria-hidden="true" />
 			</button>
 		</div>
 
@@ -75,58 +76,28 @@ import GooglePlayIcon from './icons/GooglePlayIcon.astro';
 				<p class="font-display font-bold text-sm text-ink">Run an ironing shop?</p>
 				<p class="text-xs text-ink-muted truncate">Register for the Partner App at 0% commission</p>
 			</div>
-			<ArrowRight class="w-4 h-4 text-ink-muted group-hover:text-primary group-hover:translate-x-0.5 transition-all shrink-0" />
+			<ArrowRight class="w-4 h-4 text-ink-muted group-hover:text-primary group-hover:translate-x-0.5 transition-all shrink-0" aria-hidden="true" />
 		</a>
 
-		<!-- Get Launch Link Form -->
-		<div>
+		<!-- Launch Notification -->
+		<div class="rounded-xl bg-linen border border-line p-4">
 			<h3 class="font-display font-semibold text-sm text-ink mb-1">
 				Get the install link on launch day
 			</h3>
-			<p class="text-xs text-ink-muted mb-3">
-				Leave a 10-digit Indian mobile number or email. One message when your area opens.
+			<p class="text-xs text-ink-muted mb-3.5 leading-relaxed">
+				Public store links are rolling out in Surat. Email our team and we will send your direct download link as soon as your neighborhood opens.
 			</p>
-
-			<form id="early-access-form" class="space-y-2.5" novalidate>
-				<div>
-					<label for="early-access-contact" class="sr-only">Mobile number or email address</label>
-					<input
-						type="text"
-						id="early-access-contact"
-						name="contact"
-						inputmode="email"
-						autocomplete="email"
-						placeholder="9876543210 or you@example.com"
-						class="w-full min-h-[48px] px-4 rounded-xl border border-line bg-white text-ink text-base placeholder:text-stone-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
-					/>
-					<p id="early-access-error" class="hidden text-xs font-medium text-rose-700 mt-1.5" role="alert"></p>
-				</div>
-				<button
-					type="submit"
-					class="w-full min-h-[48px] px-5 rounded-xl bg-primary hover:bg-primary-hover text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2"
-				>
-					<span>Send me the link</span>
-					<ArrowRight class="w-4 h-4" />
-				</button>
-			</form>
-
-			<div
-				id="early-access-success"
-				class="hidden rounded-xl bg-emerald-50 border border-emerald-200 p-4 text-left"
-				role="status"
+			<a
+				href="mailto:support@juvania.in?subject=Juvania%20Surat%20Early%20Access&body=Hi%20Juvania%20team%2C%20please%20share%20the%20app%20download%20link%20when%20my%20area%20in%20Surat%20opens.%0A%0AArea%20(Vesu%20%2F%20Adajan%20%2F%20Pal%20%2F%20Piplod)%3A%20%0APhone%20(optional)%3A%20"
+				data-close-download-modal
+				class="w-full min-h-[48px] px-5 rounded-xl bg-primary hover:bg-primary-hover text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2"
 			>
-				<div class="flex items-start gap-3">
-					<div class="w-7 h-7 rounded-full bg-emerald-700 text-white flex items-center justify-center shrink-0 mt-0.5">
-						<Check class="w-4 h-4" />
-					</div>
-					<div>
-						<p class="font-semibold text-sm text-emerald-900">Saved for Surat launch.</p>
-						<p class="text-xs text-emerald-800 mt-0.5">
-							We will send the direct link to <strong id="early-access-saved" class="font-semibold"></strong> as soon as your neighborhood opens.
-						</p>
-					</div>
-				</div>
-			</div>
+				<Mail class="w-4 h-4" aria-hidden="true" />
+				<span>Request early access link</span>
+			</a>
+			<p class="text-[11px] text-ink-muted mt-2.5 text-center">
+				Opens your email app addressed to <strong class="font-medium text-ink">support@juvania.in</strong>.
+			</p>
 		</div>
 	</div>
 </div>
@@ -135,21 +106,26 @@ import GooglePlayIcon from './icons/GooglePlayIcon.astro';
 	const modal = document.getElementById('download-modal');
 	const backdrop = document.getElementById('download-modal-backdrop');
 	const panel = document.getElementById('download-modal-panel');
-	const closeBtn = document.getElementById('download-modal-close');
-	const form = document.getElementById('early-access-form') as HTMLFormElement | null;
-	const input = document.getElementById('early-access-contact') as HTMLInputElement | null;
-	const errEl = document.getElementById('early-access-error');
-	const successEl = document.getElementById('early-access-success');
-	const savedEl = document.getElementById('early-access-saved');
+	const closeBtn = document.getElementById('download-modal-close') as HTMLButtonElement | null;
 
 	let lastFocused: HTMLElement | null = null;
 
+	function getFocusable(): HTMLElement[] {
+		if (!panel) return [];
+		return Array.from(
+			panel.querySelectorAll<HTMLElement>(
+				'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+			),
+		).filter((el) => el.offsetParent !== null);
+	}
+
 	function openModal(trigger?: HTMLElement) {
 		if (!modal || !backdrop || !panel) return;
-		lastFocused = trigger || (document.activeElement as HTMLElement | null);
+		lastFocused = trigger && trigger.offsetParent !== null ? trigger : null;
 		modal.classList.remove('hidden');
 		modal.classList.add('flex');
 		modal.setAttribute('aria-hidden', 'false');
+		modal.removeAttribute('inert');
 		document.body.style.overflow = 'hidden';
 
 		requestAnimationFrame(() => {
@@ -166,11 +142,18 @@ import GooglePlayIcon from './icons/GooglePlayIcon.astro';
 		panel.classList.add('opacity-0', 'translate-y-6', 'sm:translate-y-4');
 		document.body.style.overflow = '';
 		modal.setAttribute('aria-hidden', 'true');
+		modal.setAttribute('inert', '');
 
 		setTimeout(() => {
 			modal.classList.add('hidden');
 			modal.classList.remove('flex');
-			lastFocused?.focus();
+			if (lastFocused && document.contains(lastFocused) && lastFocused.offsetParent !== null) {
+				lastFocused.focus();
+			} else {
+				const fallback = document.querySelector<HTMLElement>('#mobile-menu-btn, header a[href="/"]');
+				fallback?.focus();
+			}
+			lastFocused = null;
 		}, 200);
 	}
 
@@ -180,8 +163,8 @@ import GooglePlayIcon from './icons/GooglePlayIcon.astro';
 		if (trigger) {
 			e.preventDefault();
 			const loc = trigger.getAttribute('data-track-location') || 'page';
-			if (typeof (window as any).trackEvent === 'function') {
-				(window as any).trackEvent('download_modal_open', { location: loc });
+			if (typeof window.trackEvent === 'function') {
+				window.trackEvent('download_modal_open', { location: loc });
 			}
 			openModal(trigger);
 			return;
@@ -195,35 +178,23 @@ import GooglePlayIcon from './icons/GooglePlayIcon.astro';
 	closeBtn?.addEventListener('click', closeModal);
 
 	document.addEventListener('keydown', (e) => {
-		if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+		if (!modal || modal.classList.contains('hidden')) return;
+		if (e.key === 'Escape') {
 			closeModal();
-		}
-	});
-
-	form?.addEventListener('submit', (e) => {
-		e.preventDefault();
-		if (!input || !errEl || !successEl || !savedEl) return;
-
-		const raw = input.value.trim();
-		const isPhone = /^(\+91[\s-]?)?[6-9]\d{9}$/.test(raw.replace(/\s+/g, ''));
-		const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw);
-
-		if (!isPhone && !isEmail) {
-			errEl.textContent = 'Enter a valid 10-digit Indian mobile number or email address.';
-			errEl.classList.remove('hidden');
-			input.focus();
 			return;
 		}
-
-		errEl.classList.add('hidden');
-		savedEl.textContent = raw;
-		form.classList.add('hidden');
-		successEl.classList.remove('hidden');
-
-		if (typeof (window as any).trackEvent === 'function') {
-			(window as any).trackEvent('early_access_submit', {
-				channel: isPhone ? 'phone' : 'email',
-			});
+		if (e.key === 'Tab') {
+			const focusable = getFocusable();
+			if (focusable.length === 0) return;
+			const first = focusable[0];
+			const last = focusable[focusable.length - 1];
+			if (e.shiftKey && document.activeElement === first) {
+				e.preventDefault();
+				last.focus();
+			} else if (!e.shiftKey && document.activeElement === last) {
+				e.preventDefault();
+				first.focus();
+			}
 		}
 	});
 </script>

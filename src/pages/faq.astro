@@ -2,11 +2,51 @@
 import Layout from '../layouts/Layout.astro';
 import FAQHero from '../sections/faq/FAQHero.astro';
 import FAQList from '../sections/faq/FAQList.astro';
+
+const faqSchema: Record<string, unknown> = {
+	'@context': 'https://schema.org',
+	'@type': 'FAQPage',
+	mainEntity: [
+		{
+			'@type': 'Question',
+			name: 'How do I book an ironing pickup?',
+			acceptedAnswer: {
+				'@type': 'Answer',
+				text: 'Open the Juvania app, confirm your address, pick a nearby verified shop or Auto Match, choose a 2-hour pickup window, and submit.',
+			},
+		},
+		{
+			'@type': 'Question',
+			name: 'Do I have to count my clothes before booking?',
+			acceptedAnswer: {
+				'@type': 'Answer',
+				text: 'No. When the vendor arrives at your doorstep, they count each garment in front of you inside the app with optional pickup photos. You confirm the exact count and bill before handover.',
+			},
+		},
+		{
+			'@type': 'Question',
+			name: 'What is Monthly Khata (Digital Hisaab Passbook)?',
+			acceptedAnswer: {
+				'@type': 'Answer',
+				text: 'Monthly Khata replaces handwritten diaries and paper chits. Every delivered order logs in a shared date-wise Digital Chithi visible to both you and your shop.',
+			},
+		},
+		{
+			'@type': 'Question',
+			name: 'How much does it cost for an ironing shop to join?',
+			acceptedAnswer: {
+				'@type': 'Answer',
+				text: '0% commission per garment. New partners receive a 30-day free trial, followed by a manual flat ₹299/month prepaid software recharge with no bank auto-debit.',
+			},
+		},
+	],
+};
 ---
 
 <Layout
 	title="Help Center & FAQ — Juvania"
 	description="Find clear answers on doorstep counting, Monthly Khata Digital Hisaab passbooks, 0%-fee direct UPI payments, and Juvania Partner onboarding."
+	schema={faqSchema}
 >
 	<FAQHero />
 	<FAQList />

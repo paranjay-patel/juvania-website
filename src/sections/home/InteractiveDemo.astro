@@ -71,13 +71,14 @@ import {
 			<div id="demo-panel-ratecard" role="tabpanel" class="p-4 sm:p-6 lg:p-8">
 				<!-- Shop Selector Chips -->
 				<div class="mb-6">
-					<p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-stone-500 mb-2.5">
+					<p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-muted mb-2.5">
 						Sample Surat shops
 					</p>
-					<div class="flex gap-2.5 overflow-x-auto no-scrollbar pb-1" id="demo-shop-list">
+					<div class="flex gap-2.5 overflow-x-auto no-scrollbar pb-1" id="demo-shop-list" role="group" aria-label="Sample Surat shops">
 						<button
 							type="button"
 							data-shop-id="vesu"
+							aria-pressed="true"
 							class="shop-chip shrink-0 min-h-[48px] px-4 rounded-xl border text-left transition-colors bg-primary-soft border-primary text-primary"
 						>
 							<span class="block text-xs font-bold leading-tight">Vesu &middot; Shree Sai Press</span>
@@ -86,18 +87,20 @@ import {
 						<button
 							type="button"
 							data-shop-id="adajan"
+							aria-pressed="false"
 							class="shop-chip shrink-0 min-h-[48px] px-4 rounded-xl border text-left transition-colors bg-white border-line text-ink-muted hover:bg-linen"
 						>
 							<span class="block text-xs font-bold leading-tight">Adajan &middot; Mahadev Ironing</span>
-							<span class="block text-[11px] text-stone-500 mt-0.5 tabular-nums">1.1 km &middot; 4.8 rating</span>
+							<span class="block text-[11px] text-ink-muted mt-0.5 tabular-nums">1.1 km &middot; 4.8 rating</span>
 						</button>
 						<button
 							type="button"
 							data-shop-id="piplod"
+							aria-pressed="false"
 							class="shop-chip shrink-0 min-h-[48px] px-4 rounded-xl border text-left transition-colors bg-white border-line text-ink-muted hover:bg-linen"
 						>
 							<span class="block text-xs font-bold leading-tight">Piplod &middot; Patel Express</span>
-							<span class="block text-[11px] text-stone-500 mt-0.5 tabular-nums">1.4 km &middot; 4.7 rating</span>
+							<span class="block text-[11px] text-ink-muted mt-0.5 tabular-nums">1.4 km &middot; 4.7 rating</span>
 						</button>
 					</div>
 				</div>
@@ -187,13 +190,14 @@ import {
 
 				<!-- Doorstep Payment Mode Selector -->
 				<div class="mb-6">
-					<p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-stone-500 mb-2.5">
+					<p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-muted mb-2.5">
 						How this delivery logs in your passbook
 					</p>
-					<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+					<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" role="group" aria-label="Doorstep payment mode">
 						<button
 							type="button"
 							data-pay-mode="khata"
+							aria-pressed="true"
 							class="pay-mode-btn min-h-[54px] px-4 py-2.5 rounded-xl border text-left transition-colors bg-primary-soft border-primary text-primary"
 						>
 							<span class="block text-sm font-bold leading-snug">Add to Monthly Khata</span>
@@ -202,10 +206,11 @@ import {
 						<button
 							type="button"
 							data-pay-mode="spot"
+							aria-pressed="false"
 							class="pay-mode-btn min-h-[54px] px-4 py-2.5 rounded-xl border text-left transition-colors bg-white border-line text-ink-muted hover:bg-linen"
 						>
 							<span class="block text-sm font-bold leading-snug">Paid on spot (UPI / cash)</span>
-							<span class="block text-xs text-stone-500">Logs receipt with ₹0 Khata impact</span>
+							<span class="block text-xs text-ink-muted">Logs receipt with ₹0 Khata impact</span>
 						</button>
 					</div>
 				</div>
@@ -231,7 +236,7 @@ import {
 						<ArrowRight class="w-4 h-4" />
 					</button>
 				</div>
-				<p class="text-xs text-stone-500 mt-3">
+				<p class="text-xs text-ink-muted mt-3">
 					In the app, you skip pre-counting. Your pressman counts at the door and you confirm the bill before handover.
 				</p>
 			</div>
@@ -247,11 +252,11 @@ import {
 						</div>
 						<p class="text-xs text-ink-muted">
 							Collection window: <strong class="font-semibold text-ink">1st–10th of month</strong> &middot;
-							<span class="font-mono text-[11px] text-stone-500" id="khata-vpa-label">shreesaipress@okhdfcbank</span>
+							<span class="font-mono text-[11px] text-ink-muted" id="khata-vpa-label">shreesaipress@okhdfcbank</span>
 						</p>
 					</div>
 					<div class="sm:text-right border-t sm:border-t-0 pt-3 sm:pt-0 border-line">
-						<p class="text-xs font-medium text-stone-500">Running Khata balance</p>
+						<p class="text-xs font-medium text-ink-muted">Running Khata balance</p>
 						<p class="font-display font-bold text-2xl sm:text-3xl text-ink tabular-nums" id="khata-balance-display">₹280</p>
 					</div>
 				</div>
@@ -259,7 +264,7 @@ import {
 				<div class="p-4 sm:p-6 lg:p-8">
 					<!-- Dual-Column Digital Chithi Ledger -->
 					<div class="border-y border-line mb-5">
-						<div class="grid grid-cols-12 gap-2 py-2.5 border-b border-line text-[11px] font-semibold text-stone-500 uppercase tracking-[0.1em]">
+						<div class="grid grid-cols-12 gap-2 py-2.5 border-b border-line text-[11px] font-semibold text-ink-muted uppercase tracking-[0.1em]">
 							<div class="col-span-6 sm:col-span-7">Date &amp; Digital Chithi</div>
 							<div class="col-span-3 sm:col-span-2 text-right">Bill</div>
 							<div class="col-span-3 text-right">Khata</div>
@@ -486,6 +491,7 @@ import {
 
 		shopChips.forEach((chip) => {
 			const isSelected = chip.getAttribute('data-shop-id') === activeShopId;
+			chip.setAttribute('aria-pressed', String(isSelected));
 			chip.className = `shop-chip shrink-0 min-h-[48px] px-4 rounded-xl border text-left transition-colors ${
 				isSelected
 					? 'bg-primary-soft border-primary text-primary'
@@ -495,16 +501,13 @@ import {
 
 		payModeBtns.forEach((btn) => {
 			const isSelected = btn.getAttribute('data-pay-mode') === payMode;
+			btn.setAttribute('aria-pressed', String(isSelected));
 			btn.className = `pay-mode-btn min-h-[54px] px-4 py-2.5 rounded-xl border text-left transition-colors ${
 				isSelected
 					? 'bg-primary-soft border-primary text-primary'
 					: 'bg-white border-line text-ink-muted hover:bg-linen'
 			}`;
 		});
-	}
-
-	function escapeHtml(str: string): string {
-		return str.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] || c));
 	}
 
 	function renderKhata() {
@@ -528,32 +531,47 @@ import {
 		if (recordCashBtn) recordCashBtn.disabled = balance === 0;
 
 		if (ledgerRowsEl) {
-			ledgerRowsEl.innerHTML = ledger
+			const fragment = document.createDocumentFragment();
+			ledger
 				.slice()
 				.reverse()
-				.map((entry) => {
-					let impactText = '';
-					if (entry.type === 'spot') {
-						impactText = `<span class="text-xs font-semibold text-emerald-800 whitespace-nowrap">Spot ₹0</span>`;
-					} else if (entry.type === 'debit') {
-						impactText = `<span class="text-xs sm:text-sm font-bold text-amber-900 tabular-nums whitespace-nowrap">+₹${entry.delta}</span>`;
-					} else {
-						impactText = `<span class="text-xs sm:text-sm font-bold text-emerald-800 tabular-nums whitespace-nowrap">-₹${Math.abs(entry.delta)}</span>`;
-					}
+				.forEach((entry) => {
+					const row = document.createElement('div');
+					row.className = 'grid grid-cols-12 gap-2 py-3.5 items-center text-xs sm:text-sm';
 
-					const billDisplay = entry.type === 'credit' ? '—' : `₹${entry.bill}`;
-					return `
-						<div class="grid grid-cols-12 gap-2 py-3.5 items-center text-xs sm:text-sm">
-							<div class="col-span-6 sm:col-span-7 min-w-0">
-								<p class="font-semibold text-ink truncate">${escapeHtml(entry.summary)}</p>
-								<p class="text-[11px] text-stone-500">${escapeHtml(entry.date)}</p>
-							</div>
-							<div class="col-span-3 sm:col-span-2 text-right font-medium text-ink-muted tabular-nums">${billDisplay}</div>
-							<div class="col-span-3 text-right">${impactText}</div>
-						</div>
-					`;
-				})
-				.join('');
+					const detailsCol = document.createElement('div');
+					detailsCol.className = 'col-span-6 sm:col-span-7 min-w-0';
+					const summaryEl = document.createElement('p');
+					summaryEl.className = 'font-semibold text-ink truncate';
+					summaryEl.textContent = entry.summary;
+					const dateEl = document.createElement('p');
+					dateEl.className = 'text-[11px] text-ink-muted';
+					dateEl.textContent = entry.date;
+					detailsCol.append(summaryEl, dateEl);
+
+					const billCol = document.createElement('div');
+					billCol.className = 'col-span-3 sm:col-span-2 text-right font-medium text-ink-muted tabular-nums';
+					billCol.textContent = entry.type === 'credit' ? '—' : `₹${entry.bill}`;
+
+					const impactCol = document.createElement('div');
+					impactCol.className = 'col-span-3 text-right';
+					const impactSpan = document.createElement('span');
+					if (entry.type === 'spot') {
+						impactSpan.className = 'text-xs font-semibold text-emerald-800 whitespace-nowrap';
+						impactSpan.textContent = 'Spot ₹0';
+					} else if (entry.type === 'debit') {
+						impactSpan.className = 'text-xs sm:text-sm font-bold text-amber-900 tabular-nums whitespace-nowrap';
+						impactSpan.textContent = `+₹${entry.delta}`;
+					} else {
+						impactSpan.className = 'text-xs sm:text-sm font-bold text-emerald-800 tabular-nums whitespace-nowrap';
+						impactSpan.textContent = `-₹${Math.abs(entry.delta)}`;
+					}
+					impactCol.appendChild(impactSpan);
+
+					row.append(detailsCol, billCol, impactCol);
+					fragment.appendChild(row);
+				});
+			ledgerRowsEl.replaceChildren(fragment);
 		}
 	}
 

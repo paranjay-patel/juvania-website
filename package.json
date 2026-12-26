@@ -1,5 +1,6 @@
 {
-  "name": "website",
+  "name": "juvania-website",
+  "private": true,
   "type": "module",
   "version": "0.0.1",
   "engines": {
@@ -9,7 +10,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "test:e2e": "node --test tests/e2e-verify.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.6.0",

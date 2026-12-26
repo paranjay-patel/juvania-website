@@ -13,7 +13,7 @@
 	}
 
 	:focus-visible {
-		outline: 2px solid #006591;
+		outline: 2px solid theme('colors.primary');
 		outline-offset: 2px;
 	}
 
@@ -52,8 +52,12 @@ input[type='range'].juvania-range {
 	width: 100%;
 	height: 6px;
 	border-radius: 9999px;
-	background: #e6e4dd;
-	outline: none;
+	background: theme('colors.line');
+}
+
+input[type='range'].juvania-range:focus-visible {
+	outline: 2px solid theme('colors.primary');
+	outline-offset: 6px;
 }
 
 input[type='range'].juvania-range::-webkit-slider-thumb {
@@ -62,8 +66,8 @@ input[type='range'].juvania-range::-webkit-slider-thumb {
 	width: 24px;
 	height: 24px;
 	border-radius: 9999px;
-	background: #006591;
-	border: 3px solid #ffffff;
+	background: theme('colors.primary');
+	border: 3px solid theme('colors.white');
 	box-shadow: 0 2px 8px rgba(0, 101, 145, 0.3);
 	cursor: pointer;
 	transition: transform 0.15s ease;
@@ -77,8 +81,8 @@ input[type='range'].juvania-range::-moz-range-thumb {
 	width: 24px;
 	height: 24px;
 	border-radius: 9999px;
-	background: #006591;
-	border: 3px solid #ffffff;
+	background: theme('colors.primary');
+	border: 3px solid theme('colors.white');
 	box-shadow: 0 2px 8px rgba(0, 101, 145, 0.3);
 	cursor: pointer;
 	transition: transform 0.15s ease;

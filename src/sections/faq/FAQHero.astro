@@ -17,13 +17,13 @@ const categories = ['All', 'Customers', 'Monthly Khata', 'Shop Partners', 'Payme
 		</p>
 
 		<div class="relative mb-6">
-			<Search class="w-5 h-5 text-stone-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+			<Search class="w-5 h-5 text-ink-muted absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
 			<label for="faq-search" class="sr-only">Search frequently asked questions</label>
 			<input
 				type="search"
 				id="faq-search"
 				placeholder="Search Khata, UPI, pickup slot, commission..."
-				class="w-full min-h-[52px] pl-12 pr-12 rounded-xl border border-line bg-linen focus:bg-white text-ink text-base placeholder:text-stone-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
+				class="w-full min-h-[52px] pl-12 pr-12 rounded-xl border border-line bg-linen focus:bg-white text-ink text-base placeholder:text-stone-500 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all"
 			/>
 			<button
 				type="button"
@@ -31,16 +31,15 @@ const categories = ['All', 'Customers', 'Monthly Khata', 'Shop Partners', 'Payme
 				aria-label="Clear search"
 				class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-lg text-ink-muted hover:bg-stone-200/70 flex items-center justify-center transition-colors"
 			>
-				<X class="w-4 h-4" />
+				<X class="w-4 h-4" aria-hidden="true" />
 			</button>
 		</div>
 
-		<div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="FAQ categories">
+		<div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="group" aria-label="Filter FAQ categories">
 			{categories.map((cat, i) => (
 				<button
 					type="button"
-					role="tab"
-					aria-selected={i === 0 ? 'true' : 'false'}
+					aria-pressed={i === 0 ? 'true' : 'false'}
 					data-faq-filter={cat}
 					class={`faq-filter-pill shrink-0 min-h-[42px] px-4 rounded-full text-xs sm:text-sm font-semibold border transition-colors ${
 						i === 0

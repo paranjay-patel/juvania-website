@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - dev
+  pull_request:
+    branches:
+      - main
+      - dev
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Astro site
+        env:
+          ASTRO_TELEMETRY_DISABLED: '1'
+        run: npm run build
+
+      - name: Run E2E verification tests
+        run: npm run test:e2e
+
+      - name: Design system & secret hygiene checks
+        run: |
+          if grep -rnE "\[#[0-9a-fA-F]{3,8}\]" src/; then
+            echo "::error::Arbitrary Tailwind hex class found in src/. Use semantic tokens from tailwind.config.mjs."
+            exit 1
+          fi
+          if grep -rnE "font-extrabold|font-black" src/; then
+            echo "::error::font-extrabold/font-black violates Design_Philosophy.md (max weight is font-bold)."
+            exit 1
+          fi
+          if git ls-files | grep -E '(^|/)\.env($|\.)' | grep -vE '(^|/)\.env\.example$'; then
+            echo "::error::Committed .env file detected. Remove it from git and use .env.example."
+            exit 1
+          fi
